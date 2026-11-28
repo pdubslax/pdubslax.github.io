@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-11-28T21:20:51+00:00",
+ "ts": "2026-11-28T21:41:16+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -1126,11 +1126,26 @@
    "leftScore": 0.0,
    "leftProj": 119.03,
    "rightScore": 0.0,
-   "rightProj": 100.1,
-   "leftPct": 67,
+   "rightProj": 77.18,
+   "leftPct": 84,
    "leftRem": 9,
-   "rightRem": 9,
-   "shotgun": [],
+   "rightRem": 8,
+   "shotgun": [
+    {
+     "player": "A. Richardson Sr.",
+     "pos": "QB",
+     "team": "Ind",
+     "pts": 0.0,
+     "game": "Bye",
+     "tag": null,
+     "state": "bye",
+     "slot": "QB",
+     "manager": "RosterMogged",
+     "locked": false,
+     "live": 0.0,
+     "reason": "pts"
+    }
+   ],
    "leftActive": [
     {
      "player": "J. Burrow",
@@ -1233,17 +1248,6 @@
     }
    ],
    "rightActive": [
-    {
-     "player": "B. Purdy",
-     "pos": "QB",
-     "slot": "QB",
-     "rem": 22.92,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 22.92,
-     "live": 22.92,
-     "game": "Sun 1:00 pm @ NYG"
-    },
     {
      "player": "Z. Charbonnet",
      "pos": "RB",
