@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-11-28T16:56:06+00:00",
+ "ts": "2026-11-28T17:16:24+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -240,7 +240,7 @@
    "leftScore": 0.0,
    "leftProj": 99.72,
    "rightScore": 0.0,
-   "rightProj": 124.24,
+   "rightProj": 124.3,
    "leftPct": 30,
    "leftRem": 8,
    "rightRem": 9,
@@ -366,11 +366,11 @@
      "player": "D. Prescott",
      "pos": "QB",
      "slot": "QB",
-     "rem": 18.58,
+     "rem": 18.64,
      "state": "pending",
      "pts": 0.0,
-     "proj": 18.58,
-     "live": 18.58,
+     "proj": 18.64,
+     "live": 18.64,
      "game": "Mon 8:15 pm @ Sea"
     },
     {
