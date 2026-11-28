@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-11-28T18:57:49+00:00",
+ "ts": "2026-11-28T19:18:05+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -240,7 +240,7 @@
    "leftScore": 0.0,
    "leftProj": 99.62,
    "rightScore": 0.0,
-   "rightProj": 124.31,
+   "rightProj": 124.28,
    "leftPct": 30,
    "leftRem": 8,
    "rightRem": 9,
@@ -388,11 +388,11 @@
      "player": "D. London",
      "pos": "WR",
      "slot": "WR",
-     "rem": 16.34,
+     "rem": 16.31,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.34,
-     "live": 16.34,
+     "proj": 16.31,
+     "live": 16.31,
      "game": "Sun 1:00 pm vs Det"
     },
     {
@@ -907,7 +907,7 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "4-7",
    "leftScore": 0.0,
-   "leftProj": 128.77,
+   "leftProj": 128.76,
    "rightScore": 0.0,
    "rightProj": 127.77,
    "leftPct": 51,
@@ -930,11 +930,11 @@
      "player": "B. Robinson",
      "pos": "RB",
      "slot": "RB",
-     "rem": 21.86,
+     "rem": 21.85,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.86,
-     "live": 21.86,
+     "proj": 21.85,
+     "live": 21.85,
      "game": "Sun 1:00 pm vs Det"
     },
     {
