@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-11-28T21:00:30+00:00",
+ "ts": "2026-11-28T21:20:51+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -686,7 +686,7 @@
    "leftProj": 93.3,
    "rightScore": 0.0,
    "rightProj": 113.59,
-   "leftPct": 31,
+   "leftPct": 32,
    "leftRem": 8,
    "rightRem": 8,
    "shotgun": [
@@ -724,22 +724,22 @@
      "player": "T. Lawrence",
      "pos": "QB",
      "slot": "QB",
-     "rem": 21.17,
+     "rem": 21.24,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.17,
-     "live": 21.17,
+     "proj": 21.24,
+     "live": 21.24,
      "game": "Sun 1:00 pm @ Chi"
     },
     {
      "player": "L. Burden III",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.69,
+     "rem": 13.73,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.69,
-     "live": 13.69,
+     "proj": 13.73,
+     "live": 13.73,
      "game": "Sun 1:00 pm vs Jax"
     },
     {
