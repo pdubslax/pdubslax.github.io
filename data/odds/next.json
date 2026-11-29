@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-11-29T01:25:59+00:00",
+ "ts": "2026-11-29T01:46:22+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -11,7 +11,7 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-4",
    "leftScore": 0.0,
-   "leftProj": 103.04,
+   "leftProj": 103.08,
    "rightScore": 0.0,
    "rightProj": 91.99,
    "leftPct": 60,
@@ -110,11 +110,11 @@
      "player": "S. LaPorta",
      "pos": "TE",
      "slot": "TE",
-     "rem": 10.67,
+     "rem": 10.71,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.67,
-     "live": 10.67,
+     "proj": 10.71,
+     "live": 10.71,
      "game": "Sun 1:00 pm @ Atl"
     },
     {
@@ -240,7 +240,7 @@
    "leftScore": 0.0,
    "leftProj": 99.7,
    "rightScore": 0.0,
-   "rightProj": 124.26,
+   "rightProj": 124.32,
    "leftPct": 30,
    "leftRem": 8,
    "rightRem": 9,
@@ -388,11 +388,11 @@
      "player": "D. London",
      "pos": "WR",
      "slot": "WR",
-     "rem": 16.25,
+     "rem": 16.31,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.25,
-     "live": 16.25,
+     "proj": 16.31,
+     "live": 16.31,
      "game": "Sun 1:00 pm vs Det"
     },
     {
@@ -426,7 +426,7 @@
      "pts": 0.0,
      "proj": 10.56,
      "live": 10.56,
-     "game": "Thu 8:15 pm @ LAR"
+     "game": "Thu 8:15 pm @ LAR"
     },
     {
      "player": "K. Fairbairn",
@@ -459,7 +459,7 @@
    "right": "Chubb will Rise Again",
    "rightRec": "6-5",
    "leftScore": 0.0,
-   "leftProj": 129.28,
+   "leftProj": 129.33,
    "rightScore": 0.0,
    "rightProj": 76.66,
    "leftPct": 88,
@@ -500,11 +500,11 @@
      "player": "J. Gibbs",
      "pos": "RB",
      "slot": "RB",
-     "rem": 26.44,
+     "rem": 26.49,
      "state": "pending",
      "pts": 0.0,
-     "proj": 26.44,
-     "live": 26.44,
+     "proj": 26.49,
+     "live": 26.49,
      "game": "Sun 1:00 pm @ Atl"
     },
     {
@@ -516,7 +516,7 @@
      "pts": 0.0,
      "proj": 20.8,
      "live": 20.8,
-     "game": "Thu 8:15 pm @ LAR"
+     "game": "Thu 8:15 pm @ LAR"
     },
     {
      "player": "K. Williams",
@@ -527,7 +527,7 @@
      "pts": 0.0,
      "proj": 14.99,
      "live": 14.99,
-     "game": "Thu 8:15 pm vs KC"
+     "game": "Thu 8:15 pm vs KC"
     },
     {
      "player": "D. Swift",
@@ -650,7 +650,7 @@
      "pts": 0.0,
      "proj": 8.09,
      "live": 8.09,
-     "game": "Thu 8:15 pm @ LAR"
+     "game": "Thu 8:15 pm @ LAR"
     },
     {
      "player": "Cowboys",
@@ -685,7 +685,7 @@
    "leftScore": 0.0,
    "leftProj": 93.27,
    "rightScore": 0.0,
-   "rightProj": 113.54,
+   "rightProj": 113.6,
    "leftPct": 32,
    "leftRem": 8,
    "rightRem": 8,
@@ -855,6 +855,17 @@
      "game": "Sun 4:05 pm vs Mia"
     },
     {
+     "player": "J. Williams",
+     "pos": "WR",
+     "slot": "WR",
+     "rem": 12.16,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 12.16,
+     "live": 12.16,
+     "game": "Sun 1:00 pm @ Atl"
+    },
+    {
      "player": "B. Corum",
      "pos": "RB",
      "slot": "W/R/T",
@@ -863,18 +874,7 @@
      "pts": 0.0,
      "proj": 12.12,
      "live": 12.12,
-     "game": "Thu 8:15 pm vs KC"
-    },
-    {
-     "player": "J. Williams",
-     "pos": "WR",
-     "slot": "WR",
-     "rem": 12.1,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 12.1,
-     "live": 12.1,
-     "game": "Sun 1:00 pm @ Atl"
+     "game": "Thu 8:15 pm vs KC"
     },
     {
      "player": "E. McPherson",
@@ -907,9 +907,9 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "4-7",
    "leftScore": 0.0,
-   "leftProj": 128.7,
+   "leftProj": 128.75,
    "rightScore": 0.0,
-   "rightProj": 127.72,
+   "rightProj": 127.79,
    "leftPct": 51,
    "leftRem": 9,
    "rightRem": 9,
@@ -930,11 +930,11 @@
      "player": "B. Robinson",
      "pos": "RB",
      "slot": "RB",
-     "rem": 21.8,
+     "rem": 21.85,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.8,
-     "live": 21.8,
+     "proj": 21.85,
+     "live": 21.85,
      "game": "Sun 1:00 pm vs Det"
     },
     {
@@ -1031,11 +1031,11 @@
      "player": "A. St. Brown",
      "pos": "WR",
      "slot": "WR",
-     "rem": 18.0,
+     "rem": 18.07,
      "state": "pending",
      "pts": 0.0,
-     "proj": 18.0,
-     "live": 18.0,
+     "proj": 18.07,
+     "live": 18.07,
      "game": "Sun 1:00 pm @ Atl"
     },
     {
@@ -1268,7 +1268,7 @@
      "pts": 0.0,
      "proj": 11.57,
      "live": 11.57,
-     "game": "Thu 8:15 pm @ LAR"
+     "game": "Thu 8:15 pm @ LAR"
     },
     {
      "player": "O. Hampton",
@@ -1312,7 +1312,7 @@
      "pts": 0.0,
      "proj": 8.18,
      "live": 8.18,
-     "game": "Thu 8:15 pm vs KC"
+     "game": "Thu 8:15 pm vs KC"
     },
     {
      "player": "T. Higbee",
@@ -1323,7 +1323,7 @@
      "pts": 0.0,
      "proj": 7.26,
      "live": 7.26,
-     "game": "Thu 8:15 pm vs KC"
+     "game": "Thu 8:15 pm vs KC"
     },
     {
      "player": "Chiefs",
@@ -1334,7 +1334,7 @@
      "pts": 0.0,
      "proj": 5.37,
      "live": 5.37,
-     "game": "Thu 8:15 pm @ LAR"
+     "game": "Thu 8:15 pm @ LAR"
     }
    ]
   }
