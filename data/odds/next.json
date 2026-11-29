@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-11-29T21:35:00+00:00",
+ "ts": "2026-11-29T21:56:00+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -13,10 +13,10 @@
    "leftScore": 0.0,
    "leftProj": 102.4,
    "rightScore": 0.0,
-   "rightProj": 92.14,
-   "leftPct": 59,
+   "rightProj": 98.27,
+   "leftPct": 54,
    "leftRem": 8,
-   "rightRem": 7,
+   "rightRem": 8,
    "shotgun": [
     {
      "player": "G. Wilson",
@@ -27,20 +27,6 @@
      "tag": null,
      "state": "bye",
      "slot": "WR",
-     "manager": "Matt #2 Stephano",
-     "locked": false,
-     "live": 0.0,
-     "reason": "pts"
-    },
-    {
-     "player": "B. Bowers",
-     "pos": "TE",
-     "team": "LV",
-     "pts": 0.0,
-     "game": "Bye",
-     "tag": null,
-     "state": "bye",
-     "slot": "TE",
      "manager": "Matt #2 Stephano",
      "locked": false,
      "live": 0.0,
@@ -228,6 +214,17 @@
      "proj": 6.28,
      "live": 6.28,
      "game": "Sun 1:00 pm vs Jax"
+    },
+    {
+     "player": "C. Otton",
+     "pos": "TE",
+     "slot": "TE",
+     "rem": 6.13,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 6.13,
+     "live": 6.13,
+     "game": "Sun 1:00 pm vs LAC"
     }
    ]
   },
