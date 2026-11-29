@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-11-29T19:50:12+00:00",
+ "ts": "2026-11-29T20:11:10+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -1126,7 +1126,7 @@
    "leftScore": 0.0,
    "leftProj": 114.92,
    "rightScore": 0.0,
-   "rightProj": 76.96,
+   "rightProj": 77.03,
    "leftPct": 82,
    "leftRem": 9,
    "rightRem": 8,
@@ -1274,22 +1274,22 @@
      "player": "O. Hampton",
      "pos": "RB",
      "slot": "RB",
-     "rem": 10.41,
+     "rem": 10.44,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.41,
-     "live": 10.41,
+     "proj": 10.44,
+     "live": 10.44,
      "game": "Sun 1:00 pm @ TB"
     },
     {
      "player": "L. McConkey",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 9.79,
+     "rem": 9.83,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.79,
-     "live": 9.79,
+     "proj": 9.83,
+     "live": 9.83,
      "game": "Sun 1:00 pm @ TB"
     },
     {
