@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-11-29T02:47:32+00:00",
+ "ts": "2026-11-29T03:07:54+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -459,7 +459,7 @@
    "right": "Chubb will Rise Again",
    "rightRec": "6-5",
    "leftScore": 0.0,
-   "leftProj": 129.33,
+   "leftProj": 129.51,
    "rightScore": 0.0,
    "rightProj": 76.64,
    "leftPct": 88,
@@ -563,15 +563,15 @@
      "game": "Sun 4:25 pm @ Min"
     },
     {
-     "player": "M. Evans",
+     "player": "S. Diggs",
      "pos": "WR",
      "slot": "WR",
-     "rem": 12.42,
+     "rem": 12.6,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.42,
-     "live": 12.42,
-     "game": "Sun 1:00 pm @ NYG"
+     "proj": 12.6,
+     "live": 12.6,
+     "game": "Sun 1:00 pm @ Ten"
     },
     {
      "player": "W. Reichard",
