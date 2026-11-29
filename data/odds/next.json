@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-11-29T17:44:43+00:00",
+ "ts": "2026-11-29T18:05:11+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -461,7 +461,7 @@
    "leftScore": 0.0,
    "leftProj": 129.47,
    "rightScore": 0.0,
-   "rightProj": 76.63,
+   "rightProj": 76.62,
    "leftPct": 88,
    "leftRem": 9,
    "rightRem": 7,
@@ -667,11 +667,11 @@
      "player": "J. Cameron",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 3.86,
+     "rem": 3.85,
      "state": "pending",
      "pts": 0.0,
-     "proj": 3.86,
-     "live": 3.86,
+     "proj": 3.85,
+     "live": 3.85,
      "game": "Sun 1:00 pm @ Chi"
     }
    ]
