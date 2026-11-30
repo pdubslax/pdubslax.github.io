@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-11-30T21:14:46+00:00",
+ "ts": "2026-11-30T21:35:01+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -11,7 +11,7 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-4",
    "leftScore": 0.0,
-   "leftProj": 103.55,
+   "leftProj": 103.59,
    "rightScore": 0.0,
    "rightProj": 97.95,
    "leftPct": 55,
@@ -96,11 +96,11 @@
      "player": "S. LaPorta",
      "pos": "TE",
      "slot": "TE",
-     "rem": 10.8,
+     "rem": 10.84,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.8,
-     "live": 10.8,
+     "proj": 10.84,
+     "live": 10.84,
      "game": "Sun 1:00 pm @ Atl"
     },
     {
@@ -237,7 +237,7 @@
    "leftScore": 0.0,
    "leftProj": 100.06,
    "rightScore": 0.0,
-   "rightProj": 123.96,
+   "rightProj": 124.03,
    "leftPct": 30,
    "leftRem": 8,
    "rightRem": 9,
@@ -385,11 +385,11 @@
      "player": "D. London",
      "pos": "WR",
      "slot": "WR",
-     "rem": 16.25,
+     "rem": 16.32,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.25,
-     "live": 16.25,
+     "proj": 16.32,
+     "live": 16.32,
      "game": "Sun 1:00 pm vs Det"
     },
     {
@@ -456,7 +456,7 @@
    "right": "Chubb will Rise Again",
    "rightRec": "6-5",
    "leftScore": 0.0,
-   "leftProj": 130.91,
+   "leftProj": 130.95,
    "rightScore": 0.0,
    "rightProj": 76.69,
    "leftPct": 88,
@@ -497,11 +497,11 @@
      "player": "J. Gibbs",
      "pos": "RB",
      "slot": "RB",
-     "rem": 27.1,
+     "rem": 27.14,
      "state": "pending",
      "pts": 0.0,
-     "proj": 27.1,
-     "live": 27.1,
+     "proj": 27.14,
+     "live": 27.14,
      "game": "Sun 1:00 pm @ Atl"
     },
     {
@@ -682,7 +682,7 @@
    "leftScore": 0.0,
    "leftProj": 88.23,
    "rightScore": 0.0,
-   "rightProj": 124.9,
+   "rightProj": 124.95,
    "leftPct": 19,
    "leftRem": 8,
    "rightRem": 9,
@@ -838,6 +838,17 @@
      "game": "Sun 4:05 pm vs Mia"
     },
     {
+     "player": "J. Williams",
+     "pos": "WR",
+     "slot": "WR",
+     "rem": 12.33,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 12.33,
+     "live": 12.33,
+     "game": "Sun 1:00 pm @ Atl"
+    },
+    {
      "player": "R. Stevenson",
      "pos": "RB",
      "slot": "RB",
@@ -847,17 +858,6 @@
      "proj": 12.31,
      "live": 12.31,
      "game": "Sun 4:25 pm vs Buf"
-    },
-    {
-     "player": "J. Williams",
-     "pos": "WR",
-     "slot": "WR",
-     "rem": 12.28,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 12.28,
-     "live": 12.28,
-     "game": "Sun 1:00 pm @ Atl"
     },
     {
      "player": "B. Corum",
@@ -901,9 +901,9 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "4-7",
    "leftScore": 0.0,
-   "leftProj": 127.22,
+   "leftProj": 127.27,
    "rightScore": 0.0,
-   "rightProj": 122.41,
+   "rightProj": 122.49,
    "leftPct": 54,
    "leftRem": 9,
    "rightRem": 9,
@@ -924,11 +924,11 @@
      "player": "B. Robinson",
      "pos": "RB",
      "slot": "RB",
-     "rem": 21.76,
+     "rem": 21.81,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.76,
-     "live": 21.76,
+     "proj": 21.81,
+     "live": 21.81,
      "game": "Sun 1:00 pm vs Det"
     },
     {
@@ -1025,11 +1025,11 @@
      "player": "A. St. Brown",
      "pos": "WR",
      "slot": "WR",
-     "rem": 18.34,
+     "rem": 18.42,
      "state": "pending",
      "pts": 0.0,
-     "proj": 18.34,
-     "live": 18.34,
+     "proj": 18.42,
+     "live": 18.42,
      "game": "Sun 1:00 pm @ Atl"
     },
     {
