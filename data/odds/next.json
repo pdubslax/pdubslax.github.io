@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-11-30T14:27:59+00:00",
+ "ts": "2026-11-30T14:48:17+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -11,7 +11,7 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-4",
    "leftScore": 0.0,
-   "leftProj": 103.31,
+   "leftProj": 103.33,
    "rightScore": 0.0,
    "rightProj": 97.83,
    "leftPct": 55,
@@ -52,11 +52,11 @@
      "player": "J. Smith-Njigba",
      "pos": "WR",
      "slot": "WR",
-     "rem": 25.45,
+     "rem": 25.47,
      "state": "pending",
      "pts": 0.0,
-     "proj": 25.45,
-     "live": 25.45,
+     "proj": 25.47,
+     "live": 25.47,
      "game": "Mon 8:15 pm vs Dal"
     },
     {
@@ -325,7 +325,7 @@
      "game": "Sun 4:05 pm vs Mia"
     },
     {
-     "player": "Cincinnati",
+     "player": "Bengals",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 10.35,
@@ -437,7 +437,7 @@
      "game": "Sun 8:20 pm @ Pit"
     },
     {
-     "player": "Washington",
+     "player": "Commanders",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 7.64,
@@ -680,7 +680,7 @@
    "right": "I think we have corum",
    "rightRec": "5-6",
    "leftScore": 0.0,
-   "leftProj": 93.28,
+   "leftProj": 93.29,
    "rightScore": 0.0,
    "rightProj": 113.29,
    "leftPct": 32,
@@ -721,11 +721,11 @@
      "player": "T. Lawrence",
      "pos": "QB",
      "slot": "QB",
-     "rem": 21.14,
+     "rem": 21.15,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.14,
-     "live": 21.14,
+     "proj": 21.15,
+     "live": 21.15,
      "game": "Sun 1:00 pm @ Chi"
     },
     {
@@ -784,7 +784,7 @@
      "game": "Mon 8:15 pm @ Sea"
     },
     {
-     "player": "Minnesota",
+     "player": "Vikings",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.07,
@@ -841,7 +841,7 @@
      "game": "Sun 4:25 pm vs Car"
     },
     {
-     "player": "Denver",
+     "player": "Broncos",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 12.71,
@@ -904,9 +904,9 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "4-7",
    "leftScore": 0.0,
-   "leftProj": 129.0,
+   "leftProj": 129.01,
    "rightScore": 0.0,
-   "rightProj": 126.45,
+   "rightProj": 126.46,
    "leftPct": 52,
    "leftRem": 9,
    "rightRem": 9,
@@ -960,11 +960,11 @@
      "player": "G. Pickens",
      "pos": "WR",
      "slot": "WR",
-     "rem": 12.81,
+     "rem": 12.82,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.81,
-     "live": 12.81,
+     "proj": 12.82,
+     "live": 12.82,
      "game": "Mon 8:15 pm @ Sea"
     },
     {
@@ -1039,11 +1039,11 @@
      "player": "T. Pollard",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 16.6,
+     "rem": 16.59,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.6,
-     "live": 16.6,
+     "proj": 16.59,
+     "live": 16.59,
      "game": "Sun 1:00 pm vs Was"
     },
     {
@@ -1072,22 +1072,22 @@
      "player": "O. Gordon II",
      "pos": "RB",
      "slot": "RB",
-     "rem": 11.19,
+     "rem": 11.2,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.19,
-     "live": 11.19,
+     "proj": 11.2,
+     "live": 11.2,
      "game": "Sun 4:05 pm @ Den"
     },
     {
      "player": "C. Loveland",
      "pos": "TE",
      "slot": "TE",
-     "rem": 10.21,
+     "rem": 10.22,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.21,
-     "live": 10.21,
+     "proj": 10.22,
+     "live": 10.22,
      "game": "Sun 1:00 pm vs Jax"
     },
     {
@@ -1121,7 +1121,7 @@
    "right": "RosterMogged",
    "rightRec": "5-6",
    "leftScore": 0.0,
-   "leftProj": 114.27,
+   "leftProj": 114.34,
    "rightScore": 0.0,
    "rightProj": 77.15,
    "leftPct": 82,
@@ -1214,11 +1214,11 @@
      "player": "KC Concepcion Jr.",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 9.61,
+     "rem": 9.68,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.61,
-     "live": 9.61,
+     "proj": 9.68,
+     "live": 9.68,
      "game": "Sun 1:00 pm vs Cin"
     },
     {
@@ -1233,7 +1233,7 @@
      "game": "Sun 1:00 pm @ Ten"
     },
     {
-     "player": "Jacksonville",
+     "player": "Jaguars",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.23,
@@ -1323,7 +1323,7 @@
      "game": "Thu 8:15 pm vs KC"
     },
     {
-     "player": "K. City",
+     "player": "Chiefs",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.37,
