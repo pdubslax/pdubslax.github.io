@@ -134,9 +134,6 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
 .stand td.od i{font-style:normal;font-size:10.5px;color:var(--muted);margin-left:1px}
 .stand td.od.z{color:var(--muted);opacity:.55} .stand td.od.in{color:var(--win);font-weight:600} .stand td.od.in i{color:inherit}
 .stand .foot{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.4}
-.stand .swing{font-family:var(--mono);font-size:11.5px;line-height:1.45;border-top:1px solid var(--line);padding-top:6px}
-.stand .swing span{display:block;font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.stand .swing b{font-family:var(--body);font-weight:600;font-size:12.5px}
 /* Every number carries the same padding so the digits stay aligned; only the best and worst in a column get the tint. */
 .stand td.num span{padding:1px 4px;border-radius:3px}
 .stand td.num .hi{background:var(--win-soft);color:var(--win)} .stand td.num .lo{background:var(--lock-soft);color:var(--lock)}
@@ -587,14 +584,6 @@ function render(hist, mode, curWeek){
     const odd = (t, k, what) => { const v = sim[t.id][k], W = sim[t.id].ifW, L = sim[t.id].ifL;
       return `<td class="od${v <= 0 ? ' z' : v >= 100 ? ' in' : ''}" title="${what} in ${v < .05 && v > 0 ? '<0.1' : v > 99.95 && v < 100 ? '>99.9' : v.toFixed(1)}% of ${SIMS.toLocaleString()} simulated finishes${W ? ` (${esc(pc(W[k]))}% with a win this week, ${esc(pc(L[k]))}% with a loss)` : ''}">${esc(pc(v))}<i>%</i></td>`; };
     const odds = t => sim ? odd(t, 'po', 'Makes the playoffs') + odd(t, 'bye', 'Earns a first-round bye') + odd(t, 'champ', 'Wins the Cup') : '';
-    // What the games still open are worth, in words, while there are only one or two of them (Sunday night and Monday): each side's odds
-    // with a win and with a loss, for whichever of the three move by two points or more.
-    const openGames = sim ? last.matchups.filter(m => sim[sideIds(m)[0]] && sim[sideIds(m)[0]].ifW) : [];
-    const stake = id => { const W = sim[id].ifW, L = sim[id].ifL;
-      const bits = [['po', 'playoffs'], ['bye', 'bye'], ['champ', 'title']].filter(([k]) => Math.abs(W[k] - L[k]) >= 2).map(([k, nm], i) => `${nm} ${esc(pc(W[k]))}%${i ? ' or ' : ' with a win, '}${esc(pc(L[k]))}%${i ? '' : ' with a loss'}`);
-      return bits.length ? `<div><b>${esc(MANAGERS[id] || 'Team ' + id)}</b>: ${bits.join(' · ')}</div>` : ''; };
-    const swing = openGames.length && openGames.length <= 2 ? openGames.map(m => { const rows = sideIds(m).map(stake).join('');
-      return rows ? `<div class="swing"><span>Riding on ${esc(shortName(m, 0))} vs ${esc(shortName(m, 1))}</span>${rows}</div>` : ''; }).join('') : '';
     const head = `<thead><tr><th class="rk">#</th><th class="mv"></th><th class="nm">Manager</th><th class="rec">Rec<span class="lg">ord</span></th><th class="res">Wk ${hist.week}</th><th class="num">PF</th><th class="num pa">PA</th>${sim ? '<th class="od po">P<span class="lg">lay</span>o<span class="lg">ffs</span></th><th class="od">Bye</th><th class="od">Title</th>' : ''}</tr></thead>`;
     // A matchup still in play carries the team's own win odds next to its projected result; a decided one is just the W or L.
     const live = t => t.res !== 'T' && t.odds != null && t.odds > 0 && t.odds < 100;
@@ -607,7 +596,7 @@ function render(hist, mode, curWeek){
     const left = PLAYOFF_START_WEEK - 1 - hist.week;
     const toGo = left > 1 ? `${left} weeks left before playoffs` : left === 1 ? '1 week left before playoffs' : left === 0 ? 'last week before playoffs' : '';
     st.innerHTML = `<div class="hd"><span class="lab">${weekDone ? 'Standings' : 'Projected standings'} after Week ${hist.week}</span><span class="note">${toGo}${toGo ? ' · ' : ''}lines mark the first-round bye and the playoff cut</span></div>` +
-      table + swing + (sim ? `<div class="foot">${weekDone ? `Playoffs, Bye and Title are odds over ${SIMS.toLocaleString()} simulated finishes of the remaining schedule and the bracket.` : `Rank, record and points assume this week's projections hold. The three odds columns do not: ${SIMS.toLocaleString()} simulated finishes weigh every game still in play by Yahoo's live win odds, then play out the rest.`}</div>` : '');
+      table + (sim ? `<div class="foot">${weekDone ? `Playoffs, Bye and Title are odds over ${SIMS.toLocaleString()} simulated finishes of the remaining schedule and the bracket.` : `Rank, record and points assume this week's projections hold. The three odds columns do not: ${SIMS.toLocaleString()} simulated finishes weigh every game still in play by Yahoo's live win odds, then play out the rest.`}</div>` : '');
   }
   document.getElementById('band').classList.toggle('solo', !st.innerHTML);
 }
