@@ -37,11 +37,11 @@ All the dust has settled in this matchup, and it's a 30 pt victory for Dan over 
 
 **✅ 100% - 26.45 points: I think we have corum (5-6) vs RosterMogged (5-6)**  
 
-Scott called Kyle over to the leather sofa where they both grew up and proceeded to deliver a metronomic paddling from sunup on Wednesday morning to sundown on Sunday evening, en route to a 26 pt victory. Kyle continues to find more and more players who are capable of scoring somewhere between 0 and 5 pts (Rashee Rice and Tyler Higbee this week), while fully loading up his roster with as many Los Angeles football players as he can find - two Chargers and three Rams at last count. Collusion detectors are indicating early on that something might be going on here, and we've dispatched analysts to Traverse City to further investigate.
+Scott called Kyle over to the leather sofa where they both grew up and proceeded to deliver a metronomic paddling from sunup on Wednesday morning to sundown on Sunday evening, en route to a 26 pt victory. The commissioner has issued a final notice to Scott to power down Blake Corum for the year. His [agility training](https://www.youtube.com/shorts/7XQVR6TltpI) is primarily for [Instagram](https://www.youtube.com/shorts/qOnlzMYZEYU), and he is not meant to be handling this sort of workload for the LA Rams (32 carries on Thanksgiving Eve). We highly, highly encourage them to power him down again and give Kyren the ball from time to time. This will be his final warning. Kyle continues to find more and more players who are capable of scoring somewhere between 0 and 5 pts (Rashee Rice and Tyler Higbee this week), while fully loading up his roster with as many Los Angeles football players as he can find - two Chargers and three Rams at last count. Collusion detectors are indicating early on that something might be going on here, and we've dispatched analysts to Traverse City to further investigate.
 
 **✅ 99% - 26.20 points: Chubb will Rise Again (6-5) vs Matt #2 Stephano (7-4)**  
 
-
+Chubb tried to warn you that he will rise again, but you didn't listen. Now look what you have: Matt #1 sliding into the bye conversation with a convincing win over previous league #1 Matt #2, who would need 32 pts from Cade Otton tonight to do anything about it. Matt #2 also picked up a 🍺🔫, with the Bears D going for -3 at the hands of the feisty but ultimately very disappointing Lions offense.
 
 **55% - 2.94 points: James Ray Ervin Yonts (7-4) vs Robotripping Gardener (7-4)**  
 
