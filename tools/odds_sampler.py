@@ -247,6 +247,53 @@ async def odds_for(page, week, mid):
     pct = int(m.group(m.lastindex)) if m else None
     return pct, rem, body, rows
 
+REG_WEEKS = 14   # the regular season's last week; the playoffs are Weeks 15, 16 and 17
+OUTLOOK_V = 1
+
+def refresh_outlook(out_dir, week, max_age_min=30):
+    """outlook.json: what the page needs to play out the rest of the season for its playoff, bye and title odds. The page runs the
+    simulation itself from the live matchups, so the odds move with every sample; this file is only the slow part.
+    "teams": each team's expected weekly score. Yahoo's pregame projection is the best single predictor of a week's score in this
+    league (through Week 11 of 2026 it missed by 22.5 points RMS, against 25.1 for the team's own average to date), so a team's
+    strength is 70% its average pregame projection over the last five weeks and 30% its average score all season.
+    "weeks": the schedule from this week to the end of the regular season, with Yahoo's projection for each side. Those lean low
+    until lineups are set, so the page lets them move a team only a little.
+    "past": every finished week's scores and pregame projections, kept so each is fetched from Yahoo once.
+    Rebuilt at most every max_age_min minutes, and at once when the week has turned over."""
+    path = os.path.join(out_dir, "outlook.json")
+    try: old = json.load(open(path, encoding="utf-8"))
+    except Exception: old = {}
+    if old.get("v") != OUTLOOK_V: old = {}
+    now = datetime.datetime.now(datetime.timezone.utc)
+    through = min(week - 1, REG_WEEKS)
+    try: fresh = (now - datetime.datetime.fromisoformat(old["ts"])).total_seconds() < max_age_min * 60
+    except Exception: fresh = False
+    if fresh and old.get("through") == through: return
+    past = dict(old.get("past") or {})
+    for w in range(1, through + 1):
+        if str(w) in past: continue
+        _, rows = scoreboard(w)
+        if not rows: raise RuntimeError(f"outlook: no results listed for week {w}")
+        past[str(w)] = {r["id"]: [r["leftScore"], r["leftProj"], r["rightScore"], r["rightProj"]] for r in rows}
+    proj, act = {}, {}
+    for w in sorted(past, key=int):
+        for mid, (ls, lp, rs, rp) in past[w].items():
+            a, b = mid.split("v")
+            act.setdefault(a, []).append(ls); proj.setdefault(a, []).append(lp)
+            act.setdefault(b, []).append(rs); proj.setdefault(b, []).append(rp)
+    mean = lambda v: sum(v) / len(v)
+    teams = {t: round(0.7 * mean(proj[t][-5:]) + 0.3 * mean(act[t]), 2) for t in sorted(act, key=int)}
+    weeks = {}
+    for w in range(week, REG_WEEKS + 1):
+        _, rows = scoreboard(w)
+        if not rows: raise RuntimeError(f"outlook: no matchups listed for week {w}")
+        weeks[str(w)] = [dict(id=r["id"], leftProj=r["leftProj"], rightProj=r["rightProj"]) for r in rows]
+    # "sd": how far a team lands from its expected score in one week. "shock": how far its true strength may sit from the estimate
+    # for the whole stretch (injuries, a waiver hit); together they make the 23 points a team's weeks have spread by this season.
+    dump(dict(v=OUTLOOK_V, ts=now.isoformat(timespec="seconds"), through=through, regWeeks=REG_WEEKS, sd=22.5, shock=5.0,
+              teams=teams, weeks=weeks, past=past), path)
+    print(f"outlook: strengths through week {through}, schedule for {len(weeks)} weeks")
+
 # Yahoo prints kickoff times in the browser's own clock. A GitHub runner is on UTC, which turned Monday night's 8:15 PM kickoff into
 # "Tue 1:15 AM". Pin the browser to Eastern, the clock the NFL schedule is written in, and say so in the files ("tz") so the page
 # knows these times need no correcting.
@@ -342,6 +389,8 @@ def reslim(out_dir):
 async def main(out_dir):
     week, rows = scoreboard()
     await preview_next(out_dir, week + 1)
+    try: refresh_outlook(out_dir, week)
+    except Exception as e: print("outlook failed:", e, file=sys.stderr)
     meta = week_meta(week)
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, f"week{week}.json")
@@ -476,6 +525,8 @@ if __name__ == "__main__":
         ok = in_window(); print("in window" if ok else "outside window"); sys.exit(0 if ok else 1)
     if "--idle-gap" in sys.argv:
         print(idle_gap(next((a for a in sys.argv[1:] if not a.startswith("--")), "data/odds"))); sys.exit(0)
+    if "--outlook" in sys.argv:
+        refresh_outlook(next((a for a in sys.argv[1:] if not a.startswith("--")), "data/odds"), current_week(), max_age_min=0); sys.exit(0)
     if "--slim" in sys.argv:
         sys.exit(reslim(next((a for a in sys.argv[1:] if not a.startswith("--")), "data/odds")))
     sys.exit(asyncio.run(main(sys.argv[1] if len(sys.argv) > 1 else "data/odds")))

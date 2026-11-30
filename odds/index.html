@@ -123,31 +123,35 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
 .stand .rk{width:24px;font-family:var(--mono);color:var(--muted)}
 .stand .mv{width:30px;font-family:var(--mono);font-size:11px}
 .stand .mv.up{color:var(--win)} .stand .mv.down{color:var(--lock)}
-.stand td.nm{font-weight:600;padding-right:6px} .stand th.nm{width:104px}  /* names are short: the spare width goes to the label gutter on the right */
+.stand td.nm{font-weight:600;padding-right:6px}  /* the names take whatever width the fixed columns leave */
 .stand .rec{width:56px;font-family:var(--mono)} .stand td.rec{font-weight:500}
 .stand .res{width:54px;font-family:var(--mono);font-size:12px}
 .stand td.res.W{color:var(--win)} .stand td.res.L{color:var(--lock)}
 .stand td.res .p{margin-left:4px;font-size:11px;opacity:.75}  /* win odds while the matchup is live: same color as the result, a step quieter */
-.stand .num{width:78px;text-align:right;font-family:var(--mono)} .stand td.num{font-size:12px} .stand th.num{padding-right:4px}
+.stand .num{width:60px;text-align:right;font-family:var(--mono)} .stand td.num{font-size:12px} .stand th.num{padding-right:4px}
+/* Playoff, bye and title odds from the simulation: plain percentages, with the sure things and the dead ends set apart. */
+.stand .od{width:50px;text-align:right;font-family:var(--mono)} .stand td.od{font-size:12px} .stand th.od.po{width:74px}
+.stand td.od i{font-style:normal;font-size:10.5px;color:var(--muted);margin-left:1px}
+.stand td.od.z{color:var(--muted);opacity:.55} .stand td.od.in{color:var(--win);font-weight:600} .stand td.od.in i{color:inherit}
+.stand .foot{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.4}
 /* Every number carries the same padding so the digits stay aligned; only the best and worst in a column get the tint. */
 .stand td.num span{padding:1px 4px;border-radius:3px}
 .stand td.num .hi{background:var(--win-soft);color:var(--win)} .stand td.num .lo{background:var(--lock-soft);color:var(--lock)}
-/* Cutoff lines take no height of their own, so every row keeps the same rhythm. The label sits on the line in the empty gutter to the
-   right of the numbers (the last, flexible column), never over them. Where the panel is too narrow for a gutter, the labels give way to
-   a sentence in the note. */
-.stand .cut td{border-top:1px solid var(--ink);padding:0;height:0;line-height:0;overflow:visible;position:relative}
-.stand .cut span{position:absolute;right:0;top:-.5px;transform:translateY(-50%);background:var(--panel);padding-left:8px;font-family:var(--display);font-size:10.5px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.stand .note .sm{display:none}
-@container (max-width:519px){
-  .stand .cut span{display:none}
-  .stand th.tag{width:0}  /* kept as a zero-width column: hiding it would leave the lines' colspan to invent a column that steals width from the names */
-  .stand th.nm{width:auto}
-  .stand .note .sm{display:inline}
+/* Cutoff lines: the first row below the bye spots and the first below the playoff spots carry a dark rule in place of the hairline. */
+.stand tr.cut td{border-top-color:var(--ink)}
+/* A panel too narrow for every column drops points against, the percent signs and the long header first; a phone also drops the move
+   arrows, so the names keep their room. */
+@container (max-width:560px){
+  .stand .pa,.stand td.od i,.stand th .lg{display:none}
+  .stand th{letter-spacing:.04em} .stand .od,.stand th.od.po{width:38px}
 }
-.stand .cut + tr td{border-top:0}
 @media (max-width:680px){
-  .stand .rk{width:20px} .stand .mv{width:22px} .stand .rec{width:38px} .stand .res{width:46px} .stand .num{width:54px} .stand td.num{font-size:12px}
+  .stand .rk{width:20px} .stand .mv{width:22px} .stand .rec{width:38px} .stand .res{width:46px} .stand .num{width:44px} .stand td.num{font-size:12px}
   .stand th{letter-spacing:.04em} .stand th .lg{display:none}
+}
+@container (max-width:360px){
+  .stand .mv{display:none} .stand .od,.stand th.od.po{width:30px} .stand th.od:last-child{width:39px}
+  .stand .rec{width:32px} .stand .num{width:38px} .stand td.nm{padding-right:2px}
 }
 .meta .crumbs a{color:var(--fav);text-decoration:none;font-weight:500}
 .meta .crumbs b{color:var(--ink)}
@@ -199,6 +203,7 @@ const LIVE_FILES = ['live.json', 'current.json'], weekFiles = w => ['week' + w +
 let lastSha = null, lastJson = null, apiBlockedUntil = 0;
 const FIRST_WEEK = 6;            // first week the sampler recorded
 let latest = null;               // {hist, nxt, sha} from the newest data commit
+let outlook = null, outlookAt = 0;  // team strengths and the remaining schedule, for the playoff odds; the last good copy is kept
 let viewWeek = (location.hash.match(/^#week(\d+)$/)||[])[1] ? parseInt(RegExp.$1, 10) : null;  // a past week the viewer picked, else auto
 const pastCache = {};
 async function fetchJson(url){ const r = await fetch(url, {cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }
@@ -277,7 +282,7 @@ async function renderView(){
   }
   renderOnce(hist, 'live', topWeek);
 }
-function renderOnce(hist, mode, curWeek){ const txt = JSON.stringify([hist, mode, viewWeek]); if (txt === lastJson) return; lastJson = txt; render(hist, mode, curWeek); }
+function renderOnce(hist, mode, curWeek){ const txt = JSON.stringify([hist, mode, viewWeek, outlook && outlook.ts]); if (txt === lastJson) return; lastJson = txt; render(hist, mode, curWeek); }
 function pickWeek(w){ if (latest && w && w > latest.hist.week) w = null;  // the week ahead has no file of its own; it is the automatic view
   viewWeek = w; lastJson = null; history.replaceState(null, '', w ? '#week' + w : location.pathname); renderView(); }
 const decidedOf = m => { const lp = m.leftPct; const leftAhead = m.leftScore > m.rightScore, rightAhead = m.rightScore > m.leftScore;
@@ -303,11 +308,13 @@ async function load(){
         if (sha === lastSha) return;
         const hist = await firstJson(LIVE_FILES.flatMap(f => [jsd(sha, f), raw(sha, f)]));
         let nxt = null; try { nxt = await fetchJson(jsd(sha, 'next.json')); } catch(e) {}
+        try { outlook = await fetchJson(jsd(sha, 'outlook.json')); outlookAt = Date.now(); } catch(e) {}
         lastSha = sha; show(hist, nxt, sha); return;
       }
       if (r.status === 403 || r.status === 429) apiBlockedUntil = Date.now() + 10*60*1000;
     }
     // Fallback: the branch file through GitHub's CDN, which can lag up to 5 minutes.
+    if (Date.now() - outlookAt > 30*60*1000) { try { outlook = await fetchJson(raw('odds-data', 'outlook.json') + '?t=' + Date.now()); outlookAt = Date.now(); } catch(e) {} }
     show(await firstJson(LIVE_FILES.map(f => raw('odds-data', f) + '?t=' + Date.now())), null, null);
   } catch(e){ const g=document.getElementById('grid'); if(!g.children.length) g.innerHTML='<div class="empty">No samples yet. The sampler runs about once a minute during game windows.</div>'; }
 }
@@ -334,6 +341,65 @@ function advance(base, matchups){
 const PLAYOFF_SPOTS = 6, BYE_SPOTS = 2, PLAYOFF_START_WEEK = 15;  // league settings: 6 teams, playoffs in Weeks 15, 16 and 17
 // Yahoo's order: winning percentage, then points for.
 const ranked = base => Object.entries(base.teams).map(([id, t]) => ({id: +id, ...t, pct: (t.w + t.t/2) / Math.max(1, t.w + t.l + t.t)})).sort((x, y) => y.pct - x.pct || y.pf - x.pf);
+// Playoff, bye and title odds: the rest of the season played out SIMS times. This week's games follow Yahoo's live win odds, with scores
+// spread around the live projections by how many players each side still has to play. Later weeks and the playoff bracket draw each
+// team's score around its strength from the sampler's outlook file, nudged toward Yahoo's projection for that week (by half the gap, five
+// points at most: those projections lean low until lineups are set). Seeding is the standings order, winning percentage then points for;
+// the top two seeds sit out the first round, and the bracket is not reseeded (1 plays the 4/5 winner, 2 plays the 3/6 winner). The random
+// draws are seeded by the week, so the same data gives every viewer the same numbers.
+const SIMS = 20000;
+function simulate(base, matchups, week, out){
+  if (!base || !out || !out.teams || !out.weeks || week > out.regWeeks) return null;
+  const ids = Object.keys(base.teams), n = ids.length, ix = {}; ids.forEach((id, i) => ix[id] = i);
+  if (n < PLAYOFF_SPOTS || ids.some(id => out.teams[id] == null)) return null;
+  const mu = ids.map(id => out.teams[id]), sd = out.sd || 22.5, shock = out.shock == null ? 5 : out.shock, perPlayer = sd / 3;  // nine starters
+  const sides = m => m.id.split('v').map(id => ix[id]);
+  const covers = list => { const seen = new Set(list.flatMap(sides)); return seen.size === n && !seen.has(undefined); };
+  if (!covers(matchups)) return null;
+  const cur = matchups.map(m => { const [a, b] = sides(m), rem = v => v == null ? 9 : v;
+    return {a, b, lp: m.leftProj, rp: m.rightProj, pct: m.leftPct, sa: perPlayer * Math.sqrt(rem(m.leftRem)), sb: perPlayer * Math.sqrt(rem(m.rightRem)), over: m.leftRem === 0 && m.rightRem === 0}; });
+  const fut = [];
+  for (let w = week + 1; w <= out.regWeeks; w++) {
+    const games = out.weeks[w]; if (!games || !covers(games)) return null;
+    const lean = (i, p) => mu[i] + (p > 0 ? Math.max(-10, Math.min(10, p - mu[i])) / 2 : 0);
+    fut.push(games.map(g => { const [a, b] = sides(g); return {a, b, ma: lean(a, g.leftProj), mb: lean(b, g.rightProj)}; }));
+  }
+  let a32 = (week * 7919 + 17) >>> 0, spare = null;
+  const rnd = () => { a32 = a32 + 0x6D2B79F5 | 0; let t = Math.imul(a32 ^ a32 >>> 15, 1 | a32); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const gauss = () => { if (spare != null) { const s = spare; spare = null; return s; } let u, v, s; do { u = rnd() * 2 - 1; v = rnd() * 2 - 1; s = u * u + v * v; } while (s >= 1 || s === 0); const f = Math.sqrt(-2 * Math.log(s) / s); spare = v * f; return u * f; };
+  const w0 = ids.map(id => base.teams[id].w + base.teams[id].t / 2), pf0 = ids.map(id => base.teams[id].pf);
+  const w = new Float64Array(n), pf = new Float64Array(n), sh = new Float64Array(n), order = ids.map((_, i) => i);
+  const po = new Uint32Array(n), bye = new Uint32Array(n), champ = new Uint32Array(n);
+  const game = (x, y) => mu[x] + sh[x] + gauss() * sd > mu[y] + sh[y] + gauss() * sd ? x : y;
+  for (let s = 0; s < SIMS; s++) {
+    for (let i = 0; i < n; i++) { w[i] = w0[i]; pf[i] = pf0[i]; sh[i] = gauss() * shock; }
+    for (const m of cur) {
+      let ls = m.lp, rs = m.rp, lw;
+      if (m.over) lw = ls > rs ? 1 : ls < rs ? 0 : .5;
+      else {
+        // The winner comes from Yahoo's odds; the scores are redrawn until they agree with it (the projections stand in if they never do).
+        const want = m.pct == null ? null : rnd() * 100 < m.pct;
+        for (let k = 0; k < 40; k++) { ls = m.lp + gauss() * m.sa; rs = m.rp + gauss() * m.sb; if (want == null || ls > rs === want) break; if (k === 39) { ls = m.lp; rs = m.rp; } }
+        lw = (want == null ? ls > rs : want) ? 1 : 0;
+      }
+      w[m.a] += lw; w[m.b] += 1 - lw; pf[m.a] += ls; pf[m.b] += rs;
+    }
+    for (const games of fut) for (const g of games) {
+      const x = g.ma + sh[g.a] + gauss() * sd, y = g.mb + sh[g.b] + gauss() * sd;
+      pf[g.a] += x; pf[g.b] += y; if (x > y) w[g.a]++; else w[g.b]++;
+    }
+    for (let i = 1; i < n; i++) {  // insertion sort: twelve teams, far quicker here than Array.sort with a comparator
+      const t = order[i]; let j = i - 1;
+      while (j >= 0 && (w[order[j]] < w[t] || (w[order[j]] === w[t] && pf[order[j]] < pf[t]))) { order[j + 1] = order[j]; j--; }
+      order[j + 1] = t;
+    }
+    for (let k = 0; k < PLAYOFF_SPOTS; k++) po[order[k]]++;
+    for (let k = 0; k < BYE_SPOTS; k++) bye[order[k]]++;
+    champ[game(game(order[0], game(order[3], order[4])), game(order[1], game(order[2], order[5])))]++;
+  }
+  const res = {}; ids.forEach((id, i) => res[id] = {po: po[i] / SIMS * 100, bye: bye[i] / SIMS * 100, champ: champ[i] / SIMS * 100});
+  return res;
+}
 const DAYS = {Tue:0,Wed:1,Thu:2,Fri:3,Sat:4,Sun:5,Mon:6};  // a fantasy week runs Tuesday to Monday, so a Wednesday game (Thanksgiving Eve) comes before Thursday's
 const dayOf = a => ((a.game||'').match(/^(Thu|Fri|Sat|Sun|Mon|Tue|Wed)/)||[])[1];
 // The next game day across a whole slate, so 'still to come' lists only the players in the next games (Thursday's starters, say).
@@ -492,20 +558,23 @@ function render(hist, mode, curWeek){
     const ext = k => { const v = now.map(t => t[k]); return [Math.max(...v), Math.min(...v)]; };
     const [pfMax, pfMin] = ext('pf'), [paMax, paMin] = ext('pa');
     const mark = (v, good, bad, what) => v === good ? ` class="hi" title="${what[0]}"` : v === bad ? ` class="lo" title="${what[1]}"` : '';
-    const head = `<thead><tr><th class="rk">#</th><th class="mv"></th><th class="nm">Manager</th><th class="rec">Rec<span class="lg">ord</span></th><th class="res">Wk ${hist.week}</th><th class="num">PF</th><th class="num">PA</th><th class="tag"></th></tr></thead>`;
+    // The three odds columns appear once the sampler's outlook file is there to simulate from, and go once the regular season is over.
+    const sim = simulate(hist.base, last.matchups, hist.week, outlook);
+    const odd = (v, what) => `<td class="od${v <= 0 ? ' z' : v >= 100 ? ' in' : ''}" title="${what} in ${v < .05 && v > 0 ? '<0.1' : v > 99.95 && v < 100 ? '>99.9' : v.toFixed(1)}% of ${SIMS.toLocaleString()} simulated finishes">${v <= 0 ? 0 : v >= 100 ? 100 : v < 1 ? '&lt;1' : v > 99 ? '&gt;99' : Math.round(v)}<i>%</i></td>`;
+    const odds = t => sim ? odd(sim[t.id].po, 'Makes the playoffs') + odd(sim[t.id].bye, 'Earns a first-round bye') + odd(sim[t.id].champ, 'Wins the Cup') : '';
+    const head = `<thead><tr><th class="rk">#</th><th class="mv"></th><th class="nm">Manager</th><th class="rec">Rec<span class="lg">ord</span></th><th class="res">Wk ${hist.week}</th><th class="num">PF</th><th class="num pa">PA</th>${sim ? '<th class="od po">P<span class="lg">lay</span>o<span class="lg">ffs</span></th><th class="od">Bye</th><th class="od">Title</th>' : ''}</tr></thead>`;
     // A matchup still in play carries the team's own win odds next to its projected result; a decided one is just the W or L.
     const live = t => t.res !== 'T' && t.odds != null && t.odds > 0 && t.odds < 100;
     // The arrow is the move from where the team stood entering the week.
     const row = (t, i) => { const mv = was[t.id] - (i + 1);
-      return `<tr><td class="rk">${i + 1}</td><td class="mv ${mv > 0 ? 'up' : mv < 0 ? 'down' : ''}">${mv > 0 ? '▲' + mv : mv < 0 ? '▼' + (-mv) : ''}</td><td class="nm">${esc(MANAGERS[t.id] || 'Team ' + t.id)}</td><td class="rec">${t.w}-${t.l}${t.t ? '-' + t.t : ''}</td><td class="res ${t.res}"${live(t) ? ` title="Yahoo gives ${t.odds}% to win"` : ''}>${t.res}${live(t) ? `<span class="p">${t.odds}%</span>` : ''}</td><td class="num"><span${mark(t.pf, pfMax, pfMin, ['Most points for', 'Fewest points for'])}>${Math.round(t.pf)}</span></td><td class="num"><span${mark(t.pa, paMin, paMax, ['Fewest points against', 'Most points against'])}>${Math.round(t.pa)}</span></td><td class="tag"></td></tr>`; };
-    // A labeled rule under the last team on the right side of each cutoff: the top two skip the first round, the top six make the playoffs.
-    const cut = rank => rank === BYE_SPOTS ? `<tr class="cut"><td colspan="8"><span>First-round bye</span></td></tr>` : rank === PLAYOFF_SPOTS ? `<tr class="cut"><td colspan="8"><span>Playoff line</span></td></tr>` : '';
-    const table = `<table>${head}<tbody>${now.map((t, i) => row(t, i) + cut(i + 1)).join('')}</tbody></table>`;
+      return `<tr${i === BYE_SPOTS || i === PLAYOFF_SPOTS ? ' class="cut"' : ''}><td class="rk">${i + 1}</td><td class="mv ${mv > 0 ? 'up' : mv < 0 ? 'down' : ''}">${mv > 0 ? '▲' + mv : mv < 0 ? '▼' + (-mv) : ''}</td><td class="nm">${esc(MANAGERS[t.id] || 'Team ' + t.id)}</td><td class="rec">${t.w}-${t.l}${t.t ? '-' + t.t : ''}</td><td class="res ${t.res}"${live(t) ? ` title="Yahoo gives ${t.odds}% to win"` : ''}>${t.res}${live(t) ? `<span class="p">${t.odds}%</span>` : ''}</td><td class="num"><span${mark(t.pf, pfMax, pfMin, ['Most points for', 'Fewest points for'])}>${Math.round(t.pf)}</span></td><td class="num pa"><span${mark(t.pa, paMin, paMax, ['Fewest points against', 'Most points against'])}>${Math.round(t.pa)}</span></td>${odds(t)}</tr>`; };
+    // A dark rule above the first team on the wrong side of each cutoff: the top two skip the first round, the top six make the playoffs.
+    const table = `<table>${head}<tbody>${now.map(row).join('')}</tbody></table>`;
     // Regular-season weeks still to play once this one is in the books.
     const left = PLAYOFF_START_WEEK - 1 - hist.week;
     const toGo = left > 1 ? `${left} weeks left before playoffs` : left === 1 ? '1 week left before playoffs' : left === 0 ? 'last week before playoffs' : '';
-    st.innerHTML = `<div class="hd"><span class="lab">${weekDone ? 'Standings' : 'Projected standings'} after Week ${hist.week}</span><span class="note">${toGo}<span class="sm">${toGo ? ' · ' : ''}lines mark the first-round bye and the playoff cut</span></span></div>` +
-      table;
+    st.innerHTML = `<div class="hd"><span class="lab">${weekDone ? 'Standings' : 'Projected standings'} after Week ${hist.week}</span><span class="note">${toGo}${toGo ? ' · ' : ''}lines mark the first-round bye and the playoff cut</span></div>` +
+      table + (sim ? `<div class="foot">Playoffs, Bye and Title odds: ${SIMS.toLocaleString()} simulated finishes from Yahoo's live win odds, each team's projections and scoring this season, and the remaining schedule.</div>` : '');
   }
   document.getElementById('band').classList.toggle('solo', !st.innerHTML);
 }
