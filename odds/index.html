@@ -352,7 +352,11 @@ function simulate(base, matchups, week, out){
   if (!base || !out || !out.teams || !out.weeks || week > out.regWeeks) return null;
   const ids = Object.keys(base.teams), n = ids.length, ix = {}; ids.forEach((id, i) => ix[id] = i);
   if (n < PLAYOFF_SPOTS || ids.some(id => out.teams[id] == null)) return null;
-  const mu = ids.map(id => out.teams[id]), sd = out.sd || 22.5, shock = out.shock == null ? 5 : out.shock, perPlayer = sd / 3;  // nine starters
+  // How much of a team's edge over the league average is carried forward. Scoring this season says about 0.8 of it holds up from one
+  // week to the next; FantasyPros' title odds (30 November 2026) are matched best by 0.25, close to calling every playoff game a coin
+  // flip. Half is the blend of the two.
+  const raw = ids.map(id => out.teams[id]), avg = raw.reduce((x, y) => x + y, 0) / n, carry = out.carry == null ? .5 : out.carry;
+  const mu = raw.map(v => avg + carry * (v - avg)), sd = out.sd || 22.5, shock = out.shock == null ? 5 : out.shock, perPlayer = sd / 3;  // nine starters
   const sides = m => m.id.split('v').map(id => ix[id]);
   const covers = list => { const seen = new Set(list.flatMap(sides)); return seen.size === n && !seen.has(undefined); };
   if (!covers(matchups)) return null;

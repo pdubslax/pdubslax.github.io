@@ -290,7 +290,9 @@ def refresh_outlook(out_dir, week, max_age_min=30):
         weeks[str(w)] = [dict(id=r["id"], leftProj=r["leftProj"], rightProj=r["rightProj"]) for r in rows]
     # "sd": how far a team lands from its expected score in one week. "shock": how far its true strength may sit from the estimate
     # for the whole stretch (injuries, a waiver hit); together they make the 23 points a team's weeks have spread by this season.
-    dump(dict(v=OUTLOOK_V, ts=now.isoformat(timespec="seconds"), through=through, regWeeks=REG_WEEKS, sd=22.5, shock=5.0,
+    # "carry": the share of a team's edge over the league average that the page carries into later weeks and the playoffs. A backtest
+    # on this season puts it near 0.8; FantasyPros' title odds on 2026-11-30 fit 0.25 best. 0.5 splits the difference.
+    dump(dict(v=OUTLOOK_V, ts=now.isoformat(timespec="seconds"), through=through, regWeeks=REG_WEEKS, sd=22.5, shock=5.0, carry=0.5,
               teams=teams, weeks=weeks, past=past), path)
     print(f"outlook: strengths through week {through}, schedule for {len(weeks)} weeks")
 
