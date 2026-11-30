@@ -10,7 +10,7 @@ A weekly newsletter for members of the Harry Koch Memorial Cup Fantasy Football 
 
 ## Koch Safari League Preview Watch Guide for Tonight
 
-We have reached the twilight hours of Week 12, and all but 1 of the matchups have been settled - five managers are already lying pale, cold and drained of all life, sparkling like [the skin of a killer](https://www.youtube.com/watch?v=DQEByiPlDwU). The lone survivor is a proper Team Edward vs Team Jacob standoff: a vampire and a werewolf [sharing one tent](https://www.youtube.com/watch?v=Fbi_WZfuoEM), each convinced he is hotter than the other.
+We have reached the twilight hours of Week 12, and all but 1 of the matchups have been settled. Playoff byes and qualification are all still actively in flux. To the five managers who've earned their L with [forgettable](https://www.youtube.com/watch?v=TcpNZGE3dJw) performances - I hope you were enjoying time with friends and family. To those who have already secured their W, I can only assume you did so at the expense of spending time with loved ones, and you should feel [ashamed](https://www.slashfilm.com/img/gallery/check-out-the-freaky-animatronic-baby-cut-from-the-twilight-saga-breaking-dawn-part-2/intro-import.jpg). And to any managers still locked in a [Team Edward vs Team Jacob](https://www.youtube.com/watch?v=Fbi_WZfuoEM) standoff, may the best man win. It's the MNFP.
 
 <br/>
 
