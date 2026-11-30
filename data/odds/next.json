@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-11-30T22:15:32+00:00",
+ "ts": "2026-11-30T22:35:47+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -11,9 +11,9 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-4",
    "leftScore": 0.0,
-   "leftProj": 103.59,
+   "leftProj": 103.58,
    "rightScore": 0.0,
-   "rightProj": 97.95,
+   "rightProj": 98.01,
    "leftPct": 55,
    "leftRem": 8,
    "rightRem": 8,
@@ -107,11 +107,11 @@
      "player": "J. Croskey-Merritt",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 10.06,
+     "rem": 10.05,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.06,
-     "live": 10.06,
+     "proj": 10.05,
+     "live": 10.05,
      "game": "Sun 1:00 pm @ Ten"
     },
     {
@@ -142,11 +142,11 @@
      "player": "J. Allen",
      "pos": "QB",
      "slot": "QB",
-     "rem": 24.99,
+     "rem": 25.05,
      "state": "pending",
      "pts": 0.0,
-     "proj": 24.99,
-     "live": 24.99,
+     "proj": 25.05,
+     "live": 25.05,
      "game": "Sun 4:25 pm @ NE"
     },
     {
@@ -235,9 +235,9 @@
    "right": "James Ray Ervin Yonts",
    "rightRec": "7-4",
    "leftScore": 0.0,
-   "leftProj": 100.06,
+   "leftProj": 100.05,
    "rightScore": 0.0,
-   "rightProj": 124.0,
+   "rightProj": 124.02,
    "leftPct": 30,
    "leftRem": 8,
    "rightRem": 9,
@@ -317,11 +317,11 @@
      "player": "J. Waddle",
      "pos": "WR",
      "slot": "WR",
-     "rem": 10.63,
+     "rem": 10.62,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.63,
-     "live": 10.63,
+     "proj": 10.62,
+     "live": 10.62,
      "game": "Sun 4:05 pm vs Mia"
     },
     {
@@ -363,11 +363,11 @@
      "player": "D. Prescott",
      "pos": "QB",
      "slot": "QB",
-     "rem": 18.79,
+     "rem": 18.8,
      "state": "pending",
      "pts": 0.0,
-     "proj": 18.79,
-     "live": 18.79,
+     "proj": 18.8,
+     "live": 18.8,
      "game": "Mon 8:15 pm @ Sea"
     },
     {
@@ -407,11 +407,11 @@
      "player": "R. Odunze",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 11.07,
+     "rem": 11.08,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.07,
-     "live": 11.07,
+     "proj": 11.08,
+     "live": 11.08,
      "game": "Sun 1:00 pm vs Jax"
     },
     {
@@ -458,7 +458,7 @@
    "leftScore": 0.0,
    "leftProj": 131.14,
    "rightScore": 0.0,
-   "rightProj": 76.69,
+   "rightProj": 76.68,
    "leftPct": 88,
    "leftRem": 9,
    "rightRem": 7,
@@ -620,11 +620,11 @@
      "player": "J. Williams",
      "pos": "RB",
      "slot": "RB",
-     "rem": 13.18,
+     "rem": 13.17,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.18,
-     "live": 13.18,
+     "proj": 13.17,
+     "live": 13.17,
      "game": "Mon 8:15 pm @ Sea"
     },
     {
@@ -680,10 +680,10 @@
    "right": "I think we have corum",
    "rightRec": "5-6",
    "leftScore": 0.0,
-   "leftProj": 85.28,
+   "leftProj": 85.35,
    "rightScore": 0.0,
-   "rightProj": 124.95,
-   "leftPct": 19,
+   "rightProj": 124.88,
+   "leftPct": 17,
    "leftRem": 8,
    "rightRem": 9,
    "shotgun": [
@@ -729,11 +729,11 @@
      "player": "DJ Moore",
      "pos": "WR",
      "slot": "WR",
-     "rem": 12.27,
+     "rem": 12.34,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.27,
-     "live": 12.27,
+     "proj": 12.34,
+     "live": 12.34,
      "game": "Sun 4:25 pm @ NE"
     },
     {
@@ -770,17 +770,6 @@
      "game": "Sun 4:25 pm vs Car"
     },
     {
-     "player": "B. Knight",
-     "pos": "RB",
-     "slot": "RB",
-     "rem": 6.8,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 6.8,
-     "live": 6.8,
-     "game": "Sun 4:05 pm vs Phi"
-    },
-    {
      "player": "A. Williams",
      "pos": "WR",
      "slot": "W/R/T",
@@ -790,6 +779,17 @@
      "proj": 6.14,
      "live": 6.14,
      "game": "Sun 1:00 pm @ Ten"
+    },
+    {
+     "player": "B. Knight",
+     "pos": "RB",
+     "slot": "RB",
+     "rem": 3.85,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 3.85,
+     "live": 3.85,
+     "game": "Sun 4:05 pm vs Phi"
     }
    ],
    "rightActive": [
@@ -808,11 +808,11 @@
      "player": "J. Cook III",
      "pos": "RB",
      "slot": "RB",
-     "rem": 18.31,
+     "rem": 18.22,
      "state": "pending",
      "pts": 0.0,
-     "proj": 18.31,
-     "live": 18.31,
+     "proj": 18.22,
+     "live": 18.22,
      "game": "Sun 4:25 pm @ NE"
     },
     {
@@ -852,11 +852,11 @@
      "player": "R. Stevenson",
      "pos": "RB",
      "slot": "RB",
-     "rem": 12.31,
+     "rem": 12.27,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.31,
-     "live": 12.31,
+     "proj": 12.27,
+     "live": 12.27,
      "game": "Sun 4:25 pm vs Buf"
     },
     {
@@ -885,11 +885,11 @@
      "player": "D. Kincaid",
      "pos": "TE",
      "slot": "TE",
-     "rem": 8.84,
+     "rem": 8.9,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.84,
-     "live": 8.84,
+     "proj": 8.9,
+     "live": 8.9,
      "game": "Sun 4:25 pm @ NE"
     }
    ]
@@ -901,7 +901,7 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "4-7",
    "leftScore": 0.0,
-   "leftProj": 127.27,
+   "leftProj": 127.32,
    "rightScore": 0.0,
    "rightProj": 122.49,
    "leftPct": 54,
@@ -1001,11 +1001,11 @@
      "player": "K. Shakir",
      "pos": "WR",
      "slot": "WR",
-     "rem": 9.4,
+     "rem": 9.45,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.4,
-     "live": 9.4,
+     "proj": 9.45,
+     "live": 9.45,
      "game": "Sun 4:25 pm @ NE"
     }
    ],
@@ -1118,7 +1118,7 @@
    "right": "RosterMogged",
    "rightRec": "5-6",
    "leftScore": 0.0,
-   "leftProj": 112.27,
+   "leftProj": 112.28,
    "rightScore": 0.0,
    "rightProj": 78.02,
    "leftPct": 80,
@@ -1156,11 +1156,11 @@
      "player": "J. Coleman",
      "pos": "RB",
      "slot": "RB",
-     "rem": 15.11,
+     "rem": 15.12,
      "state": "pending",
      "pts": 0.0,
-     "proj": 15.11,
-     "live": 15.11,
+     "proj": 15.12,
+     "live": 15.12,
      "game": "Sun 4:05 pm vs Mia"
     },
     {
