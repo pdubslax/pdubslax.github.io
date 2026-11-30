@@ -134,6 +134,9 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
 .stand td.od i{font-style:normal;font-size:10.5px;color:var(--muted);margin-left:1px}
 .stand td.od.z{color:var(--muted);opacity:.55} .stand td.od.in{color:var(--win);font-weight:600} .stand td.od.in i{color:inherit}
 .stand .foot{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.4}
+.stand .swing{font-family:var(--mono);font-size:11.5px;line-height:1.45;border-top:1px solid var(--line);padding-top:6px}
+.stand .swing span{display:block;font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stand .swing b{font-family:var(--body);font-weight:600;font-size:12.5px}
 /* Every number carries the same padding so the digits stay aligned; only the best and worst in a column get the tint. */
 .stand td.num span{padding:1px 4px;border-radius:3px}
 .stand td.num .hi{background:var(--win-soft);color:var(--win)} .stand td.num .lo{background:var(--lock-soft);color:var(--lock)}
@@ -347,6 +350,9 @@ const ranked = base => Object.entries(base.teams).map(([id, t]) => ({id: +id, ..
 // points at most: those projections lean low until lineups are set). Seeding is the standings order, winning percentage then points for;
 // the top two seeds sit out the first round, and the bracket is not reseeded (1 plays the 4/5 winner, 2 plays the 3/6 winner). The random
 // draws are seeded by the week, so the same data gives every viewer the same numbers.
+// The odds weigh every way this week's live games can still end; they do not assume the projected results in the table's other columns.
+// For a team whose own game is still open (each result turning up in at least 2% of the runs), ifW and ifL give the same three odds
+// counted only over the runs it won, and only over the runs it lost.
 const SIMS = 20000;
 function simulate(base, matchups, week, out){
   if (!base || !out || !out.teams || !out.weeks || week > out.regWeeks) return null;
@@ -373,7 +379,9 @@ function simulate(base, matchups, week, out){
   const gauss = () => { if (spare != null) { const s = spare; spare = null; return s; } let u, v, s; do { u = rnd() * 2 - 1; v = rnd() * 2 - 1; s = u * u + v * v; } while (s >= 1 || s === 0); const f = Math.sqrt(-2 * Math.log(s) / s); spare = v * f; return u * f; };
   const w0 = ids.map(id => base.teams[id].w + base.teams[id].t / 2), pf0 = ids.map(id => base.teams[id].pf);
   const w = new Float64Array(n), pf = new Float64Array(n), sh = new Float64Array(n), order = ids.map((_, i) => i);
-  const po = new Uint32Array(n), bye = new Uint32Array(n), champ = new Uint32Array(n);
+  const po = new Uint32Array(n), bye = new Uint32Array(n), champ = new Uint32Array(n), pos = new Uint8Array(n);
+  // Per live game: runs with each result (left win, right win), then playoffs, bye and title for the left team and the right team under each.
+  const open = cur.filter(m => !m.over && m.pct != null); open.forEach(m => { m.runs = new Uint32Array(2); m.tally = new Uint32Array(12); });
   const game = (x, y) => mu[x] + sh[x] + gauss() * sd > mu[y] + sh[y] + gauss() * sd ? x : y;
   for (let s = 0; s < SIMS; s++) {
     for (let i = 0; i < n; i++) { w[i] = w0[i]; pf[i] = pf0[i]; sh[i] = gauss() * shock; }
@@ -386,7 +394,7 @@ function simulate(base, matchups, week, out){
         for (let k = 0; k < 40; k++) { ls = m.lp + gauss() * m.sa; rs = m.rp + gauss() * m.sb; if (want == null || ls > rs === want) break; if (k === 39) { ls = m.lp; rs = m.rp; } }
         lw = (want == null ? ls > rs : want) ? 1 : 0;
       }
-      w[m.a] += lw; w[m.b] += 1 - lw; pf[m.a] += ls; pf[m.b] += rs;
+      w[m.a] += lw; w[m.b] += 1 - lw; pf[m.a] += ls; pf[m.b] += rs; m.res = lw ? 0 : 1;
     }
     for (const games of fut) for (const g of games) {
       const x = g.ma + sh[g.a] + gauss() * sd, y = g.mb + sh[g.b] + gauss() * sd;
@@ -399,9 +407,20 @@ function simulate(base, matchups, week, out){
     }
     for (let k = 0; k < PLAYOFF_SPOTS; k++) po[order[k]]++;
     for (let k = 0; k < BYE_SPOTS; k++) bye[order[k]]++;
-    champ[game(game(order[0], game(order[3], order[4])), game(order[1], game(order[2], order[5])))]++;
+    const cup = game(game(order[0], game(order[3], order[4])), game(order[1], game(order[2], order[5]))); champ[cup]++;
+    if (open.length) {
+      for (let k = 0; k < n; k++) pos[order[k]] = k;
+      for (const m of open) { const o = m.res * 6, T = m.tally; m.runs[m.res]++;
+        if (pos[m.a] < PLAYOFF_SPOTS) T[o]++; if (pos[m.a] < BYE_SPOTS) T[o + 1]++; if (cup === m.a) T[o + 2]++;
+        if (pos[m.b] < PLAYOFF_SPOTS) T[o + 3]++; if (pos[m.b] < BYE_SPOTS) T[o + 4]++; if (cup === m.b) T[o + 5]++; }
+    }
   }
   const res = {}; ids.forEach((id, i) => res[id] = {po: po[i] / SIMS * 100, bye: bye[i] / SIMS * 100, champ: champ[i] / SIMS * 100});
+  for (const m of open) {
+    if (Math.min(m.runs[0], m.runs[1]) < SIMS * .02) continue;
+    const cut = (r, side) => { const o = r * 6 + side * 3, c = m.runs[r] / 100; return {po: m.tally[o] / c, bye: m.tally[o + 1] / c, champ: m.tally[o + 2] / c}; };
+    Object.assign(res[ids[m.a]], {ifW: cut(0, 0), ifL: cut(1, 0)}); Object.assign(res[ids[m.b]], {ifW: cut(1, 1), ifL: cut(0, 1)});
+  }
   return res;
 }
 const DAYS = {Tue:0,Wed:1,Thu:2,Fri:3,Sat:4,Sun:5,Mon:6};  // a fantasy week runs Tuesday to Monday, so a Wednesday game (Thanksgiving Eve) comes before Thursday's
@@ -564,8 +583,18 @@ function render(hist, mode, curWeek){
     const mark = (v, good, bad, what) => v === good ? ` class="hi" title="${what[0]}"` : v === bad ? ` class="lo" title="${what[1]}"` : '';
     // The three odds columns appear once the sampler's outlook file is there to simulate from, and go once the regular season is over.
     const sim = simulate(hist.base, last.matchups, hist.week, outlook);
-    const odd = (v, what) => `<td class="od${v <= 0 ? ' z' : v >= 100 ? ' in' : ''}" title="${what} in ${v < .05 && v > 0 ? '<0.1' : v > 99.95 && v < 100 ? '>99.9' : v.toFixed(1)}% of ${SIMS.toLocaleString()} simulated finishes">${v <= 0 ? 0 : v >= 100 ? 100 : v < 1 ? '&lt;1' : v > 99 ? '&gt;99' : Math.round(v)}<i>%</i></td>`;
-    const odds = t => sim ? odd(sim[t.id].po, 'Makes the playoffs') + odd(sim[t.id].bye, 'Earns a first-round bye') + odd(sim[t.id].champ, 'Wins the Cup') : '';
+    const pc = v => v <= 0 ? '0' : v >= 100 ? '100' : v < 1 ? '<1' : v > 99 ? '>99' : String(Math.round(v));
+    const odd = (t, k, what) => { const v = sim[t.id][k], W = sim[t.id].ifW, L = sim[t.id].ifL;
+      return `<td class="od${v <= 0 ? ' z' : v >= 100 ? ' in' : ''}" title="${what} in ${v < .05 && v > 0 ? '<0.1' : v > 99.95 && v < 100 ? '>99.9' : v.toFixed(1)}% of ${SIMS.toLocaleString()} simulated finishes${W ? ` (${esc(pc(W[k]))}% with a win this week, ${esc(pc(L[k]))}% with a loss)` : ''}">${esc(pc(v))}<i>%</i></td>`; };
+    const odds = t => sim ? odd(t, 'po', 'Makes the playoffs') + odd(t, 'bye', 'Earns a first-round bye') + odd(t, 'champ', 'Wins the Cup') : '';
+    // What the games still open are worth, in words, while there are only one or two of them (Sunday night and Monday): each side's odds
+    // with a win and with a loss, for whichever of the three move by two points or more.
+    const openGames = sim ? last.matchups.filter(m => sim[sideIds(m)[0]] && sim[sideIds(m)[0]].ifW) : [];
+    const stake = id => { const W = sim[id].ifW, L = sim[id].ifL;
+      const bits = [['po', 'playoffs'], ['bye', 'bye'], ['champ', 'title']].filter(([k]) => Math.abs(W[k] - L[k]) >= 2).map(([k, nm], i) => `${nm} ${esc(pc(W[k]))}%${i ? ' or ' : ' with a win, '}${esc(pc(L[k]))}%${i ? '' : ' with a loss'}`);
+      return bits.length ? `<div><b>${esc(MANAGERS[id] || 'Team ' + id)}</b>: ${bits.join(' · ')}</div>` : ''; };
+    const swing = openGames.length && openGames.length <= 2 ? openGames.map(m => { const rows = sideIds(m).map(stake).join('');
+      return rows ? `<div class="swing"><span>Riding on ${esc(shortName(m, 0))} vs ${esc(shortName(m, 1))}</span>${rows}</div>` : ''; }).join('') : '';
     const head = `<thead><tr><th class="rk">#</th><th class="mv"></th><th class="nm">Manager</th><th class="rec">Rec<span class="lg">ord</span></th><th class="res">Wk ${hist.week}</th><th class="num">PF</th><th class="num pa">PA</th>${sim ? '<th class="od po">P<span class="lg">lay</span>o<span class="lg">ffs</span></th><th class="od">Bye</th><th class="od">Title</th>' : ''}</tr></thead>`;
     // A matchup still in play carries the team's own win odds next to its projected result; a decided one is just the W or L.
     const live = t => t.res !== 'T' && t.odds != null && t.odds > 0 && t.odds < 100;
@@ -578,7 +607,7 @@ function render(hist, mode, curWeek){
     const left = PLAYOFF_START_WEEK - 1 - hist.week;
     const toGo = left > 1 ? `${left} weeks left before playoffs` : left === 1 ? '1 week left before playoffs' : left === 0 ? 'last week before playoffs' : '';
     st.innerHTML = `<div class="hd"><span class="lab">${weekDone ? 'Standings' : 'Projected standings'} after Week ${hist.week}</span><span class="note">${toGo}${toGo ? ' · ' : ''}lines mark the first-round bye and the playoff cut</span></div>` +
-      table + (sim ? `<div class="foot">Playoffs, Bye and Title odds: ${SIMS.toLocaleString()} simulated finishes from Yahoo's live win odds, each team's projections and scoring this season, and the remaining schedule.</div>` : '');
+      table + swing + (sim ? `<div class="foot">${weekDone ? `Playoffs, Bye and Title are odds over ${SIMS.toLocaleString()} simulated finishes of the remaining schedule and the bracket.` : `Rank, record and points assume this week's projections hold. The three odds columns do not: ${SIMS.toLocaleString()} simulated finishes weigh every game still in play by Yahoo's live win odds, then play out the rest.`}</div>` : '');
   }
   document.getElementById('band').classList.toggle('solo', !st.innerHTML);
 }
