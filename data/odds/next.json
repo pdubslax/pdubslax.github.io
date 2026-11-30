@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-11-30T04:31:10+00:00",
+ "ts": "2026-11-30T04:55:20+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -107,11 +107,11 @@
      "player": "J. Croskey-Merritt",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 9.87,
+     "rem": 9.88,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.87,
-     "live": 9.87,
+     "proj": 9.88,
+     "live": 9.88,
      "game": "Sun 1:00 pm @ Ten"
     },
     {
@@ -164,11 +164,11 @@
      "player": "C. Tate",
      "pos": "WR",
      "slot": "WR",
-     "rem": 12.66,
+     "rem": 12.65,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.66,
-     "live": 12.66,
+     "proj": 12.65,
+     "live": 12.65,
      "game": "Sun 1:00 pm vs Was"
     },
     {
@@ -197,11 +197,11 @@
      "player": "DK Metcalf",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 8.71,
+     "rem": 8.7,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.71,
-     "live": 8.71,
+     "proj": 8.7,
+     "live": 8.7,
      "game": "Sun 8:20 pm vs Hou"
     },
     {
@@ -219,11 +219,11 @@
      "player": "C. Otton",
      "pos": "TE",
      "slot": "TE",
-     "rem": 6.13,
+     "rem": 6.14,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.13,
-     "live": 6.13,
+     "proj": 6.14,
+     "live": 6.14,
      "game": "Sun 1:00 pm vs LAC"
     }
    ]
@@ -1225,11 +1225,11 @@
      "player": "C. Okonkwo",
      "pos": "TE",
      "slot": "TE",
-     "rem": 9.03,
+     "rem": 9.02,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.03,
-     "live": 9.03,
+     "proj": 9.02,
+     "live": 9.02,
      "game": "Sun 1:00 pm @ Ten"
     },
     {
