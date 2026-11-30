@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-11-30T20:54:30+00:00",
+ "ts": "2026-11-30T21:14:46+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -13,7 +13,7 @@
    "leftScore": 0.0,
    "leftProj": 103.55,
    "rightScore": 0.0,
-   "rightProj": 97.97,
+   "rightProj": 97.95,
    "leftPct": 55,
    "leftRem": 8,
    "rightRem": 8,
@@ -164,11 +164,11 @@
      "player": "C. Tate",
      "pos": "WR",
      "slot": "WR",
-     "rem": 12.83,
+     "rem": 12.81,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.83,
-     "live": 12.83,
+     "proj": 12.81,
+     "live": 12.81,
      "game": "Sun 1:00 pm vs Was"
     },
     {
@@ -237,7 +237,7 @@
    "leftScore": 0.0,
    "leftProj": 100.06,
    "rightScore": 0.0,
-   "rightProj": 123.98,
+   "rightProj": 123.96,
    "leftPct": 30,
    "leftRem": 8,
    "rightRem": 9,
@@ -440,11 +440,11 @@
      "player": "Commanders",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 7.39,
+     "rem": 7.37,
      "state": "pending",
      "pts": 0.0,
-     "proj": 7.39,
-     "live": 7.39,
+     "proj": 7.37,
+     "live": 7.37,
      "game": "Sun 1:00 pm @ Ten"
     }
    ]
@@ -682,10 +682,10 @@
    "leftScore": 0.0,
    "leftProj": 88.23,
    "rightScore": 0.0,
-   "rightProj": 112.59,
-   "leftPct": 28,
+   "rightProj": 124.9,
+   "leftPct": 19,
    "leftRem": 8,
-   "rightRem": 8,
+   "rightRem": 9,
    "shotgun": [
     {
      "player": "J. Taylor",
@@ -697,20 +697,6 @@
      "state": "bye",
      "slot": "RB",
      "manager": "Tuten Brown",
-     "locked": false,
-     "live": 0.0,
-     "reason": "pts"
-    },
-    {
-     "player": "B. Hall",
-     "pos": "RB",
-     "team": "NYJ",
-     "pts": 0.0,
-     "game": "Bye",
-     "tag": null,
-     "state": "bye",
-     "slot": "RB",
-     "manager": "I think we have corum",
      "locked": false,
      "live": 0.0,
      "reason": "pts"
@@ -852,6 +838,17 @@
      "game": "Sun 4:05 pm vs Mia"
     },
     {
+     "player": "R. Stevenson",
+     "pos": "RB",
+     "slot": "RB",
+     "rem": 12.31,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 12.31,
+     "live": 12.31,
+     "game": "Sun 4:25 pm vs Buf"
+    },
+    {
      "player": "J. Williams",
      "pos": "WR",
      "slot": "WR",
@@ -904,9 +901,9 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "4-7",
    "leftScore": 0.0,
-   "leftProj": 127.27,
+   "leftProj": 127.22,
    "rightScore": 0.0,
-   "rightProj": 122.43,
+   "rightProj": 122.41,
    "leftPct": 54,
    "leftRem": 9,
    "rightRem": 9,
@@ -916,11 +913,11 @@
      "player": "J. Daniels",
      "pos": "QB",
      "slot": "QB",
-     "rem": 25.97,
+     "rem": 25.92,
      "state": "pending",
      "pts": 0.0,
-     "proj": 25.97,
-     "live": 25.97,
+     "proj": 25.92,
+     "live": 25.92,
      "game": "Sun 1:00 pm @ Ten"
     },
     {
@@ -1039,11 +1036,11 @@
      "player": "T. Pollard",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 16.55,
+     "rem": 16.53,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.55,
-     "live": 16.55,
+     "proj": 16.53,
+     "live": 16.53,
      "game": "Sun 1:00 pm vs Was"
     },
     {
@@ -1121,7 +1118,7 @@
    "right": "RosterMogged",
    "rightRec": "5-6",
    "leftScore": 0.0,
-   "leftProj": 112.28,
+   "leftProj": 112.27,
    "rightScore": 0.0,
    "rightProj": 78.02,
    "leftPct": 80,
@@ -1225,11 +1222,11 @@
      "player": "C. Okonkwo",
      "pos": "TE",
      "slot": "TE",
-     "rem": 9.04,
+     "rem": 9.03,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.04,
-     "live": 9.04,
+     "proj": 9.03,
+     "live": 9.03,
      "game": "Sun 1:00 pm @ Ten"
     },
     {
