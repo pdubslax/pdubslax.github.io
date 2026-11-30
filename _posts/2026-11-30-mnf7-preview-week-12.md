@@ -23,11 +23,11 @@ A weekly newsletter for members of the Harry Koch Memorial Cup Fantasy Football 
 
 ### Matchups
 
-**99% - 41.94 points: Zen Buddha Boys 🪷💨 (4-7) vs BDSM AI Stealth Founder (3-8)**  
+**✅ 99% - 41.94 points: Zen Buddha Boys 🪷💨 (4-7) vs BDSM AI Stealth Founder (3-8)**  
 
 
 
-**99% - 30.06 points: Silly Shrek Squad (4-7) vs Alex Michael Pagels (5-6)**  
+**✅ 99% - 30.06 points: Silly Shrek Squad (4-7) vs Alex Michael Pagels (5-6)**  
 
 
 
@@ -39,7 +39,7 @@ A weekly newsletter for members of the Harry Koch Memorial Cup Fantasy Football 
 
 
 
-**99% - 25.69 points: Chubb will Rise Again (6-5) vs Matt #2 Stephano (7-4)**  
+**✅ 99% - 25.69 points: Chubb will Rise Again (6-5) vs Matt #2 Stephano (7-4)**  
 
 
 
