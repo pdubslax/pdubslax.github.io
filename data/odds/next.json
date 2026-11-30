@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-11-30T08:20:44+00:00",
+ "ts": "2026-11-30T08:41:08+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -11,9 +11,9 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-4",
    "leftScore": 0.0,
-   "leftProj": 103.3,
+   "leftProj": 103.27,
    "rightScore": 0.0,
-   "rightProj": 97.86,
+   "rightProj": 97.82,
    "leftPct": 55,
    "leftRem": 8,
    "rightRem": 8,
@@ -52,11 +52,11 @@
      "player": "J. Smith-Njigba",
      "pos": "WR",
      "slot": "WR",
-     "rem": 25.44,
+     "rem": 25.43,
      "state": "pending",
      "pts": 0.0,
-     "proj": 25.44,
-     "live": 25.44,
+     "proj": 25.43,
+     "live": 25.43,
      "game": "Mon 8:15 pm vs Dal"
     },
     {
@@ -118,11 +118,11 @@
      "player": "C. Rodriguez Jr.",
      "pos": "RB",
      "slot": "RB",
-     "rem": 5.48,
+     "rem": 5.46,
      "state": "pending",
      "pts": 0.0,
-     "proj": 5.48,
-     "live": 5.48,
+     "proj": 5.46,
+     "live": 5.46,
      "game": "Sun 1:00 pm @ Chi"
     },
     {
@@ -153,11 +153,11 @@
      "player": "C. McCaffrey",
      "pos": "RB",
      "slot": "RB",
-     "rem": 19.11,
+     "rem": 19.08,
      "state": "pending",
      "pts": 0.0,
-     "proj": 19.11,
-     "live": 19.11,
+     "proj": 19.08,
+     "live": 19.08,
      "game": "Sun 1:00 pm @ NYG"
     },
     {
@@ -219,11 +219,11 @@
      "player": "C. Otton",
      "pos": "TE",
      "slot": "TE",
-     "rem": 6.14,
+     "rem": 6.13,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.14,
-     "live": 6.14,
+     "proj": 6.13,
+     "live": 6.13,
      "game": "Sun 1:00 pm vs LAC"
     }
    ]
@@ -235,9 +235,9 @@
    "right": "James Ray Ervin Yonts",
    "rightRec": "7-4",
    "leftScore": 0.0,
-   "leftProj": 99.72,
+   "leftProj": 99.75,
    "rightScore": 0.0,
-   "rightProj": 124.39,
+   "rightProj": 124.42,
    "leftPct": 30,
    "leftRem": 8,
    "rightRem": 9,
@@ -295,11 +295,11 @@
      "player": "I. Likely",
      "pos": "TE",
      "slot": "TE",
-     "rem": 11.66,
+     "rem": 11.69,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.66,
-     "live": 11.66,
+     "proj": 11.69,
+     "live": 11.69,
      "game": "Sun 1:00 pm vs SF"
     },
     {
@@ -352,33 +352,33 @@
      "player": "B. Irving",
      "pos": "RB",
      "slot": "RB",
-     "rem": 18.87,
+     "rem": 18.88,
      "state": "pending",
      "pts": 0.0,
-     "proj": 18.87,
-     "live": 18.87,
+     "proj": 18.88,
+     "live": 18.88,
      "game": "Sun 1:00 pm vs LAC"
     },
     {
      "player": "D. Prescott",
      "pos": "QB",
      "slot": "QB",
-     "rem": 18.65,
+     "rem": 18.64,
      "state": "pending",
      "pts": 0.0,
-     "proj": 18.65,
-     "live": 18.65,
+     "proj": 18.64,
+     "live": 18.64,
      "game": "Mon 8:15 pm @ Sea"
     },
     {
      "player": "C. Lamb",
      "pos": "WR",
      "slot": "WR",
-     "rem": 16.44,
+     "rem": 16.43,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.44,
-     "live": 16.44,
+     "proj": 16.43,
+     "live": 16.43,
      "game": "Mon 8:15 pm @ Sea"
     },
     {
@@ -407,11 +407,11 @@
      "player": "R. Odunze",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 10.71,
+     "rem": 10.75,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.71,
-     "live": 10.71,
+     "proj": 10.75,
+     "live": 10.75,
      "game": "Sun 1:00 pm vs Jax"
     },
     {
@@ -456,9 +456,9 @@
    "right": "Chubb will Rise Again",
    "rightRec": "6-5",
    "leftScore": 0.0,
-   "leftProj": 130.72,
+   "leftProj": 130.74,
    "rightScore": 0.0,
-   "rightProj": 76.42,
+   "rightProj": 76.44,
    "leftPct": 88,
    "leftRem": 9,
    "rightRem": 7,
@@ -530,11 +530,11 @@
      "player": "D. Swift",
      "pos": "RB",
      "slot": "RB",
-     "rem": 14.21,
+     "rem": 14.19,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.21,
-     "live": 14.21,
+     "proj": 14.19,
+     "live": 14.19,
      "game": "Sun 1:00 pm vs Jax"
     },
     {
@@ -552,11 +552,11 @@
      "player": "M. Evans",
      "pos": "WR",
      "slot": "WR",
-     "rem": 12.78,
+     "rem": 12.82,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.78,
-     "live": 12.78,
+     "proj": 12.82,
+     "live": 12.82,
      "game": "Sun 1:00 pm @ NYG"
     },
     {
@@ -582,7 +582,7 @@
      "game": "Sun 4:25 pm vs Car"
     },
     {
-     "player": "Patriots",
+     "player": "N. England",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 4.44,
@@ -620,11 +620,11 @@
      "player": "J. Williams",
      "pos": "RB",
      "slot": "RB",
-     "rem": 13.28,
+     "rem": 13.29,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.28,
-     "live": 13.28,
+     "proj": 13.29,
+     "live": 13.29,
      "game": "Mon 8:15 pm @ Sea"
     },
     {
@@ -650,7 +650,7 @@
      "game": "Thu 8:15 pm @ LAR"
     },
     {
-     "player": "Cowboys",
+     "player": "Dallas",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 4.37,
@@ -664,11 +664,11 @@
      "player": "J. Cameron",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 3.83,
+     "rem": 3.84,
      "state": "pending",
      "pts": 0.0,
-     "proj": 3.83,
-     "live": 3.83,
+     "proj": 3.84,
+     "live": 3.84,
      "game": "Sun 1:00 pm @ Chi"
     }
    ]
@@ -680,7 +680,7 @@
    "right": "I think we have corum",
    "rightRec": "5-6",
    "leftScore": 0.0,
-   "leftProj": 93.11,
+   "leftProj": 93.19,
    "rightScore": 0.0,
    "rightProj": 113.37,
    "leftPct": 32,
@@ -721,22 +721,22 @@
      "player": "T. Lawrence",
      "pos": "QB",
      "slot": "QB",
-     "rem": 21.03,
+     "rem": 21.07,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.03,
-     "live": 21.03,
+     "proj": 21.07,
+     "live": 21.07,
      "game": "Sun 1:00 pm @ Chi"
     },
     {
      "player": "L. Burden III",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.67,
+     "rem": 13.71,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.67,
-     "live": 13.67,
+     "proj": 13.71,
+     "live": 13.71,
      "game": "Sun 1:00 pm vs Jax"
     },
     {
@@ -784,7 +784,7 @@
      "game": "Mon 8:15 pm @ Sea"
     },
     {
-     "player": "Vikings",
+     "player": "Minnesota",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.07,
@@ -841,7 +841,7 @@
      "game": "Sun 4:25 pm vs Car"
     },
     {
-     "player": "Broncos",
+     "player": "Denver",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 12.71,
@@ -906,7 +906,7 @@
    "leftScore": 0.0,
    "leftProj": 129.01,
    "rightScore": 0.0,
-   "rightProj": 126.29,
+   "rightProj": 126.34,
    "leftPct": 52,
    "leftRem": 9,
    "rightRem": 9,
@@ -938,11 +938,11 @@
      "player": "C. Skattebo",
      "pos": "RB",
      "slot": "RB",
-     "rem": 14.35,
+     "rem": 14.33,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.35,
-     "live": 14.35,
+     "proj": 14.33,
+     "live": 14.33,
      "game": "Sun 1:00 pm vs SF"
     },
     {
@@ -960,22 +960,22 @@
      "player": "G. Pickens",
      "pos": "WR",
      "slot": "WR",
-     "rem": 12.81,
+     "rem": 12.8,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.81,
-     "live": 12.81,
+     "proj": 12.8,
+     "live": 12.8,
      "game": "Mon 8:15 pm @ Sea"
     },
     {
      "player": "G. Kittle",
      "pos": "TE",
      "slot": "TE",
-     "rem": 11.46,
+     "rem": 11.49,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.46,
-     "live": 11.46,
+     "proj": 11.49,
+     "live": 11.49,
      "game": "Sun 1:00 pm @ NYG"
     },
     {
@@ -990,7 +990,7 @@
      "game": "Sun 4:25 pm @ NE"
     },
     {
-     "player": "Bills",
+     "player": "Buffalo",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.65,
@@ -1017,11 +1017,11 @@
      "player": "C. Williams",
      "pos": "QB",
      "slot": "QB",
-     "rem": 22.33,
+     "rem": 22.36,
      "state": "pending",
      "pts": 0.0,
-     "proj": 22.33,
-     "live": 22.33,
+     "proj": 22.36,
+     "live": 22.36,
      "game": "Sun 1:00 pm vs Jax"
     },
     {
@@ -1061,11 +1061,11 @@
      "player": "N. Collins",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.74,
+     "rem": 13.73,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.74,
-     "live": 13.74,
+     "proj": 13.73,
+     "live": 13.73,
      "game": "Sun 8:20 pm @ Pit"
     },
     {
@@ -1083,11 +1083,11 @@
      "player": "C. Loveland",
      "pos": "TE",
      "slot": "TE",
-     "rem": 10.16,
+     "rem": 10.19,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.16,
-     "live": 10.16,
+     "proj": 10.19,
+     "live": 10.19,
      "game": "Sun 1:00 pm vs Jax"
     },
     {
@@ -1102,7 +1102,7 @@
      "game": "Sun 4:05 pm vs Mia"
     },
     {
-     "player": "49ers",
+     "player": "S. Francisco",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 8.57,
@@ -1121,7 +1121,7 @@
    "right": "RosterMogged",
    "rightRec": "5-6",
    "leftScore": 0.0,
-   "leftProj": 114.8,
+   "leftProj": 114.83,
    "rightScore": 0.0,
    "rightProj": 77.14,
    "leftPct": 82,
@@ -1148,11 +1148,11 @@
      "player": "J. Burrow",
      "pos": "QB",
      "slot": "QB",
-     "rem": 23.35,
+     "rem": 23.34,
      "state": "pending",
      "pts": 0.0,
-     "proj": 23.35,
-     "live": 23.35,
+     "proj": 23.34,
+     "live": 23.34,
      "game": "Sun 1:00 pm @ Cle"
     },
     {
@@ -1192,11 +1192,11 @@
      "player": "M. Nabers",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.7,
+     "rem": 13.74,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.7,
-     "live": 13.7,
+     "proj": 13.74,
+     "live": 13.74,
      "game": "Sun 1:00 pm vs SF"
     },
     {
@@ -1233,7 +1233,7 @@
      "game": "Sun 1:00 pm @ Ten"
     },
     {
-     "player": "Jaguars",
+     "player": "Jacksonville",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.22,
@@ -1323,7 +1323,7 @@
      "game": "Thu 8:15 pm vs KC"
     },
     {
-     "player": "Chiefs",
+     "player": "K. City",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.37,
