@@ -116,7 +116,6 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
 .stand:empty{display:none}
 .stand .hd{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
 .stand .lab{font-family:var(--display);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.stand .note{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 .stand table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
 .stand th{font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 0 3px;white-space:nowrap}
 .stand td{border-top:1px solid var(--line);padding:3px 0;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}  /* compact rows: twelve teams should not push the cards far down the page */
@@ -133,7 +132,6 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
 .stand .od{width:50px;text-align:right;font-family:var(--mono)} .stand td.od{font-size:12px} .stand th.od.po{width:74px}
 .stand td.od i{font-style:normal;font-size:10.5px;color:var(--muted);margin-left:1px}
 .stand td.od.z{color:var(--muted);opacity:.55} .stand td.od.in{color:var(--win);font-weight:600} .stand td.od.in i{color:inherit}
-.stand .foot{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.4}
 /* Every number carries the same padding so the digits stay aligned; only the best and worst in a column get the tint. */
 .stand td.num span{padding:1px 4px;border-radius:3px}
 .stand td.num .hi{background:var(--win-soft);color:var(--win)} .stand td.num .lo{background:var(--lock-soft);color:var(--lock)}
@@ -592,11 +590,7 @@ function render(hist, mode, curWeek){
       return `<tr${i === BYE_SPOTS || i === PLAYOFF_SPOTS ? ' class="cut"' : ''}><td class="rk">${i + 1}</td><td class="mv ${mv > 0 ? 'up' : mv < 0 ? 'down' : ''}">${mv > 0 ? '▲' + mv : mv < 0 ? '▼' + (-mv) : ''}</td><td class="nm">${esc(MANAGERS[t.id] || 'Team ' + t.id)}</td><td class="rec">${t.w}-${t.l}${t.t ? '-' + t.t : ''}</td><td class="res ${t.res}"${live(t) ? ` title="Yahoo gives ${t.odds}% to win"` : ''}>${t.res}${live(t) ? `<span class="p">${t.odds}%</span>` : ''}</td><td class="num"><span${mark(t.pf, pfMax, pfMin, ['Most points for', 'Fewest points for'])}>${Math.round(t.pf)}</span></td><td class="num pa"><span${mark(t.pa, paMin, paMax, ['Fewest points against', 'Most points against'])}>${Math.round(t.pa)}</span></td>${odds(t)}</tr>`; };
     // A dark rule above the first team on the wrong side of each cutoff: the top two skip the first round, the top six make the playoffs.
     const table = `<table>${head}<tbody>${now.map(row).join('')}</tbody></table>`;
-    // Regular-season weeks still to play once this one is in the books.
-    const left = PLAYOFF_START_WEEK - 1 - hist.week;
-    const toGo = left > 1 ? `${left} weeks left before playoffs` : left === 1 ? '1 week left before playoffs' : left === 0 ? 'last week before playoffs' : '';
-    st.innerHTML = `<div class="hd"><span class="lab">${weekDone ? 'Standings' : 'Projected standings'} after Week ${hist.week}</span><span class="note">${toGo}${toGo ? ' · ' : ''}lines mark the first-round bye and the playoff cut</span></div>` +
-      table + (sim ? `<div class="foot">${weekDone ? `Playoffs, Bye and Title are odds over ${SIMS.toLocaleString()} simulated finishes of the remaining schedule and the bracket.` : `Rank, record and points assume this week's projections hold. The three odds columns do not: ${SIMS.toLocaleString()} simulated finishes weigh every game still in play by Yahoo's live win odds, then play out the rest.`}</div>` : '');
+    st.innerHTML = `<div class="hd"><span class="lab">${weekDone ? 'Standings' : 'Projected standings'} after Week ${hist.week}</span></div>` + table;
   }
   document.getElementById('band').classList.toggle('solo', !st.innerHTML);
 }
