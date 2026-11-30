@@ -10,7 +10,7 @@ A weekly newsletter for members of the Harry Koch Memorial Cup Fantasy Football 
 
 ## Koch Safari League Preview Watch Guide for Tonight
 
-
+We have reached the twilight hours of Week 12, and all but 1 of the matchups have been settled - five managers are already lying pale, cold and drained of all life, sparkling like [the skin of a killer](https://www.youtube.com/watch?v=DQEByiPlDwU). The lone survivor is a proper Team Edward vs Team Jacob standoff: a vampire and a werewolf [sharing one tent](https://www.youtube.com/watch?v=Fbi_WZfuoEM), each convinced he is hotter than the other.
 
 <br/>
 
@@ -23,7 +23,7 @@ A weekly newsletter for members of the Harry Koch Memorial Cup Fantasy Football 
 
 ### Matchups
 
-**✅ 99% - 41.94 points: Zen Buddha Boys 🪷💨 (4-7) vs BDSM AI Stealth Founder (3-8)**  
+**✅ 99% - 41.43 points: Zen Buddha Boys 🪷💨 (4-7) vs BDSM AI Stealth Founder (3-8)**  
 
 
 
@@ -39,11 +39,11 @@ A weekly newsletter for members of the Harry Koch Memorial Cup Fantasy Football 
 
 
 
-**✅ 99% - 25.69 points: Chubb will Rise Again (6-5) vs Matt #2 Stephano (7-4)**  
+**✅ 99% - 26.20 points: Chubb will Rise Again (6-5) vs Matt #2 Stephano (7-4)**  
 
 
 
-**54% - 2.41 points: James Ray Ervin Yonts (7-4) vs Robotripping Gardener (7-4)**  
+**55% - 2.94 points: James Ray Ervin Yonts (7-4) vs Robotripping Gardener (7-4)**  
 
 
 
