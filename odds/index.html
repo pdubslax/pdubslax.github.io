@@ -361,12 +361,16 @@ function simulate(base, matchups, week, out){
   const sides = m => m.id.split('v').map(id => ix[id]);
   const covers = list => { const seen = new Set(list.flatMap(sides)); return seen.size === n && !seen.has(undefined); };
   if (!covers(matchups)) return null;
-  const cur = matchups.map(m => { const [a, b] = sides(m), rem = v => v == null ? 9 : v;
-    return {a, b, lp: m.leftProj, rp: m.rightProj, pct: m.leftPct, sa: perPlayer * Math.sqrt(rem(m.leftRem)), sb: perPlayer * Math.sqrt(rem(m.rightRem)), over: m.leftRem === 0 && m.rightRem === 0}; });
+  const lean = (i, p) => mu[i] + (p > 0 ? Math.max(-10, Math.min(10, p - mu[i])) / 2 : 0);
+  // A game nobody has played a snap of is drawn like a later week's. Yahoo's win odds for it rest on lineups that are not set yet
+  // (starters on bye, injured players still in their slots), so on a Tuesday they call half the league's games 85/15.
+  const begun = m => m.leftScore || m.rightScore || [...(m.leftActive||[]), ...(m.rightActive||[]), ...(m.shotgun||[])].some(p => p.state === 'live' || p.state === 'final');
+  const cur = matchups.map(m => { const [a, b] = sides(m), rem = v => v == null ? 9 : v, over = m.leftRem === 0 && m.rightRem === 0;
+    return {a, b, lp: m.leftProj, rp: m.rightProj, pct: m.leftPct, sa: perPlayer * Math.sqrt(rem(m.leftRem)), sb: perPlayer * Math.sqrt(rem(m.rightRem)), over,
+            pre: !over && !begun(m), ma: lean(a, m.leftProj), mb: lean(b, m.rightProj)}; });
   const fut = [];
   for (let w = week + 1; w <= out.regWeeks; w++) {
     const games = out.weeks[w]; if (!games || !covers(games)) return null;
-    const lean = (i, p) => mu[i] + (p > 0 ? Math.max(-10, Math.min(10, p - mu[i])) / 2 : 0);
     fut.push(games.map(g => { const [a, b] = sides(g); return {a, b, ma: lean(a, g.leftProj), mb: lean(b, g.rightProj)}; }));
   }
   let a32 = (week * 7919 + 17) >>> 0, spare = null;
@@ -376,13 +380,14 @@ function simulate(base, matchups, week, out){
   const w = new Float64Array(n), pf = new Float64Array(n), sh = new Float64Array(n), order = ids.map((_, i) => i);
   const po = new Uint32Array(n), bye = new Uint32Array(n), champ = new Uint32Array(n), pos = new Uint8Array(n);
   // Per live game: runs with each result (left win, right win), then playoffs, bye and title for the left team and the right team under each.
-  const open = cur.filter(m => !m.over && m.pct != null); open.forEach(m => { m.runs = new Uint32Array(2); m.tally = new Uint32Array(12); });
+  const open = cur.filter(m => !m.over && (m.pre || m.pct != null)); open.forEach(m => { m.runs = new Uint32Array(2); m.tally = new Uint32Array(12); });
   const game = (x, y) => mu[x] + sh[x] + gauss() * sd > mu[y] + sh[y] + gauss() * sd ? x : y;
   for (let s = 0; s < SIMS; s++) {
     for (let i = 0; i < n; i++) { w[i] = w0[i]; pf[i] = pf0[i]; sh[i] = gauss() * shock; }
     for (const m of cur) {
       let ls = m.lp, rs = m.rp, lw;
       if (m.over) lw = ls > rs ? 1 : ls < rs ? 0 : .5;
+      else if (m.pre) { ls = m.ma + sh[m.a] + gauss() * sd; rs = m.mb + sh[m.b] + gauss() * sd; lw = ls > rs ? 1 : 0; }
       else {
         // The winner comes from Yahoo's odds; the scores are redrawn until they agree with it (the projections stand in if they never do).
         const want = m.pct == null ? null : rnd() * 100 < m.pct;
