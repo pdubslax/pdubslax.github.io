@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-12-01T11:59:50+00:00",
+ "ts": "2026-12-01T12:39:50+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -126,7 +126,7 @@
      "game": "Sun 4:25 pm @ Min"
     },
     {
-     "player": "Houston",
+     "player": "Texans",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 8.49,
@@ -205,7 +205,7 @@
      "game": "Sun 8:20 pm vs Hou"
     },
     {
-     "player": "Chicago",
+     "player": "Bears",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.27,
@@ -303,7 +303,7 @@
      "game": "Sun 4:25 pm vs Car"
     },
     {
-     "player": "Cincinnati",
+     "player": "Bengals",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 11.15,
@@ -423,7 +423,7 @@
      "pts": 0.0,
      "proj": 10.41,
      "live": 10.41,
-     "game": "Thu 8:15 pm @ LAR"
+     "game": "Thu 8:15 pm @ LAR"
     },
     {
      "player": "K. Fairbairn",
@@ -437,7 +437,7 @@
      "game": "Sun 8:20 pm @ Pit"
     },
     {
-     "player": "Washington",
+     "player": "Commanders",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 7.2,
@@ -513,7 +513,7 @@
      "pts": 0.0,
      "proj": 20.24,
      "live": 20.24,
-     "game": "Thu 8:15 pm @ LAR"
+     "game": "Thu 8:15 pm @ LAR"
     },
     {
      "player": "T. McBride",
@@ -535,7 +535,7 @@
      "pts": 0.0,
      "proj": 14.41,
      "live": 14.41,
-     "game": "Thu 8:15 pm vs KC"
+     "game": "Thu 8:15 pm vs KC"
     },
     {
      "player": "D. Swift",
@@ -582,7 +582,7 @@
      "game": "Sun 4:25 pm vs Car"
     },
     {
-     "player": "G. Bay",
+     "player": "Packers",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 8.57,
@@ -647,7 +647,7 @@
      "pts": 0.0,
      "proj": 7.78,
      "live": 7.78,
-     "game": "Thu 8:15 pm @ LAR"
+     "game": "Thu 8:15 pm @ LAR"
     },
     {
      "player": "J. Cameron",
@@ -661,7 +661,7 @@
      "game": "Sun 1:00 pm @ Chi"
     },
     {
-     "player": "Dallas",
+     "player": "Cowboys",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 4.27,
@@ -857,7 +857,7 @@
      "pts": 0.0,
      "proj": 12.15,
      "live": 12.15,
-     "game": "Thu 8:15 pm vs KC"
+     "game": "Thu 8:15 pm vs KC"
     },
     {
      "player": "E. McPherson",
@@ -965,7 +965,7 @@
      "game": "Sun 4:25 pm @ NE"
     },
     {
-     "player": "Buffalo",
+     "player": "Bills",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.69,
@@ -1077,7 +1077,7 @@
      "game": "Sun 4:05 pm vs Mia"
     },
     {
-     "player": "S. Francisco",
+     "player": "49ers",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.47,
@@ -1251,7 +1251,7 @@
      "pts": 0.0,
      "proj": 10.94,
      "live": 10.94,
-     "game": "Thu 8:15 pm @ LAR"
+     "game": "Thu 8:15 pm @ LAR"
     },
     {
      "player": "K. Mumpfield",
@@ -1262,7 +1262,7 @@
      "pts": 0.0,
      "proj": 9.88,
      "live": 9.88,
-     "game": "Thu 8:15 pm vs KC"
+     "game": "Thu 8:15 pm vs KC"
     },
     {
      "player": "L. McConkey",
@@ -1295,7 +1295,7 @@
      "pts": 0.0,
      "proj": 7.4,
      "live": 7.4,
-     "game": "Thu 8:15 pm vs KC"
+     "game": "Thu 8:15 pm vs KC"
     },
     {
      "player": "Chiefs",
@@ -1306,7 +1306,7 @@
      "pts": 0.0,
      "proj": 6.22,
      "live": 6.22,
-     "game": "Thu 8:15 pm @ LAR"
+     "game": "Thu 8:15 pm @ LAR"
     }
    ]
   }
