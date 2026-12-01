@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-12-01T07:18:07+00:00",
+ "ts": "2026-12-01T07:58:05+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -11,9 +11,9 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-4",
    "leftScore": 0.0,
-   "leftProj": 113.48,
+   "leftProj": 113.46,
    "rightScore": 0.0,
-   "rightProj": 97.75,
+   "rightProj": 97.76,
    "leftPct": 63,
    "leftRem": 8,
    "rightRem": 8,
@@ -129,11 +129,11 @@
      "player": "Texans",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 8.73,
+     "rem": 8.71,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.73,
-     "live": 8.73,
+     "proj": 8.71,
+     "live": 8.71,
      "game": "Sun 8:20 pm @ Pit"
     }
    ],
@@ -197,11 +197,11 @@
      "player": "DK Metcalf",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 8.9,
+     "rem": 8.91,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.9,
-     "live": 8.9,
+     "proj": 8.91,
+     "live": 8.91,
      "game": "Sun 8:20 pm vs Hou"
     },
     {
@@ -396,11 +396,11 @@
      "player": "J. Warren",
      "pos": "RB",
      "slot": "RB",
-     "rem": 14.72,
+     "rem": 14.75,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.72,
-     "live": 14.72,
+     "proj": 14.75,
+     "live": 14.75,
      "game": "Sun 8:20 pm vs Hou"
     },
     {
@@ -429,11 +429,11 @@
      "player": "K. Fairbairn",
      "pos": "K",
      "slot": "K",
-     "rem": 9.63,
+     "rem": 9.6,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.63,
-     "live": 9.63,
+     "proj": 9.6,
+     "live": 9.6,
      "game": "Sun 8:20 pm @ Pit"
     },
     {
@@ -458,7 +458,7 @@
    "leftScore": 0.0,
    "leftProj": 134.96,
    "rightScore": 0.0,
-   "rightProj": 77.56,
+   "rightProj": 77.53,
    "leftPct": 89,
    "leftRem": 9,
    "rightRem": 7,
@@ -598,11 +598,11 @@
      "player": "C.J. Stroud",
      "pos": "QB",
      "slot": "QB",
-     "rem": 20.63,
+     "rem": 20.6,
      "state": "pending",
      "pts": 0.0,
-     "proj": 20.63,
-     "live": 20.63,
+     "proj": 20.6,
+     "live": 20.6,
      "game": "Sun 8:20 pm @ Pit"
     },
     {
@@ -903,7 +903,7 @@
    "leftScore": 0.0,
    "leftProj": 127.03,
    "rightScore": 0.0,
-   "rightProj": 122.18,
+   "rightProj": 122.16,
    "leftPct": 54,
    "leftRem": 9,
    "rightRem": 9,
@@ -1058,11 +1058,11 @@
      "player": "N. Collins",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.55,
+     "rem": 13.53,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.55,
-     "live": 13.55,
+     "proj": 13.53,
+     "live": 13.53,
      "game": "Sun 8:20 pm @ Pit"
     },
     {
@@ -1230,7 +1230,7 @@
      "game": "Sun 1:00 pm @ Ten"
     },
     {
-     "player": "Jacksonville",
+     "player": "Jaguars",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.17,
@@ -1320,7 +1320,7 @@
      "game": "Thu 8:15 pm vs KC"
     },
     {
-     "player": "K. City",
+     "player": "Chiefs",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.66,
