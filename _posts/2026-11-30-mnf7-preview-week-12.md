@@ -1,7 +1,6 @@
 ---
 layout: post
 title: Monday Night Football - 2026 Fantasy Preview - Week 12
-published: false
 ---
 
 A weekly newsletter for members of the Harry Koch Memorial Cup Fantasy Football league - all others will **HAVE TO TALK TO A GUY WHO "HAS A RIG OF RASPBERRY PIS IN HIS GARAGE", AND IS "WORKING ON SOMETHING BIG"... AND THEN HE HOLDS EYE CONTACT WITH YOU FOR AN UNCOMFY AMOUNT OF TIME**
