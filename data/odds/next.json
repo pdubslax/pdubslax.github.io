@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-12-01T03:47:05+00:00",
+ "ts": "2026-12-01T04:08:06+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -456,10 +456,10 @@
    "right": "Chubb will Rise Again",
    "rightRec": "6-5",
    "leftScore": 0.0,
-   "leftProj": 131.16,
+   "leftProj": 135.05,
    "rightScore": 0.0,
    "rightProj": 76.62,
-   "leftPct": 88,
+   "leftPct": 90,
    "leftRem": 9,
    "rightRem": 7,
    "shotgun": [
@@ -582,15 +582,15 @@
      "game": "Sun 4:25 pm vs Car"
     },
     {
-     "player": "Patriots",
+     "player": "Packers",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 4.44,
+     "rem": 8.33,
      "state": "pending",
      "pts": 0.0,
-     "proj": 4.44,
-     "live": 4.44,
-     "game": "Sun 4:25 pm vs Buf"
+     "proj": 8.33,
+     "live": 8.33,
+     "game": "Sun 1:00 pm @ NO"
     }
    ],
    "rightActive": [
