@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-12-01T11:19:48+00:00",
+ "ts": "2026-12-01T11:59:50+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -126,7 +126,7 @@
      "game": "Sun 4:25 pm @ Min"
     },
     {
-     "player": "Texans",
+     "player": "Houston",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 8.49,
@@ -205,7 +205,7 @@
      "game": "Sun 8:20 pm vs Hou"
     },
     {
-     "player": "Bears",
+     "player": "Chicago",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.27,
@@ -303,7 +303,7 @@
      "game": "Sun 4:25 pm vs Car"
     },
     {
-     "player": "Bengals",
+     "player": "Cincinnati",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 11.15,
@@ -437,7 +437,7 @@
      "game": "Sun 8:20 pm @ Pit"
     },
     {
-     "player": "Commanders",
+     "player": "Washington",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 7.2,
@@ -582,7 +582,7 @@
      "game": "Sun 4:25 pm vs Car"
     },
     {
-     "player": "Packers",
+     "player": "G. Bay",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 8.57,
@@ -661,7 +661,7 @@
      "game": "Sun 1:00 pm @ Chi"
     },
     {
-     "player": "Cowboys",
+     "player": "Dallas",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 4.27,
@@ -965,7 +965,7 @@
      "game": "Sun 4:25 pm @ NE"
     },
     {
-     "player": "Bills",
+     "player": "Buffalo",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.69,
@@ -1077,7 +1077,7 @@
      "game": "Sun 4:05 pm vs Mia"
     },
     {
-     "player": "49ers",
+     "player": "S. Francisco",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.47,
