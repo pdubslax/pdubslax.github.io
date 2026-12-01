@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-12-01T13:40:45+00:00",
+ "ts": "2026-12-01T14:20:45+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -235,28 +235,13 @@
    "right": "James Ray Ervin Yonts",
    "rightRec": "8-4",
    "leftScore": 0.0,
-   "leftProj": 98.28,
+   "leftProj": 107.67,
    "rightScore": 0.0,
    "rightProj": 123.37,
-   "leftPct": 29,
-   "leftRem": 8,
+   "leftPct": 37,
+   "leftRem": 9,
    "rightRem": 9,
-   "shotgun": [
-    {
-     "player": "D. Henry",
-     "pos": "RB",
-     "team": "Bal",
-     "pts": 0.0,
-     "game": "Bye",
-     "tag": null,
-     "state": "bye",
-     "slot": "RB",
-     "manager": "BDSM AI Stealth Founder",
-     "locked": false,
-     "live": 0.0,
-     "reason": "pts"
-    }
-   ],
+   "shotgun": [],
    "leftActive": [
     {
      "player": "B. Young",
@@ -294,7 +279,7 @@
     {
      "player": "J. Mason",
      "pos": "RB",
-     "slot": "W/R/T",
+     "slot": "RB",
      "rem": 11.56,
      "state": "pending",
      "pts": 0.0,
@@ -334,6 +319,17 @@
      "proj": 10.29,
      "live": 10.29,
      "game": "Sun 1:00 pm vs SF"
+    },
+    {
+     "player": "E. Egbuka",
+     "pos": "WR",
+     "slot": "W/R/T",
+     "rem": 9.39,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 9.39,
+     "live": 9.39,
+     "game": "Sun 1:00 pm vs LAC"
     },
     {
      "player": "D. Zvada",
