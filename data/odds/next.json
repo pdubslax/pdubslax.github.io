@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-12-01T20:41:29+00:00",
+ "ts": "2026-12-01T21:21:29+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -11,9 +11,9 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 114.23,
+   "leftProj": 114.29,
    "rightScore": 0.0,
-   "rightProj": 98.63,
+   "rightProj": 98.6,
    "leftPct": 63,
    "leftRem": 8,
    "rightRem": 8,
@@ -74,22 +74,22 @@
      "player": "M. Golden",
      "pos": "WR",
      "slot": "WR",
-     "rem": 16.21,
+     "rem": 16.23,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.21,
-     "live": 16.21,
+     "proj": 16.23,
+     "live": 16.23,
      "game": "Sun 1:00 pm @ NO"
     },
     {
      "player": "J. Croskey-Merritt",
      "pos": "RB",
      "slot": "RB",
-     "rem": 11.82,
+     "rem": 11.81,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.82,
-     "live": 11.82,
+     "proj": 11.81,
+     "live": 11.81,
      "game": "Sun 1:00 pm @ Ten"
     },
     {
@@ -118,11 +118,11 @@
      "player": "S. LaPorta",
      "pos": "TE",
      "slot": "TE",
-     "rem": 10.87,
+     "rem": 10.92,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.87,
-     "live": 10.87,
+     "proj": 10.92,
+     "live": 10.92,
      "game": "Sun 1:00 pm @ Atl"
     },
     {
@@ -164,11 +164,11 @@
      "player": "C. Tate",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.15,
+     "rem": 13.12,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.15,
-     "live": 13.15,
+     "proj": 13.12,
+     "live": 13.12,
      "game": "Sun 1:00 pm vs Was"
     },
     {
@@ -235,9 +235,9 @@
    "right": "James Ray Ervin Yonts",
    "rightRec": "8-4",
    "leftScore": 0.0,
-   "leftProj": 109.31,
+   "leftProj": 109.32,
    "rightScore": 0.0,
-   "rightProj": 127.81,
+   "rightProj": 128.49,
    "leftPct": 35,
    "leftRem": 9,
    "rightRem": 9,
@@ -258,11 +258,11 @@
      "player": "C. Watson",
      "pos": "WR",
      "slot": "WR",
-     "rem": 16.27,
+     "rem": 16.28,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.27,
-     "live": 16.27,
+     "proj": 16.28,
+     "live": 16.28,
      "game": "Sun 1:00 pm @ NO"
     },
     {
@@ -318,7 +318,7 @@
      "pts": 0.0,
      "proj": 10.42,
      "live": 10.42,
-     "game": "Sun 4:05 pm vs Mia"
+     "game": "Sun 4:05 pm vs Mia"
     },
     {
      "player": "E. Egbuka",
@@ -381,11 +381,11 @@
      "player": "D. London",
      "pos": "WR",
      "slot": "WR",
-     "rem": 16.82,
+     "rem": 16.86,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.82,
-     "live": 16.82,
+     "proj": 16.86,
+     "live": 16.86,
      "game": "Sun 1:00 pm vs Det"
     },
     {
@@ -436,11 +436,11 @@
      "player": "Commanders",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 6.97,
+     "rem": 7.61,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.97,
-     "live": 6.97,
+     "proj": 7.61,
+     "live": 7.61,
      "game": "Sun 1:00 pm @ Ten"
     }
    ]
@@ -452,7 +452,7 @@
    "right": "Chubb will Rise Again",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 135.38,
+   "leftProj": 135.45,
    "rightScore": 0.0,
    "rightProj": 88.45,
    "leftPct": 84,
@@ -479,11 +479,11 @@
      "player": "J. Gibbs",
      "pos": "RB",
      "slot": "RB",
-     "rem": 27.4,
+     "rem": 27.5,
      "state": "pending",
      "pts": 0.0,
-     "proj": 27.4,
-     "live": 27.4,
+     "proj": 27.5,
+     "live": 27.5,
      "game": "Sun 1:00 pm @ Atl"
     },
     {
@@ -523,11 +523,11 @@
      "player": "S. Diggs",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.55,
+     "rem": 13.53,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.55,
-     "live": 13.55,
+     "proj": 13.53,
+     "live": 13.53,
      "game": "Sun 1:00 pm @ Ten"
     },
     {
@@ -567,11 +567,11 @@
      "player": "Packers",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 8.79,
+     "rem": 8.78,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.79,
-     "live": 8.79,
+     "proj": 8.78,
+     "live": 8.78,
      "game": "Sun 1:00 pm @ NO"
     }
    ],
@@ -673,9 +673,9 @@
    "right": "I think we have corum",
    "rightRec": "6-6",
    "leftScore": 0.0,
-   "leftProj": 77.8,
+   "leftProj": 77.85,
    "rightScore": 0.0,
-   "rightProj": 131.99,
+   "rightProj": 132.05,
    "leftPct": 11,
    "leftRem": 8,
    "rightRem": 9,
@@ -733,11 +733,11 @@
      "player": "T. Kraft",
      "pos": "TE",
      "slot": "TE",
-     "rem": 9.93,
+     "rem": 9.98,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.93,
-     "live": 9.93,
+     "proj": 9.98,
+     "live": 9.98,
      "game": "Sun 1:00 pm @ NO"
     },
     {
@@ -779,11 +779,11 @@
      "player": "J. Love",
      "pos": "QB",
      "slot": "QB",
-     "rem": 22.49,
+     "rem": 22.52,
      "state": "pending",
      "pts": 0.0,
-     "proj": 22.49,
-     "live": 22.49,
+     "proj": 22.52,
+     "live": 22.52,
      "game": "Sun 1:00 pm @ NO"
     },
     {
@@ -839,17 +839,17 @@
      "pts": 0.0,
      "proj": 12.81,
      "live": 12.81,
-     "game": "Sun 4:05 pm vs Mia"
+     "game": "Sun 4:05 pm vs Mia"
     },
     {
      "player": "J. Williams",
      "pos": "WR",
      "slot": "WR",
-     "rem": 12.46,
+     "rem": 12.49,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.46,
-     "live": 12.46,
+     "proj": 12.49,
+     "live": 12.49,
      "game": "Sun 1:00 pm @ Atl"
     },
     {
@@ -883,9 +883,9 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 128.06,
+   "leftProj": 128.02,
    "rightScore": 0.0,
-   "rightProj": 118.7,
+   "rightProj": 118.75,
    "leftPct": 57,
    "leftRem": 9,
    "rightRem": 9,
@@ -895,22 +895,22 @@
      "player": "J. Daniels",
      "pos": "QB",
      "slot": "QB",
-     "rem": 24.98,
+     "rem": 24.93,
      "state": "pending",
      "pts": 0.0,
-     "proj": 24.98,
-     "live": 24.98,
+     "proj": 24.93,
+     "live": 24.93,
      "game": "Sun 1:00 pm @ Ten"
     },
     {
      "player": "B. Robinson",
      "pos": "RB",
      "slot": "RB",
-     "rem": 22.36,
+     "rem": 22.37,
      "state": "pending",
      "pts": 0.0,
-     "proj": 22.36,
-     "live": 22.36,
+     "proj": 22.37,
+     "live": 22.37,
      "game": "Sun 1:00 pm vs Det"
     },
     {
@@ -1007,22 +1007,22 @@
      "player": "A. St. Brown",
      "pos": "WR",
      "slot": "WR",
-     "rem": 18.94,
+     "rem": 19.01,
      "state": "pending",
      "pts": 0.0,
-     "proj": 18.94,
-     "live": 18.94,
+     "proj": 19.01,
+     "live": 19.01,
      "game": "Sun 1:00 pm @ Atl"
     },
     {
      "player": "T. Pollard",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 16.58,
+     "rem": 16.56,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.58,
-     "live": 16.58,
+     "proj": 16.56,
+     "live": 16.56,
      "game": "Sun 1:00 pm vs Was"
     },
     {
@@ -1056,7 +1056,7 @@
      "pts": 0.0,
      "proj": 12.37,
      "live": 12.37,
-     "game": "Sun 4:05 pm @ Den"
+     "game": "Sun 4:05 pm @ Den"
     },
     {
      "player": "W. Lutz",
@@ -1067,7 +1067,7 @@
      "pts": 0.0,
      "proj": 9.71,
      "live": 9.71,
-     "game": "Sun 4:05 pm vs Mia"
+     "game": "Sun 4:05 pm vs Mia"
     },
     {
      "player": "49ers",
@@ -1089,7 +1089,7 @@
    "right": "RosterMogged",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 125.18,
+   "leftProj": 125.21,
    "rightScore": 0.0,
    "rightProj": 83.39,
    "leftPct": 83,
@@ -1132,28 +1132,28 @@
      "pts": 0.0,
      "proj": 17.9,
      "live": 17.9,
-     "game": "Sun 4:05 pm vs Mia"
+     "game": "Sun 4:05 pm vs Mia"
     },
     {
      "player": "J. Jacobs",
      "pos": "RB",
      "slot": "RB",
-     "rem": 13.85,
+     "rem": 13.87,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.85,
-     "live": 13.85,
+     "proj": 13.87,
+     "live": 13.87,
      "game": "Sun 1:00 pm @ NO"
     },
     {
      "player": "C. Olave",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.72,
+     "rem": 13.75,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.72,
-     "live": 13.72,
+     "proj": 13.75,
+     "live": 13.75,
      "game": "Sun 1:00 pm vs GB"
     },
     {
@@ -1204,11 +1204,11 @@
      "player": "C. Okonkwo",
      "pos": "TE",
      "slot": "TE",
-     "rem": 9.37,
+     "rem": 9.35,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.37,
-     "live": 9.37,
+     "proj": 9.35,
+     "live": 9.35,
      "game": "Sun 1:00 pm @ Ten"
     }
    ],
