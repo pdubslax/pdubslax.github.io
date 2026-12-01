@@ -40,7 +40,7 @@ Scott called Kyle over to the leather sofa where they both grew up and proceeded
 
 **✅ 99% - 26.25 points: Chubb will Rise Again (6-5) vs Matt #2 Stephano (7-4)**  
 
-Chubb tried to warn you that he will rise again, but you didn't listen. Now look what you have: Matt #1 sliding into the bye conversation with a convincing win over previous league #1 Matt #2, who would need 32 pts from Cade Otton tonight to do anything about it. That is roughly three quarters of what Otton has scored in the entire season combined, so Matt #2 is asking for about two months of tight end production between kickoff and the two minute warning. Matt #2 also picked up a 🍺🔫, with the Bears D going for -3 at the hands of a Lions offense that was feisty, but in an almost surgical way that still resulted in a Detroit loss - 549 yards, 35 pts, and an L.
+Chubb tried to warn you that he will rise again, but you didn't listen. Now look what you have: Matt #1 sliding into the bye conversation with a convincing win over previous league #1 Matt #2, who would need 32 pts from Cade Otton tonight to do anything about it. That is roughly three quarters of what Otton has scored in the entire season combined. Matt #2 also picked up a 🍺🔫, with the Bears D going for -3 at the hands of a Lions offense that was feisty, but in a surgical way that still resulted in a Detroit loss.
 
 **55% - 2.96 points: James Ray Ervin Yonts (7-4) vs Robotripping Gardener (7-4)**  
 
