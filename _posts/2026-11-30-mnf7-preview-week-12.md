@@ -45,7 +45,7 @@ Chubb tried to warn you that he will rise again, but you didn't listen. Now look
 
 **55% - 2.96 points: James Ray Ervin Yonts (7-4) vs Robotripping Gardener (7-4)**  
 
-
+In tonight's closest matchup of the evening, Patrick is holding a narrow 4 pt lead over Jam, with Tetairoa McMillan still to go for Patrick and Bucky Irving still to go for Jam. Bucky has outscored McMillan by more than that margin in 5 of the 9 weeks they have both played this year, so call it a coin flip - though one of those 5 was a 20 pt gap the last time the Bucs and Panthers met in Week 7, and Yahoo leans Jam at 55%. The winner of this one will be on a [fast track](https://pdubslax.com/odds/) to a first round playoff bye. The loser drops to a coin flip for that bye, with seeds of uncertainty starting to grow in their twisted head. Can Patrick avoid being the guy who still managed to lose on Jahmyr Gibbs' historic 49 pt Thanksgiving outing? Or will Jimmy be sent reeling, inevitably firing the slop cannon back up to bolt more AI features onto his AI psychosis [Encyclopedia Britannica Frankenstein app](https://claude.ai/artifact/KxHXd3RkvzgBGxhL7ATT2Q#playoffs)? Tune in to find out. It's Monday Night Football.
 
 <br/>
 
