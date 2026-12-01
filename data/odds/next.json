@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-12-01T04:38:05+00:00",
+ "ts": "2026-12-01T05:18:06+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -11,10 +11,10 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-4",
    "leftScore": 0.0,
-   "leftProj": 103.72,
+   "leftProj": 112.64,
    "rightScore": 0.0,
    "rightProj": 97.87,
-   "leftPct": 55,
+   "leftPct": 62,
    "leftRem": 8,
    "rightRem": 8,
    "shotgun": [
@@ -104,9 +104,20 @@
      "game": "Sun 1:00 pm @ Atl"
     },
     {
+     "player": "J. Coker",
+     "pos": "WR",
+     "slot": "W/R/T",
+     "rem": 10.47,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 10.47,
+     "live": 10.47,
+     "game": "Sun 4:25 pm @ Min"
+    },
+    {
      "player": "J. Croskey-Merritt",
      "pos": "RB",
-     "slot": "W/R/T",
+     "slot": "RB",
      "rem": 10.11,
      "state": "pending",
      "pts": 0.0,
@@ -115,26 +126,15 @@
      "game": "Sun 1:00 pm @ Ten"
     },
     {
-     "player": "C. Rodriguez Jr.",
-     "pos": "RB",
-     "slot": "RB",
-     "rem": 5.55,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 5.55,
-     "live": 5.55,
-     "game": "Sun 1:00 pm @ Chi"
-    },
-    {
-     "player": "Giants",
+     "player": "Texans",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 4.45,
+     "rem": 8.45,
      "state": "pending",
      "pts": 0.0,
-     "proj": 4.45,
-     "live": 4.45,
-     "game": "Sun 1:00 pm vs SF"
+     "proj": 8.45,
+     "live": 8.45,
+     "game": "Sun 8:20 pm @ Pit"
     }
    ],
    "rightActive": [
