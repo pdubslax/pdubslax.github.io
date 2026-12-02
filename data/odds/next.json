@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-02T15:30:34+00:00",
+ "ts": "2026-12-02T15:50:52+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -763,11 +763,11 @@
      "player": "E. Ayomanor",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 6.33,
+     "rem": 6.34,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.33,
-     "live": 6.33,
+     "proj": 6.34,
+     "live": 6.34,
      "game": "Sun 1:00 pm @ Det"
     },
     {
