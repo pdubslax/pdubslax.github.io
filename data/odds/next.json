@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-02T19:54:30+00:00",
+ "ts": "2026-12-02T20:15:51+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -11,9 +11,9 @@
    "right": "Alex Michael Bagels",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 117.0,
+   "leftProj": 117.14,
    "rightScore": 0.0,
-   "rightProj": 111.4,
+   "rightProj": 111.44,
    "leftPct": 55,
    "leftRem": 9,
    "rightRem": 9,
@@ -111,11 +111,11 @@
      "player": "Texans",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 6.49,
+     "rem": 6.63,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.49,
-     "live": 6.49,
+     "proj": 6.63,
+     "live": 6.63,
      "game": "Sun 1:00 pm @ Was"
     }
    ],
@@ -212,11 +212,11 @@
      "player": "Chiefs",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 4.99,
+     "rem": 5.03,
      "state": "pending",
      "pts": 0.0,
-     "proj": 4.99,
-     "live": 4.99,
+     "proj": 5.03,
+     "live": 5.03,
      "game": "Sun 1:00 pm @ Cin"
     }
    ]
@@ -228,9 +228,9 @@
    "right": "Chubb will Rise Again",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 100.73,
+   "leftProj": 100.76,
    "rightScore": 0.0,
-   "rightProj": 85.41,
+   "rightProj": 85.27,
    "leftPct": 66,
    "leftRem": 9,
    "rightRem": 8,
@@ -343,11 +343,11 @@
      "player": "Bengals",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 5.47,
+     "rem": 5.5,
      "state": "pending",
      "pts": 0.0,
-     "proj": 5.47,
-     "live": 5.47,
+     "proj": 5.5,
+     "live": 5.5,
      "game": "Sun 1:00 pm vs KC"
     }
    ],
@@ -386,17 +386,6 @@
      "game": "Mon 8:15 pm vs Pit"
     },
     {
-     "player": "Lions",
-     "pos": "DEF",
-     "slot": "DEF",
-     "rem": 8.33,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 8.33,
-     "live": 8.33,
-     "game": "Sun 1:00 pm vs Ten"
-    },
-    {
      "player": "K. Monangai",
      "pos": "RB",
      "slot": "RB",
@@ -406,6 +395,17 @@
      "proj": 8.32,
      "live": 8.32,
      "game": "Sun 1:00 pm @ Mia"
+    },
+    {
+     "player": "Lions",
+     "pos": "DEF",
+     "slot": "DEF",
+     "rem": 8.19,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 8.19,
+     "live": 8.19,
+     "game": "Sun 1:00 pm vs Ten"
     },
     {
      "player": "J. Downs",
@@ -449,10 +449,10 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 121.57,
+   "leftProj": 121.43,
    "rightScore": 0.0,
-   "rightProj": 111.12,
-   "leftPct": 59,
+   "rightProj": 112.06,
+   "leftPct": 58,
    "leftRem": 8,
    "rightRem": 9,
    "shotgun": [
@@ -553,11 +553,11 @@
      "player": "Packers",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 6.04,
+     "rem": 5.9,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.04,
-     "live": 6.04,
+     "proj": 5.9,
+     "live": 5.9,
      "game": "Sun 8:20 pm vs Buf"
     }
    ],
@@ -610,11 +610,11 @@
      "player": "Bears",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 10.58,
+     "rem": 11.52,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.58,
-     "live": 10.58,
+     "proj": 11.52,
+     "live": 11.52,
      "game": "Sun 1:00 pm @ Mia"
     },
     {
@@ -670,10 +670,10 @@
    "right": "Alex Michael Pagels",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 90.49,
+   "leftProj": 91.45,
    "rightScore": 0.0,
-   "rightProj": 111.37,
-   "leftPct": 30,
+   "rightProj": 111.86,
+   "leftPct": 31,
    "leftRem": 8,
    "rightRem": 9,
    "shotgun": [
@@ -741,11 +741,11 @@
      "player": "Vikings",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 9.24,
+     "rem": 10.2,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.24,
-     "live": 9.24,
+     "proj": 10.2,
+     "live": 10.2,
      "game": "Thu 8:15 pm @ NE"
     },
     {
@@ -875,11 +875,11 @@
      "player": "Buccaneers",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 6.23,
+     "rem": 6.72,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.23,
-     "live": 6.23,
+     "proj": 6.72,
+     "live": 6.72,
      "game": "Sun 1:00 pm @ Bal"
     }
    ]
@@ -891,9 +891,9 @@
    "right": "James Ray Ervin Yonts",
    "rightRec": "8-4",
    "leftScore": 0.0,
-   "leftProj": 104.74,
+   "leftProj": 105.35,
    "rightScore": 0.0,
-   "rightProj": 87.33,
+   "rightProj": 87.31,
    "leftPct": 66,
    "leftRem": 8,
    "rightRem": 7,
@@ -1023,11 +1023,11 @@
      "player": "Bills",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 5.8,
+     "rem": 6.41,
      "state": "pending",
      "pts": 0.0,
-     "proj": 5.8,
-     "live": 5.8,
+     "proj": 6.41,
+     "live": 6.41,
      "game": "Sun 8:20 pm @ GB"
     }
    ],
@@ -1102,11 +1102,11 @@
      "player": "Eagles",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 9.0,
+     "rem": 8.98,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.0,
-     "live": 9.0,
+     "proj": 8.98,
+     "live": 8.98,
      "game": "Sun 1:00 pm vs Ind"
     }
    ]
@@ -1118,10 +1118,10 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 124.08,
+   "leftProj": 123.69,
    "rightScore": 0.0,
-   "rightProj": 126.47,
-   "leftPct": 48,
+   "rightProj": 127.12,
+   "leftPct": 47,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -1193,17 +1193,6 @@
      "game": "Sun 4:25 pm @ SF"
     },
     {
-     "player": "Broncos",
-     "pos": "DEF",
-     "slot": "DEF",
-     "rem": 9.49,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 9.49,
-     "live": 9.49,
-     "game": "Sun 1:00 pm @ NYJ"
-    },
-    {
      "player": "E. McPherson",
      "pos": "K",
      "slot": "K",
@@ -1213,6 +1202,17 @@
      "proj": 9.37,
      "live": 9.37,
      "game": "Sun 1:00 pm vs KC"
+    },
+    {
+     "player": "Broncos",
+     "pos": "DEF",
+     "slot": "DEF",
+     "rem": 9.1,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 9.1,
+     "live": 9.1,
+     "game": "Sun 1:00 pm @ NYJ"
     },
     {
      "player": "D. Kincaid",
@@ -1308,11 +1308,11 @@
      "player": "49ers",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 5.71,
+     "rem": 6.36,
      "state": "pending",
      "pts": 0.0,
-     "proj": 5.71,
-     "live": 5.71,
+     "proj": 6.36,
+     "live": 6.36,
      "game": "Sun 4:25 pm vs LAR"
     },
     {
