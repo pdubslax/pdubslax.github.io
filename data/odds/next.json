@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-02T18:53:23+00:00",
+ "ts": "2026-12-02T19:13:41+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -672,7 +672,7 @@
    "leftScore": 0.0,
    "leftProj": 91.12,
    "rightScore": 0.0,
-   "rightProj": 110.18,
+   "rightProj": 109.75,
    "leftPct": 32,
    "leftRem": 8,
    "rightRem": 9,
@@ -795,15 +795,15 @@
      "game": "Sun 1:00 pm vs KC"
     },
     {
-     "player": "T. Higgins",
-     "pos": "WR",
+     "player": "S. Barkley",
+     "pos": "RB",
      "slot": "W/R/T",
-     "rem": 14.39,
+     "rem": 13.96,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.39,
-     "live": 14.39,
-     "game": "Sun 1:00 pm vs KC"
+     "proj": 13.96,
+     "live": 13.96,
+     "game": "Sun 1:00 pm vs Ind"
     },
     {
      "player": "C. Olave",
