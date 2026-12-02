@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-02T12:47:19+00:00",
+ "ts": "2026-12-02T13:07:35+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -230,10 +230,10 @@
    "leftScore": 0.0,
    "leftProj": 101.16,
    "rightScore": 0.0,
-   "rightProj": 56.79,
-   "leftPct": 89,
+   "rightProj": 84.07,
+   "leftPct": 67,
    "leftRem": 9,
-   "rightRem": 4,
+   "rightRem": 8,
    "shotgun": [
     {
      "player": "J. Williams",
@@ -244,62 +244,6 @@
      "tag": null,
      "state": "bye",
      "slot": "RB",
-     "manager": "Chubb will Rise Again",
-     "locked": false,
-     "live": 0.0,
-     "reason": "pts"
-    },
-    {
-     "player": "(Empty)",
-     "pos": "",
-     "team": "",
-     "pts": 0.0,
-     "game": "",
-     "tag": null,
-     "state": "empty",
-     "slot": "WR",
-     "manager": "Chubb will Rise Again",
-     "locked": false,
-     "live": 0.0,
-     "reason": "pts"
-    },
-    {
-     "player": "(Empty)",
-     "pos": "",
-     "team": "",
-     "pts": 0.0,
-     "game": "",
-     "tag": null,
-     "state": "empty",
-     "slot": "TE",
-     "manager": "Chubb will Rise Again",
-     "locked": false,
-     "live": 0.0,
-     "reason": "pts"
-    },
-    {
-     "player": "(Empty)",
-     "pos": "",
-     "team": "",
-     "pts": 0.0,
-     "game": "",
-     "tag": null,
-     "state": "empty",
-     "slot": "W/R/T",
-     "manager": "Chubb will Rise Again",
-     "locked": false,
-     "live": 0.0,
-     "reason": "pts"
-    },
-    {
-     "player": "(Empty)",
-     "pos": "",
-     "team": "",
-     "pts": 0.0,
-     "game": "",
-     "tag": null,
-     "state": "empty",
-     "slot": "DEF",
      "manager": "Chubb will Rise Again",
      "locked": false,
      "live": 0.0,
@@ -442,6 +386,17 @@
      "game": "Mon 8:15 pm vs Pit"
     },
     {
+     "player": "Lions",
+     "pos": "DEF",
+     "slot": "DEF",
+     "rem": 8.31,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 8.31,
+     "live": 8.31,
+     "game": "Sun 1:00 pm vs Ten"
+    },
+    {
      "player": "K. Monangai",
      "pos": "RB",
      "slot": "RB",
@@ -450,6 +405,39 @@
      "pts": 0.0,
      "proj": 8.29,
      "live": 8.29,
+     "game": "Sun 1:00 pm @ Mia"
+    },
+    {
+     "player": "J. Downs",
+     "pos": "WR",
+     "slot": "W/R/T",
+     "rem": 8.09,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 8.09,
+     "live": 8.09,
+     "game": "Sun 1:00 pm @ Cin"
+    },
+    {
+     "player": "J. Cameron",
+     "pos": "WR",
+     "slot": "WR",
+     "rem": 5.45,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 5.45,
+     "live": 5.45,
+     "game": "Mon 8:15 pm vs Pit"
+    },
+    {
+     "player": "S. Roush",
+     "pos": "TE",
+     "slot": "TE",
+     "rem": 5.43,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 5.43,
+     "live": 5.43,
      "game": "Sun 1:00 pm @ Mia"
     }
    ]
