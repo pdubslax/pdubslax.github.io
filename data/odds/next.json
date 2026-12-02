@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-02T19:34:04+00:00",
+ "ts": "2026-12-02T19:54:30+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -228,7 +228,7 @@
    "right": "Chubb will Rise Again",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 100.72,
+   "leftProj": 100.73,
    "rightScore": 0.0,
    "rightProj": 85.41,
    "leftPct": 66,
@@ -299,11 +299,11 @@
      "player": "J. Waddle",
      "pos": "WR",
      "slot": "WR",
-     "rem": 9.73,
+     "rem": 9.74,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.73,
-     "live": 9.73,
+     "proj": 9.74,
+     "live": 9.74,
      "game": "Sun 1:00 pm @ NYJ"
     },
     {
@@ -672,7 +672,7 @@
    "leftScore": 0.0,
    "leftProj": 90.49,
    "rightScore": 0.0,
-   "rightProj": 111.33,
+   "rightProj": 111.37,
    "leftPct": 30,
    "leftRem": 8,
    "rightRem": 9,
@@ -798,11 +798,11 @@
      "player": "J. Coleman",
      "pos": "RB",
      "slot": "RB",
-     "rem": 14.0,
+     "rem": 14.04,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.0,
-     "live": 14.0,
+     "proj": 14.04,
+     "live": 14.04,
      "game": "Sun 1:00 pm @ NYJ"
     },
     {
