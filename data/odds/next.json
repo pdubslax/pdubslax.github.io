@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-02T15:10:16+00:00",
+ "ts": "2026-12-02T15:30:34+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -11,10 +11,10 @@
    "right": "RosterMogged",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 117.31,
+   "leftProj": 117.36,
    "rightScore": 0.0,
    "rightProj": 95.87,
-   "leftPct": 68,
+   "leftPct": 69,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -64,6 +64,17 @@
      "game": "Sun 1:00 pm vs NO"
     },
     {
+     "player": "S. LaPorta",
+     "pos": "TE",
+     "slot": "TE",
+     "rem": 12.26,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 12.26,
+     "live": 12.26,
+     "game": "Sun 1:00 pm vs Ten"
+    },
+    {
      "player": "T. Etienne Jr.",
      "pos": "RB",
      "slot": "RB",
@@ -73,17 +84,6 @@
      "proj": 12.23,
      "live": 12.23,
      "game": "Sun 1:00 pm @ Car"
-    },
-    {
-     "player": "S. LaPorta",
-     "pos": "TE",
-     "slot": "TE",
-     "rem": 12.21,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 12.21,
-     "live": 12.21,
-     "game": "Sun 1:00 pm vs Ten"
     },
     {
      "player": "J. Myers",
@@ -108,7 +108,7 @@
      "game": "Sun 1:00 pm vs Hou"
     },
     {
-     "player": "Houston",
+     "player": "Texans",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.53,
@@ -209,7 +209,7 @@
      "game": "Sun 4:25 pm @ SF"
     },
     {
-     "player": "K. City",
+     "player": "Chiefs",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 4.99,
@@ -230,7 +230,7 @@
    "leftScore": 0.0,
    "leftProj": 101.2,
    "rightScore": 0.0,
-   "rightProj": 84.09,
+   "rightProj": 84.11,
    "leftPct": 67,
    "leftRem": 9,
    "rightRem": 8,
@@ -389,11 +389,11 @@
      "player": "Lions",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 8.31,
+     "rem": 8.33,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.31,
-     "live": 8.31,
+     "proj": 8.33,
+     "live": 8.33,
      "game": "Sun 1:00 pm vs Ten"
     },
     {
@@ -449,9 +449,9 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 119.0,
+   "leftProj": 119.08,
    "rightScore": 0.0,
-   "rightProj": 110.17,
+   "rightProj": 110.2,
    "leftPct": 57,
    "leftRem": 8,
    "rightRem": 9,
@@ -476,11 +476,11 @@
      "player": "J. Gibbs",
      "pos": "RB",
      "slot": "RB",
-     "rem": 29.68,
+     "rem": 29.76,
      "state": "pending",
      "pts": 0.0,
-     "proj": 29.68,
-     "live": 29.68,
+     "proj": 29.76,
+     "live": 29.76,
      "game": "Sun 1:00 pm vs Ten"
     },
     {
@@ -550,7 +550,7 @@
      "game": "Thu 8:15 pm @ NE"
     },
     {
-     "player": "G. Bay",
+     "player": "Packers",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.04,
@@ -588,11 +588,11 @@
      "player": "C. Tate",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.05,
+     "rem": 13.08,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.05,
-     "live": 13.05,
+     "proj": 13.08,
+     "live": 13.08,
      "game": "Sun 1:00 pm @ Det"
     },
     {
@@ -607,7 +607,7 @@
      "game": "Sun 1:00 pm vs Den"
     },
     {
-     "player": "Chicago",
+     "player": "Bears",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 10.58,
@@ -670,7 +670,7 @@
    "right": "Alex Michael Pagels",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 91.11,
+   "leftProj": 91.12,
    "rightScore": 0.0,
    "rightProj": 110.16,
    "leftPct": 32,
@@ -1118,9 +1118,9 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 123.72,
+   "leftProj": 123.78,
    "rightScore": 0.0,
-   "rightProj": 127.4,
+   "rightProj": 127.49,
    "leftPct": 47,
    "leftRem": 9,
    "rightRem": 9,
@@ -1174,11 +1174,11 @@
      "player": "J. Williams",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.74,
+     "rem": 13.8,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.74,
-     "live": 13.74,
+     "proj": 13.8,
+     "live": 13.8,
      "game": "Sun 1:00 pm vs Ten"
     },
     {
@@ -1193,7 +1193,7 @@
      "game": "Sun 4:25 pm @ SF"
     },
     {
-     "player": "Denver",
+     "player": "Broncos",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.49,
@@ -1242,11 +1242,11 @@
      "player": "A. St. Brown",
      "pos": "WR",
      "slot": "WR",
-     "rem": 20.99,
+     "rem": 21.06,
      "state": "pending",
      "pts": 0.0,
-     "proj": 20.99,
-     "live": 20.99,
+     "proj": 21.06,
+     "live": 21.06,
      "game": "Sun 1:00 pm vs Ten"
     },
     {
@@ -1264,11 +1264,11 @@
      "player": "T. Pollard",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 16.01,
+     "rem": 16.03,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.01,
-     "live": 16.01,
+     "proj": 16.03,
+     "live": 16.03,
      "game": "Sun 1:00 pm @ Det"
     },
     {
@@ -1305,7 +1305,7 @@
      "game": "Sun 1:00 pm @ NYJ"
     },
     {
-     "player": "S. Francisco",
+     "player": "49ers",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.75,
