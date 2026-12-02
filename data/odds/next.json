@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-12-02T01:02:10+00:00",
+ "ts": "2026-12-02T01:42:10+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -134,7 +134,7 @@
      "pts": 0.0,
      "proj": 8.43,
      "live": 8.43,
-     "game": "Sun 8:20 pm @ Pit"
+     "game": "Sun 8:20 pm @ Pit"
     }
    ],
    "rightActive": [
@@ -202,7 +202,7 @@
      "pts": 0.0,
      "proj": 8.91,
      "live": 8.91,
-     "game": "Sun 8:20 pm vs Hou"
+     "game": "Sun 8:20 pm vs Hou"
     },
     {
      "player": "Bears",
@@ -397,7 +397,7 @@
      "pts": 0.0,
      "proj": 14.97,
      "live": 14.97,
-     "game": "Sun 8:20 pm vs Hou"
+     "game": "Sun 8:20 pm vs Hou"
     },
     {
      "player": "R. Odunze",
@@ -430,7 +430,7 @@
      "pts": 0.0,
      "proj": 9.5,
      "live": 9.5,
-     "game": "Sun 8:20 pm @ Pit"
+     "game": "Sun 8:20 pm @ Pit"
     },
     {
      "player": "Commanders",
@@ -599,7 +599,7 @@
      "pts": 0.0,
      "proj": 20.2,
      "live": 20.2,
-     "game": "Sun 8:20 pm @ Pit"
+     "game": "Sun 8:20 pm @ Pit"
     },
     {
      "player": "J. Chase",
@@ -1048,7 +1048,7 @@
      "pts": 0.0,
      "proj": 13.4,
      "live": 13.4,
-     "game": "Sun 8:20 pm @ Pit"
+     "game": "Sun 8:20 pm @ Pit"
     },
     {
      "player": "O. Gordon II",
