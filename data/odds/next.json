@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-02T11:46:30+00:00",
+ "ts": "2026-12-02T12:06:47+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -682,27 +682,13 @@
    "right": "Alex Michael Pagels",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 86.18,
+   "leftProj": 91.26,
    "rightScore": 0.0,
    "rightProj": 110.23,
-   "leftPct": 28,
-   "leftRem": 7,
+   "leftPct": 32,
+   "leftRem": 8,
    "rightRem": 9,
    "shotgun": [
-    {
-     "player": "(Empty)",
-     "pos": "",
-     "team": "",
-     "pts": 0.0,
-     "game": "",
-     "tag": null,
-     "state": "empty",
-     "slot": "RB",
-     "manager": "Tuten Brown",
-     "locked": false,
-     "live": 0.0,
-     "reason": "pts"
-    },
     {
      "player": "B. Aubrey",
      "pos": "K",
@@ -795,6 +781,17 @@
      "proj": 6.33,
      "live": 6.33,
      "game": "Sun 1:00 pm @ Det"
+    },
+    {
+     "player": "W. Shipley",
+     "pos": "RB",
+     "slot": "RB",
+     "rem": 5.08,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 5.08,
+     "live": 5.08,
+     "game": "Sun 1:00 pm vs Ind"
     }
    ],
    "rightActive": [
