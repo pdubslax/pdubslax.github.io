@@ -2,19 +2,19 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-02T16:11:10+00:00",
+ "ts": "2026-12-02T16:31:28+00:00",
  "matchups": [
   {
    "id": "1v10",
    "left": "Silly Shrek Squad",
    "leftRec": "5-7",
-   "right": "RosterMogged",
+   "right": "Alex Michael Bagels",
    "rightRec": "5-7",
    "leftScore": 0.0,
    "leftProj": 117.36,
    "rightScore": 0.0,
-   "rightProj": 95.87,
-   "leftPct": 69,
+   "rightProj": 109.15,
+   "leftPct": 57,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -121,20 +121,31 @@
    ],
    "rightActive": [
     {
-     "player": "A. Richardson Sr.",
+     "player": "B. Purdy",
      "pos": "QB",
      "slot": "QB",
-     "rem": 18.06,
+     "rem": 22.36,
      "state": "pending",
      "pts": 0.0,
-     "proj": 18.06,
-     "live": 18.06,
-     "game": "Sun 1:00 pm @ Phi"
+     "proj": 22.36,
+     "live": 22.36,
+     "game": "Sun 4:25 pm vs LAR"
+    },
+    {
+     "player": "K. Walker III",
+     "pos": "RB",
+     "slot": "RB",
+     "rem": 19.85,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 19.85,
+     "live": 19.85,
+     "game": "Sun 1:00 pm @ Cin"
     },
     {
      "player": "Z. Charbonnet",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "W/R/T",
      "rem": 14.07,
      "state": "pending",
      "pts": 0.0,
@@ -165,17 +176,6 @@
      "game": "Sun 1:00 pm @ Cin"
     },
     {
-     "player": "L. McConkey",
-     "pos": "WR",
-     "slot": "W/R/T",
-     "rem": 10.91,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 10.91,
-     "live": 10.91,
-     "game": "Sun 4:05 pm @ LV"
-    },
-    {
      "player": "C. Santos",
      "pos": "K",
      "slot": "K",
@@ -187,15 +187,15 @@
      "game": "Sun 1:00 pm @ Mia"
     },
     {
-     "player": "T. Higbee",
+     "player": "K. Pitts Sr.",
      "pos": "TE",
      "slot": "TE",
-     "rem": 6.62,
+     "rem": 6.66,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.62,
-     "live": 6.62,
-     "game": "Sun 4:25 pm @ SF"
+     "proj": 6.66,
+     "live": 6.66,
+     "game": "Sun 1:00 pm @ Cle"
     },
     {
      "player": "K. Mumpfield",
@@ -1162,7 +1162,7 @@
     {
      "player": "R. Stevenson",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "W/R/T",
      "rem": 15.27,
      "state": "pending",
      "pts": 0.0,
@@ -1184,7 +1184,7 @@
     {
      "player": "B. Corum",
      "pos": "RB",
-     "slot": "W/R/T",
+     "slot": "RB",
      "rem": 13.53,
      "state": "pending",
      "pts": 0.0,
