@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-02T20:56:35+00:00",
+ "ts": "2026-12-02T21:16:57+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -11,9 +11,9 @@
    "right": "Alex Michael Bagels",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 117.18,
+   "leftProj": 117.19,
    "rightScore": 0.0,
-   "rightProj": 111.68,
+   "rightProj": 111.65,
    "leftPct": 55,
    "leftRem": 9,
    "rightRem": 9,
@@ -23,11 +23,11 @@
      "player": "J. Smith-Njigba",
      "pos": "WR",
      "slot": "WR",
-     "rem": 21.75,
+     "rem": 21.76,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.75,
-     "live": 21.75,
+     "proj": 21.76,
+     "live": 21.76,
      "game": "Sun 4:25 pm vs NYG"
     },
     {
@@ -157,11 +157,11 @@
      "player": "O. Hampton",
      "pos": "RB",
      "slot": "RB",
-     "rem": 12.48,
+     "rem": 12.45,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.48,
-     "live": 12.48,
+     "proj": 12.45,
+     "live": 12.45,
      "game": "Sun 4:05 pm @ LV"
     },
     {
@@ -228,10 +228,10 @@
    "right": "Chubb will Rise Again",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 100.85,
+   "leftProj": 98.31,
    "rightScore": 0.0,
    "rightProj": 85.37,
-   "leftPct": 66,
+   "leftPct": 64,
    "leftRem": 9,
    "rightRem": 8,
    "shotgun": [
@@ -252,15 +252,15 @@
    ],
    "leftActive": [
     {
-     "player": "B. Young",
+     "player": "J. Milton",
      "pos": "QB",
      "slot": "QB",
-     "rem": 21.91,
+     "rem": 19.37,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.91,
-     "live": 21.91,
-     "game": "Sun 1:00 pm vs NO"
+     "proj": 19.37,
+     "live": 19.37,
+     "game": "Sun 1:00 pm vs Ind"
     },
     {
      "player": "C. Watson",
@@ -298,7 +298,7 @@
     {
      "player": "J. Waddle",
      "pos": "WR",
-     "slot": "WR",
+     "slot": "W/R/T",
      "rem": 9.75,
      "state": "pending",
      "pts": 0.0,
@@ -320,7 +320,7 @@
     {
      "player": "E. Egbuka",
      "pos": "WR",
-     "slot": "W/R/T",
+     "slot": "WR",
      "rem": 9.32,
      "state": "pending",
      "pts": 0.0,
