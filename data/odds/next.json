@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-02T09:43:56+00:00",
+ "ts": "2026-12-02T10:05:09+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -108,7 +108,7 @@
      "game": "Sun 1:00 pm @ Phi"
     },
     {
-     "player": "Houston",
+     "player": "Texans",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.53,
@@ -209,7 +209,7 @@
      "game": "Sun 4:25 pm @ SF"
     },
     {
-     "player": "K. City",
+     "player": "Chiefs",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 4.99,
@@ -908,10 +908,10 @@
    "leftScore": 0.0,
    "leftProj": 104.79,
    "rightScore": 0.0,
-   "rightProj": 83.32,
-   "leftPct": 69,
+   "rightProj": 77.52,
+   "leftPct": 74,
    "leftRem": 8,
-   "rightRem": 7,
+   "rightRem": 6,
    "shotgun": [
     {
      "player": "D. Prescott",
@@ -951,6 +951,20 @@
      "state": "bye",
      "slot": "WR",
      "manager": "MELONHEADS (daniel)",
+     "locked": false,
+     "live": 0.0,
+     "reason": "pts"
+    },
+    {
+     "player": "(Empty)",
+     "pos": "",
+     "team": "",
+     "pts": 0.0,
+     "game": "",
+     "tag": null,
+     "state": "empty",
+     "slot": "DEF",
+     "manager": "James Ray Ervin Yonts",
      "locked": false,
      "live": 0.0,
      "reason": "pts"
@@ -1112,17 +1126,6 @@
      "proj": 9.64,
      "live": 9.64,
      "game": "Sun 1:00 pm @ Was"
-    },
-    {
-     "player": "Commanders",
-     "pos": "DEF",
-     "slot": "DEF",
-     "rem": 5.8,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 5.8,
-     "live": 5.8,
-     "game": "Sun 1:00 pm vs Hou"
     }
    ]
   },
