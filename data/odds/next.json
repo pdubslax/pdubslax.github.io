@@ -2,7 +2,7 @@
  "v": 3,
  "week": 13,
  "tz": "ET",
- "ts": "2026-12-02T01:42:10+00:00",
+ "ts": "2026-12-02T02:22:10+00:00",
  "matchups": [
   {
    "id": "1v12",
@@ -11,9 +11,9 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 114.79,
+   "leftProj": 114.73,
    "rightScore": 0.0,
-   "rightProj": 98.75,
+   "rightProj": 98.79,
    "leftPct": 63,
    "leftRem": 8,
    "rightRem": 8,
@@ -26,7 +26,7 @@
      "game": "Bye",
      "tag": null,
      "state": "bye",
-     "slot": "WR",
+     "slot": "W/R/T",
      "manager": "Matt #2 Stephano",
      "locked": false,
      "live": 0.0,
@@ -85,11 +85,11 @@
      "player": "J. Croskey-Merritt",
      "pos": "RB",
      "slot": "RB",
-     "rem": 12.08,
+     "rem": 12.02,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.08,
-     "live": 12.08,
+     "proj": 12.02,
+     "live": 12.02,
      "game": "Sun 1:00 pm @ Ten"
     },
     {
@@ -164,11 +164,11 @@
      "player": "C. Tate",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.43,
+     "rem": 13.47,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.43,
-     "live": 13.43,
+     "proj": 13.47,
+     "live": 13.47,
      "game": "Sun 1:00 pm vs Was"
     },
     {
@@ -196,7 +196,7 @@
     {
      "player": "DK Metcalf",
      "pos": "WR",
-     "slot": "W/R/T",
+     "slot": "WR",
      "rem": 8.91,
      "state": "pending",
      "pts": 0.0,
@@ -237,7 +237,7 @@
    "leftScore": 0.0,
    "leftProj": 109.48,
    "rightScore": 0.0,
-   "rightProj": 128.21,
+   "rightProj": 127.5,
    "leftPct": 35,
    "leftRem": 9,
    "rightRem": 9,
@@ -436,11 +436,11 @@
      "player": "Commanders",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 7.62,
+     "rem": 6.91,
      "state": "pending",
      "pts": 0.0,
-     "proj": 7.62,
-     "live": 7.62,
+     "proj": 6.91,
+     "live": 6.91,
      "game": "Sun 1:00 pm @ Ten"
     }
    ]
@@ -452,12 +452,12 @@
    "right": "Chubb will Rise Again",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 135.26,
+   "leftProj": 135.23,
    "rightScore": 0.0,
-   "rightProj": 84.36,
-   "leftPct": 86,
+   "rightProj": 67.64,
+   "leftPct": 93,
    "leftRem": 9,
-   "rightRem": 7,
+   "rightRem": 5,
    "shotgun": [
     {
      "player": "(Empty)",
@@ -467,7 +467,35 @@
      "game": "",
      "tag": null,
      "state": "empty",
+     "slot": "WR",
+     "manager": "Chubb will Rise Again",
+     "locked": false,
+     "live": 0.0,
+     "reason": "pts"
+    },
+    {
+     "player": "(Empty)",
+     "pos": "",
+     "team": "",
+     "pts": 0.0,
+     "game": "",
+     "tag": null,
+     "state": "empty",
      "slot": "TE",
+     "manager": "Chubb will Rise Again",
+     "locked": false,
+     "live": 0.0,
+     "reason": "pts"
+    },
+    {
+     "player": "(Empty)",
+     "pos": "",
+     "team": "",
+     "pts": 0.0,
+     "game": "",
+     "tag": null,
+     "state": "empty",
+     "slot": "W/R/T",
      "manager": "Chubb will Rise Again",
      "locked": false,
      "live": 0.0,
@@ -534,17 +562,6 @@
      "game": "Sun 4:05 pm vs Phi"
     },
     {
-     "player": "S. Diggs",
-     "pos": "WR",
-     "slot": "WR",
-     "rem": 13.45,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 13.45,
-     "live": 13.45,
-     "game": "Sun 1:00 pm @ Ten"
-    },
-    {
      "player": "M. Evans",
      "pos": "WR",
      "slot": "WR",
@@ -554,6 +571,17 @@
      "proj": 13.44,
      "live": 13.44,
      "game": "Sun 1:00 pm @ NYG"
+    },
+    {
+     "player": "S. Diggs",
+     "pos": "WR",
+     "slot": "WR",
+     "rem": 13.42,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 13.42,
+     "live": 13.42,
+     "game": "Sun 1:00 pm @ Ten"
     },
     {
      "player": "K. Williams",
@@ -633,28 +661,6 @@
      "proj": 9.34,
      "live": 9.34,
      "game": "Sun 1:00 pm @ Chi"
-    },
-    {
-     "player": "J. Cameron",
-     "pos": "WR",
-     "slot": "W/R/T",
-     "rem": 8.98,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 8.98,
-     "live": 8.98,
-     "game": "Sun 1:00 pm @ Chi"
-    },
-    {
-     "player": "J. Downs",
-     "pos": "WR",
-     "slot": "WR",
-     "rem": 7.74,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 7.74,
-     "live": 7.74,
-     "game": "Thu 8:15 pm @ LAR"
     },
     {
      "player": "K. Monangai",
@@ -886,9 +892,9 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 128.14,
+   "leftProj": 128.06,
    "rightScore": 0.0,
-   "rightProj": 118.74,
+   "rightProj": 118.81,
    "leftPct": 57,
    "leftRem": 9,
    "rightRem": 9,
@@ -898,11 +904,11 @@
      "player": "J. Daniels",
      "pos": "QB",
      "slot": "QB",
-     "rem": 24.81,
+     "rem": 24.73,
      "state": "pending",
      "pts": 0.0,
-     "proj": 24.81,
-     "live": 24.81,
+     "proj": 24.73,
+     "live": 24.73,
      "game": "Sun 1:00 pm @ Ten"
     },
     {
@@ -1021,11 +1027,11 @@
      "player": "T. Pollard",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 16.59,
+     "rem": 16.66,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.59,
-     "live": 16.59,
+     "proj": 16.66,
+     "live": 16.66,
      "game": "Sun 1:00 pm vs Was"
     },
     {
