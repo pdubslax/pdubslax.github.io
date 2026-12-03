@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-03T01:00:49+00:00",
+ "ts": "2026-12-03T01:21:55+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -550,7 +550,7 @@
      "game": "Thu 8:15 pm @ NE"
     },
     {
-     "player": "Packers",
+     "player": "G. Bay",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.9,
@@ -607,7 +607,7 @@
      "game": "Sun 1:00 pm vs Den"
     },
     {
-     "player": "Bears",
+     "player": "Chicago",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 11.5,
@@ -1020,7 +1020,7 @@
      "game": "Sun 8:20 pm @ GB"
     },
     {
-     "player": "Bills",
+     "player": "Buffalo",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.41,
@@ -1099,7 +1099,7 @@
      "game": "Sun 1:00 pm @ Was"
     },
     {
-     "player": "Eagles",
+     "player": "Philadelphia",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 8.98,
@@ -1121,7 +1121,7 @@
    "leftProj": 123.89,
    "rightScore": 0.0,
    "rightProj": 127.0,
-   "leftPct": 47,
+   "leftPct": 48,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -1231,11 +1231,11 @@
      "player": "C. Williams",
      "pos": "QB",
      "slot": "QB",
-     "rem": 24.02,
+     "rem": 23.91,
      "state": "pending",
      "pts": 0.0,
-     "proj": 24.02,
-     "live": 24.02,
+     "proj": 23.91,
+     "live": 23.91,
      "game": "Sun 1:00 pm @ Mia"
     },
     {
@@ -1275,11 +1275,11 @@
      "player": "O. Gordon II",
      "pos": "RB",
      "slot": "RB",
-     "rem": 14.29,
+     "rem": 14.23,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.29,
-     "live": 14.29,
+     "proj": 14.23,
+     "live": 14.23,
      "game": "Sun 1:00 pm vs Chi"
     },
     {
