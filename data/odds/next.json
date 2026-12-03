@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-03T17:39:11+00:00",
+ "ts": "2026-12-03T17:59:32+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -108,7 +108,7 @@
      "game": "Sun 1:00 pm vs Hou"
     },
     {
-     "player": "Texans",
+     "player": "Houston",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.67,
@@ -209,7 +209,7 @@
      "game": "Sun 1:00 pm @ Cle"
     },
     {
-     "player": "Chiefs",
+     "player": "K. City",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.03,
@@ -1207,7 +1207,7 @@
      "game": "Sun 1:00 pm vs KC"
     },
     {
-     "player": "Broncos",
+     "player": "Denver",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.1,
@@ -1319,7 +1319,7 @@
      "game": "Sun 1:00 pm @ NYJ"
     },
     {
-     "player": "49ers",
+     "player": "S. Francisco",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.36,
