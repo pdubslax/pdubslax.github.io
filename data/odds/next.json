@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-03T15:15:48+00:00",
+ "ts": "2026-12-03T15:36:10+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -1123,8 +1123,8 @@
    "leftScore": 0.0,
    "leftProj": 123.83,
    "rightScore": 0.0,
-   "rightProj": 126.96,
-   "leftPct": 48,
+   "rightProj": 134.34,
+   "leftPct": 42,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -1266,7 +1266,7 @@
     {
      "player": "T. Pollard",
      "pos": "RB",
-     "slot": "W/R/T",
+     "slot": "RB",
      "rem": 16.06,
      "state": "pending",
      "pts": 0.0,
@@ -1277,7 +1277,7 @@
     {
      "player": "O. Gordon II",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "W/R/T",
      "rem": 14.24,
      "state": "pending",
      "pts": 0.0,
@@ -1295,6 +1295,17 @@
      "proj": 14.05,
      "live": 14.05,
      "game": "Sun 1:00 pm @ Was"
+    },
+    {
+     "player": "T.J. Hockenson",
+     "pos": "TE",
+     "slot": "TE",
+     "rem": 10.03,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 10.03,
+     "live": 10.03,
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "W. Lutz",
@@ -1317,17 +1328,6 @@
      "proj": 6.36,
      "live": 6.36,
      "game": "Sun 4:25 pm vs LAR"
-    },
-    {
-     "player": "C. Loveland",
-     "pos": "TE",
-     "slot": "TE",
-     "rem": 2.65,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 2.65,
-     "live": 2.65,
-     "game": "Sun 1:00 pm @ Mia"
     }
    ]
   }
