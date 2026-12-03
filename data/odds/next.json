@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-03T23:05:04+00:00",
+ "ts": "2026-12-03T23:25:21+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -475,7 +475,7 @@
     {
      "player": "J. Gibbs",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "W/R/T",
      "rem": 30.64,
      "state": "pending",
      "pts": 0.0,
@@ -519,7 +519,7 @@
     {
      "player": "K. Williams",
      "pos": "RB",
-     "slot": "W/R/T",
+     "slot": "RB",
      "rem": 12.89,
      "state": "pending",
      "pts": 0.0,
