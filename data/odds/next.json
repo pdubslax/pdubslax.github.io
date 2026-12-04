@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-04T13:00:04+00:00",
+ "ts": "2026-12-04T13:20:25+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -108,7 +108,7 @@
      "game": "Sun 1:00 pm vs Hou"
     },
     {
-     "player": "Houston",
+     "player": "Texans",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.63,
@@ -209,7 +209,7 @@
      "game": "Sun 1:00 pm @ Cle"
     },
     {
-     "player": "K. City",
+     "player": "Chiefs",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.03,
