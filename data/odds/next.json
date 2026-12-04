@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-04T14:41:49+00:00",
+ "ts": "2026-12-04T15:02:11+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -13,7 +13,7 @@
    "leftScore": 0.0,
    "leftProj": 117.13,
    "rightScore": 0.0,
-   "rightProj": 111.76,
+   "rightProj": 111.69,
    "leftPct": 55,
    "leftRem": 9,
    "rightRem": 9,
@@ -124,11 +124,11 @@
      "player": "B. Purdy",
      "pos": "QB",
      "slot": "QB",
-     "rem": 22.22,
+     "rem": 22.17,
      "state": "pending",
      "pts": 0.0,
-     "proj": 22.22,
-     "live": 22.22,
+     "proj": 22.17,
+     "live": 22.17,
      "game": "Sun 4:25 pm vs LAR"
     },
     {
@@ -190,11 +190,11 @@
      "player": "K. Mumpfield",
      "pos": "WR",
      "slot": "WR",
-     "rem": 8.2,
+     "rem": 8.18,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.2,
-     "live": 8.2,
+     "proj": 8.18,
+     "live": 8.18,
      "game": "Sun 4:25 pm @ SF"
     },
     {
@@ -449,9 +449,9 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 121.34,
+   "leftProj": 121.3,
    "rightScore": 0.0,
-   "rightProj": 107.07,
+   "rightProj": 107.02,
    "leftPct": 62,
    "leftRem": 8,
    "rightRem": 9,
@@ -509,22 +509,22 @@
      "player": "M. Evans",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.0,
+     "rem": 12.97,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.0,
-     "live": 13.0,
+     "proj": 12.97,
+     "live": 12.97,
      "game": "Sun 4:25 pm vs LAR"
     },
     {
      "player": "K. Williams",
      "pos": "RB",
      "slot": "RB",
-     "rem": 12.88,
+     "rem": 12.87,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.88,
-     "live": 12.88,
+     "proj": 12.87,
+     "live": 12.87,
      "game": "Sun 4:25 pm @ SF"
     },
     {
@@ -577,11 +577,11 @@
      "player": "C. McCaffrey",
      "pos": "RB",
      "slot": "RB",
-     "rem": 18.39,
+     "rem": 18.36,
      "state": "pending",
      "pts": 0.0,
-     "proj": 18.39,
-     "live": 18.39,
+     "proj": 18.36,
+     "live": 18.36,
      "game": "Sun 4:25 pm vs LAR"
     },
     {
@@ -621,11 +621,11 @@
      "player": "E. Pineiro",
      "pos": "K",
      "slot": "K",
-     "rem": 9.27,
+     "rem": 9.25,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.27,
-     "live": 9.27,
+     "proj": 9.25,
+     "live": 9.25,
      "game": "Sun 4:25 pm vs LAR"
     },
     {
@@ -891,7 +891,7 @@
    "right": "James Ray Ervin Yonts",
    "rightRec": "8-4",
    "leftScore": 0.0,
-   "leftProj": 104.58,
+   "leftProj": 104.55,
    "rightScore": 0.0,
    "rightProj": 75.57,
    "leftPct": 76,
@@ -993,11 +993,11 @@
      "player": "G. Kittle",
      "pos": "TE",
      "slot": "TE",
-     "rem": 11.63,
+     "rem": 11.6,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.63,
-     "live": 11.63,
+     "proj": 11.6,
+     "live": 11.6,
      "game": "Sun 4:25 pm vs LAR"
     },
     {
@@ -1034,7 +1034,7 @@
      "game": "Sun 8:20 pm @ GB"
     },
     {
-     "player": "Buffalo",
+     "player": "Bills",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.41,
@@ -1102,7 +1102,7 @@
      "game": "Sun 1:00 pm @ Was"
     },
     {
-     "player": "Philadelphia",
+     "player": "Eagles",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 8.98,
@@ -1121,9 +1121,9 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 123.66,
+   "leftProj": 123.65,
    "rightScore": 0.0,
-   "rightProj": 134.29,
+   "rightProj": 134.26,
    "leftPct": 42,
    "leftRem": 9,
    "rightRem": 9,
@@ -1188,11 +1188,11 @@
      "player": "B. Corum",
      "pos": "RB",
      "slot": "RB",
-     "rem": 14.07,
+     "rem": 14.06,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.07,
-     "live": 14.07,
+     "proj": 14.06,
+     "live": 14.06,
      "game": "Sun 4:25 pm @ SF"
     },
     {
@@ -1322,11 +1322,11 @@
      "player": "49ers",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 6.36,
+     "rem": 6.33,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.36,
-     "live": 6.36,
+     "proj": 6.33,
+     "live": 6.33,
      "game": "Sun 4:25 pm vs LAR"
     }
    ]
