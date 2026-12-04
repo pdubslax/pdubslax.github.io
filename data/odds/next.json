@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-04T16:43:56+00:00",
+ "ts": "2026-12-04T17:04:18+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -451,8 +451,8 @@
    "leftScore": 0.0,
    "leftProj": 121.33,
    "rightScore": 0.0,
-   "rightProj": 107.13,
-   "leftPct": 62,
+   "rightProj": 107.38,
+   "leftPct": 61,
    "leftRem": 8,
    "rightRem": 9,
    "shotgun": [
@@ -588,11 +588,11 @@
      "player": "C. Tate",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.5,
+     "rem": 13.75,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.5,
-     "live": 13.5,
+     "proj": 13.75,
+     "live": 13.75,
      "game": "Sun 1:00 pm @ Det"
     },
     {
@@ -1123,7 +1123,7 @@
    "leftScore": 0.0,
    "leftProj": 123.75,
    "rightScore": 0.0,
-   "rightProj": 134.31,
+   "rightProj": 134.36,
    "leftPct": 42,
    "leftRem": 9,
    "rightRem": 9,
@@ -1267,11 +1267,11 @@
      "player": "T. Pollard",
      "pos": "RB",
      "slot": "RB",
-     "rem": 16.06,
+     "rem": 16.11,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.06,
-     "live": 16.06,
+     "proj": 16.11,
+     "live": 16.11,
      "game": "Sun 1:00 pm @ Det"
     },
     {
