@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-04T18:26:31+00:00",
+ "ts": "2026-12-04T18:46:51+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -389,11 +389,11 @@
      "player": "K. Monangai",
      "pos": "RB",
      "slot": "RB",
-     "rem": 8.3,
+     "rem": 8.22,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.3,
-     "live": 8.3,
+     "proj": 8.22,
+     "live": 8.22,
      "game": "Sun 1:00 pm @ Mia"
     },
     {
@@ -422,11 +422,11 @@
      "player": "S. Roush",
      "pos": "TE",
      "slot": "TE",
-     "rem": 6.54,
+     "rem": 6.62,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.54,
-     "live": 6.54,
+     "proj": 6.62,
+     "live": 6.62,
      "game": "Sun 1:00 pm @ Mia"
     },
     {
@@ -449,10 +449,10 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 121.36,
+   "leftProj": 121.23,
    "rightScore": 0.0,
    "rightProj": 107.38,
-   "leftPct": 62,
+   "leftPct": 61,
    "leftRem": 8,
    "rightRem": 9,
    "shotgun": [
@@ -498,11 +498,11 @@
      "player": "D. Swift",
      "pos": "RB",
      "slot": "RB",
-     "rem": 15.23,
+     "rem": 15.1,
      "state": "pending",
      "pts": 0.0,
-     "proj": 15.23,
-     "live": 15.23,
+     "proj": 15.1,
+     "live": 15.1,
      "game": "Sun 1:00 pm @ Mia"
     },
     {
@@ -670,10 +670,10 @@
    "right": "Alex Michael Pagels",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 92.02,
+   "leftProj": 92.17,
    "rightScore": 0.0,
    "rightProj": 111.74,
-   "leftPct": 31,
+   "leftPct": 32,
    "leftRem": 8,
    "rightRem": 9,
    "shotgun": [
@@ -708,11 +708,11 @@
      "player": "L. Burden III",
      "pos": "WR",
      "slot": "WR",
-     "rem": 14.47,
+     "rem": 14.62,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.47,
-     "live": 14.47,
+     "proj": 14.62,
+     "live": 14.62,
      "game": "Sun 1:00 pm @ Mia"
     },
     {
@@ -1123,7 +1123,7 @@
    "leftScore": 0.0,
    "leftProj": 123.75,
    "rightScore": 0.0,
-   "rightProj": 134.34,
+   "rightProj": 134.35,
    "leftPct": 42,
    "leftRem": 9,
    "rightRem": 9,
@@ -1234,11 +1234,11 @@
      "player": "C. Williams",
      "pos": "QB",
      "slot": "QB",
-     "rem": 23.88,
+     "rem": 24.0,
      "state": "pending",
      "pts": 0.0,
-     "proj": 23.88,
-     "live": 23.88,
+     "proj": 24.0,
+     "live": 24.0,
      "game": "Sun 1:00 pm @ Mia"
     },
     {
@@ -1278,11 +1278,11 @@
      "player": "O. Gordon II",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 14.26,
+     "rem": 14.15,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.26,
-     "live": 14.26,
+     "proj": 14.15,
+     "live": 14.15,
      "game": "Sun 1:00 pm vs Chi"
     },
     {
