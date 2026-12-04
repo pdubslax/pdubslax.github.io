@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-04T08:34:51+00:00",
+ "ts": "2026-12-04T08:55:10+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -1207,7 +1207,7 @@
      "game": "Sun 1:00 pm vs KC"
     },
     {
-     "player": "Denver",
+     "player": "Broncos",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.1,
@@ -1319,7 +1319,7 @@
      "game": "Sun 1:00 pm @ NYJ"
     },
     {
-     "player": "S. Francisco",
+     "player": "49ers",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.36,
