@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-04T01:06:50+00:00",
+ "ts": "2026-12-04T01:27:56+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -670,7 +670,7 @@
    "right": "Alex Michael Pagels",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 91.33,
+   "leftProj": 92.01,
    "rightScore": 0.0,
    "rightProj": 111.9,
    "leftPct": 31,
@@ -760,15 +760,15 @@
      "game": "Sun 8:20 pm vs Buf"
     },
     {
-     "player": "E. Ayomanor",
+     "player": "M. Lemon",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 6.49,
+     "rem": 7.17,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.49,
-     "live": 6.49,
-     "game": "Sun 1:00 pm @ Det"
+     "proj": 7.17,
+     "live": 7.17,
+     "game": "Sun 1:00 pm vs Ind"
     },
     {
      "player": "W. Shipley",
