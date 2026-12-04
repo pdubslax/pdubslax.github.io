@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-04T14:01:07+00:00",
+ "ts": "2026-12-04T14:21:28+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -108,7 +108,7 @@
      "game": "Sun 1:00 pm vs Hou"
     },
     {
-     "player": "Houston",
+     "player": "Texans",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.63,
@@ -209,7 +209,7 @@
      "game": "Sun 1:00 pm @ Cle"
     },
     {
-     "player": "K. City",
+     "player": "Chiefs",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.03,
@@ -550,7 +550,7 @@
      "game": "Thu 8:15 pm @ NE"
     },
     {
-     "player": "G. Bay",
+     "player": "Packers",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.9,
@@ -596,7 +596,7 @@
      "game": "Sun 1:00 pm @ Det"
     },
     {
-     "player": "Chicago",
+     "player": "Bears",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 11.5,
@@ -738,7 +738,7 @@
      "game": "Sun 8:20 pm @ GB"
     },
     {
-     "player": "Vikings",
+     "player": "Minnesota",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 10.2,
@@ -872,7 +872,7 @@
      "game": "Sun 1:00 pm vs Hou"
     },
     {
-     "player": "Buccaneers",
+     "player": "T. Bay",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.72,
@@ -1034,7 +1034,7 @@
      "game": "Sun 8:20 pm @ GB"
     },
     {
-     "player": "Bills",
+     "player": "Buffalo",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.41,
@@ -1102,7 +1102,7 @@
      "game": "Sun 1:00 pm @ Was"
     },
     {
-     "player": "Eagles",
+     "player": "Philadelphia",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 8.98,
