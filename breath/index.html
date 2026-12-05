@@ -54,7 +54,7 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 .ranges button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
 @media (max-width:700px){.grid{grid-template-columns:1fr}}
-.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px 12px;background:var(--card);position:relative}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px 12px;background:var(--card);position:relative;display:flex;flex-direction:column}
 .card h2{font-size:13.5px;font-weight:600;color:var(--muted);margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .card h2 .asof{font-weight:400;color:var(--faint);font-size:12.5px}
 .who{display:inline-flex;align-items:center;gap:7px;min-width:0;color:var(--ink);text-decoration:none}
@@ -77,7 +77,8 @@ a.who:hover .handle{text-decoration:underline;text-underline-offset:2px}
 .caption{font-size:12px;color:var(--faint);margin-top:4px;min-height:14px}
 .legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:8px}
 .legend i{display:inline-block;width:14px;height:2px;border-radius:2px;vertical-align:middle;margin-right:6px}
-.chart{position:relative;margin-top:8px}
+.chart{position:relative}
+.push{flex:1 0 8px}  /* pushes the chart to the bottom of the card, so charts side by side line up */
 .chart svg{display:block;width:100%;height:150px;overflow:visible}
 .chart .empty{height:150px;display:grid;place-items:center;color:var(--faint);font-size:13px}
 .dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid;transform:translate(-50%,-50%);pointer-events:none}
@@ -282,7 +283,7 @@ function card(p){
 
   const cs = p.fields.map(f => ({f, c:change(f)})).filter(x => x.c);
   if (!cs.length) {
-    const ch = document.createElement("div"); ch.className = "chart"; ch.innerHTML = '<div class="empty">No numbers yet</div>'; el.appendChild(ch);
+    const ch = document.createElement("div"); ch.className = "chart"; ch.innerHTML = '<div class="empty">No numbers yet</div>'; el.append(Object.assign(document.createElement("div"), {className: "push"}), ch);
     return el;
   }
   const lastDate = cs.map(x => x.c.last.d).sort().pop();
@@ -316,6 +317,7 @@ function card(p){
     cs.forEach(x => { const s = document.createElement("span"); const i = document.createElement("i"); i.style.background = COLOR[x.f]; s.append(i, p.labels[x.f]); lg.appendChild(s); });
     el.appendChild(lg);
   }
+  el.appendChild(Object.assign(document.createElement("div"), {className: "push"}));
   el.appendChild(chart(p, cs));
   return el;
 }
