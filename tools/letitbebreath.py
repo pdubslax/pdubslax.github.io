@@ -154,6 +154,19 @@ def ig_user_id(token, handle):
         return os.environ["INSTAGRAM_USER_ID"]
     q = lambda path, fields: json.loads(get(f"{FB}/{path}?" + urllib.parse.urlencode({"fields": fields, "access_token": token, "limit": 100})))
     found = []
+    # The token's own grant lists the Instagram account ids it may read (granular_scopes target_ids).
+    try:
+        dbg = json.loads(get(f"{FB}/debug_token?" + urllib.parse.urlencode({"input_token": token, "access_token": token})))["data"]
+        ids = {i for g in dbg.get("granular_scopes", []) if g.get("scope", "").startswith("instagram") for i in g.get("target_ids", [])}
+        for i in ids:
+            try:
+                found.append(q(i, "id,username"))
+            except Exception as e:
+                print(f"instagram: id {i} not readable ({type(e).__name__})")
+        if not ids:
+            print(f"instagram: token grant lists no Instagram ids (scopes: {[g.get('scope') for g in dbg.get('granular_scopes', [])]})")
+    except Exception as e:
+        print(f"instagram: debug_token failed ({type(e).__name__}: {getattr(e, 'code', '')})")
     try:
         for p in q("me/accounts", "instagram_business_account{id,username}").get("data", []):
             if p.get("instagram_business_account"):
