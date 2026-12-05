@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-05T17:13:00+00:00",
+ "ts": "2026-12-05T17:33:16+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -670,10 +670,10 @@
    "right": "Alex Michael Pagels",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 92.11,
+   "leftProj": 81.99,
    "rightScore": 0.0,
    "rightProj": 111.8,
-   "leftPct": 32,
+   "leftPct": 23,
    "leftRem": 8,
    "rightRem": 9,
    "shotgun": [
@@ -714,17 +714,6 @@
      "proj": 14.46,
      "live": 14.46,
      "game": "Sun 1:00 pm @ Mia"
-    },
-    {
-     "player": "B. Tuten",
-     "pos": "RB",
-     "slot": "RB",
-     "rem": 12.87,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 12.87,
-     "live": 12.87,
-     "game": "Mon 8:15 pm vs Pit"
     },
     {
      "player": "DJ Moore",
@@ -780,6 +769,17 @@
      "proj": 5.33,
      "live": 5.33,
      "game": "Sun 1:00 pm vs Ind"
+    },
+    {
+     "player": "D. Singletary",
+     "pos": "RB",
+     "slot": "RB",
+     "rem": 2.75,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 2.75,
+     "live": 2.75,
+     "game": "Sun 4:25 pm @ Sea"
     }
    ],
    "rightActive": [
