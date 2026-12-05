@@ -1,0 +1,434 @@
+---
+layout: null
+permalink: /breath/
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Rachael's Social Media</title>
+<link rel="icon" type="image/svg+xml" href="/breath/favicon.svg">
+<link rel="apple-touch-icon" href="/breath/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Audience">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* One page: a password lock, then four platform cards (latest number, change over the range, a small line chart) under a range selector.
+   Data is AES-GCM encrypted on a public branch; the browser derives the key from the password and keeps it in localStorage. */
+:root{
+  color-scheme:light;
+  --surface:#ffffff; --card:#ffffff; --ink:#191919; --muted:#666666; --faint:#9a9a9a; --line:#ececec; --grid:#f2f2f2;
+  --s1:#257de0; --s2:#f47230; --s1-soft:rgba(37,125,224,.10);
+  --up:#15803d; --down:#b91c1c; --accent:#3f6b5a; --money:#2f6b4f;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45}
+body{padding:28px max(18px,env(safe-area-inset-right)) 48px max(18px,env(safe-area-inset-left))}
+.wrap{max-width:980px;margin:0 auto}
+[hidden]{display:none!important}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,5.5vw,44px);line-height:1.05;margin:0;letter-spacing:-.01em}
+
+/* lock */
+#lock{min-height:70vh;display:grid;place-items:center}
+.lockbox{width:min(360px,100%);text-align:center}
+.lockbox h1{margin-bottom:22px}
+.lockbox form{display:flex;gap:8px}
+.lockbox input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 14px;border:1px solid #d6d6d6;border-radius:10px;outline:none}
+.lockbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(63,107,90,.15)}
+.lockbox button{font:inherit;font-weight:600;padding:11px 16px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+.lockbox button:disabled{opacity:.6;cursor:progress}
+.lockmsg{min-height:22px;margin-top:12px;color:var(--muted);font-size:14px}
+.lockmsg.err{color:var(--down)}
+
+/* dashboard */
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.ranges{display:inline-flex;background:#f4f4f4;border-radius:10px;padding:3px;gap:2px}
+.ranges button{font:inherit;font-size:13px;font-weight:500;border:0;background:transparent;color:var(--muted);padding:7px 12px;border-radius:8px;cursor:pointer}
+.ranges button{white-space:nowrap}
+@media (max-width:420px){.ranges{width:100%;justify-content:space-between}.ranges button{padding:7px 8px;font-size:12.5px}}
+.ranges button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media (max-width:700px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px 12px;background:var(--card);position:relative}
+.card h2{font-size:13.5px;font-weight:600;color:var(--muted);margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h2 .asof{font-weight:400;color:var(--faint);font-size:12.5px}
+.who{display:inline-flex;align-items:center;gap:7px;min-width:0;color:var(--ink);text-decoration:none}
+.who img{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px var(--line)}
+.who .handle{color:var(--muted);font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who .arrow{color:var(--faint);font-weight:400;font-size:12px}
+a.who:hover .handle{text-decoration:underline;text-underline-offset:2px}
+.metric{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:8px}
+.metric .item{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
+.metric .num{font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.metric .unit{font-size:15px;font-weight:500;color:var(--muted)}
+.metric .trend{font-size:13.5px;font-weight:600;white-space:nowrap}
+.metric .trend small{font-weight:400;color:var(--faint);font-size:12px}
+.metric.small{margin-top:4px}
+.metric.small .num{font-size:17px;letter-spacing:0}
+.metric.small .unit{font-size:14px}
+.metric.money .num{color:var(--money);font-size:36px}
+.metric .sep{color:var(--faint)}
+.trend.up{color:var(--up)} .trend.down{color:var(--down)} .trend.flat{color:var(--faint);font-weight:500}
+.caption{font-size:12px;color:var(--faint);margin-top:4px;min-height:14px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:2px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.chart{position:relative;margin-top:8px}
+.chart svg{display:block;width:100%;height:150px;overflow:visible}
+.chart .empty{height:150px;display:grid;place-items:center;color:var(--faint);font-size:13px}
+.dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid;transform:translate(-50%,-50%);pointer-events:none}
+.nodata{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11.5px;color:var(--faint);
+  background:repeating-linear-gradient(135deg,#f4f4f4 0 5px,#fbfbfb 5px 10px);border-right:1px dashed #d9d9d9;border-radius:6px 0 0 6px;overflow:hidden;white-space:nowrap}
+.tip{position:absolute;top:0;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.08);border-radius:8px;padding:5px 8px;font-size:12px;white-space:nowrap;transform:translateX(-50%)}
+.tip b{font-weight:600}
+.tip .k{color:var(--muted)}
+footer{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;color:var(--faint);font-size:12.5px}
+footer button{font:inherit;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="lock" hidden>
+    <div class="lockbox">
+      <p class="eyebrow">Let It Be Breath</p>
+      <h1>Rachael's Social Media</h1>
+      <form id="lockform" autocomplete="on">
+        <input type="text" name="username" value="letitbebreath" autocomplete="username" hidden>
+        <input id="pw" type="password" name="password" placeholder="Password" autocomplete="current-password" aria-label="Password" required>
+        <button id="unlock" type="submit">Unlock</button>
+      </form>
+      <div id="lockmsg" class="lockmsg" role="status"></div>
+    </div>
+  </section>
+
+  <section id="dash" hidden>
+    <header>
+      <div>
+        <p class="eyebrow">Let It Be Breath</p>
+        <h1>Rachael's Social Media</h1>
+      </div>
+      <div class="ranges" role="group" aria-label="Time range">
+        <button data-range="7" aria-pressed="false">7 days</button>
+        <button data-range="30" aria-pressed="false">30 days</button>
+        <button data-range="90" aria-pressed="false">90 days</button>
+        <button data-range="182" aria-pressed="false">6 months</button>
+        <button data-range="all" aria-pressed="false">All time</button>
+      </div>
+    </header>
+    <div class="grid" id="grid"></div>
+    <footer>
+      <span id="updated"></span>
+      <span><button id="copylink" type="button">Copy private link</button> · <button id="forget" type="button">Lock this device</button></span>
+    </footer>
+  </section>
+</div>
+
+<script>
+"use strict";
+const DATA_URL = "https://raw.githubusercontent.com/pdubslax/pdubslax.github.io/audience-data/audience.enc.json";
+const STORE = "letitbebreath.key";
+const RANGE_STORE = "letitbebreath.range";
+const PLATFORMS = [
+  {id:"tiktok", name:"TikTok", fields:["tiktok"], rows:[[{f:"tiktok", unit:"followers"}]]},
+  {id:"youtube", name:"YouTube", fields:["youtube"], rows:[[{f:"youtube", unit:"subscribers"}], [{f:"youtube_views", unit:"total views"}]]},
+  {id:"instagram", name:"Instagram", fields:["instagram"], rows:[[{f:"instagram", unit:"followers"}]]},
+  {id:"patreon", name:"Patreon", fields:["patreon","patreon_free"], labels:{patreon:"Paid", patreon_free:"Free"},
+   rows:[[{f:"patreon_monthly", unit:"a month", money:true}], [{f:"patreon", unit:"paid"}, {f:"patreon_free", unit:"free"}]]},
+];
+const LABEL = {tiktok:"TikTok", youtube:"YouTube", instagram:"Instagram", patreon:"Patreon paid", patreon_free:"Patreon free"};
+const COLOR = {patreon:"var(--s1)", patreon_free:"var(--s2)"};
+
+let blob = null, data = null, range = localStorage.getItem(RANGE_STORE) || "90";
+
+// ---------- crypto ----------
+const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const b64e = u => btoa(String.fromCharCode(...u));
+async function deriveRaw(pw, saltB64, iter){
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({name:"PBKDF2", hash:"SHA-256", salt:b64d(saltB64), iterations:iter}, base, 256);
+  return new Uint8Array(bits);
+}
+async function openWith(raw){
+  const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64d(blob.iv)}, key, b64d(blob.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function saveKey(raw){ localStorage.setItem(STORE, JSON.stringify({salt:blob.salt, k:b64e(raw)})); }
+function savedKey(){
+  try { const s = JSON.parse(localStorage.getItem(STORE)); return s && s.salt === blob.salt ? b64d(s.k) : null; } catch { return null; }
+}
+
+// ---------- boot ----------
+async function boot(){
+  try {
+    const r = await fetch(DATA_URL + "?t=" + Date.now(), {cache:"no-store"});
+    if (!r.ok) throw new Error(r.status);
+    blob = await r.json();
+  } catch (e) {
+    showLock("Couldn't load the data. Try again in a minute.", true);
+    return;
+  }
+  // A private link carries the key in the URL fragment (never sent to any server): #k=<base64>
+  const m = location.hash.match(/[#&]k=([^&]+)/);
+  if (m) {
+    history.replaceState(null, "", location.pathname);
+    try { const raw = b64d(decodeURIComponent(m[1])); data = await openWith(raw); saveKey(raw); return showDash(); } catch {}
+  }
+  const raw = savedKey();
+  if (raw) { try { data = await openWith(raw); return showDash(); } catch {} }
+  showLock(localStorage.getItem(STORE) ? "The password has changed. Enter the new one." : "");
+}
+function showLock(msg, err){
+  document.getElementById("lock").hidden = false;
+  document.getElementById("dash").hidden = true;
+  const el = document.getElementById("lockmsg");
+  el.textContent = msg || ""; el.className = "lockmsg" + (err ? " err" : "");
+  document.getElementById("pw").focus();
+}
+document.getElementById("lockform").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!blob) return boot();
+  const btn = document.getElementById("unlock"), pw = document.getElementById("pw");
+  btn.disabled = true; showLock("Unlocking…");
+  try {
+    const raw = await deriveRaw(pw.value, blob.salt, blob.iter);
+    data = await openWith(raw);
+    saveKey(raw);
+    pw.value = "";
+    showDash();
+  } catch {
+    showLock("That password didn't work.", true);
+  } finally { btn.disabled = false; }
+});
+document.getElementById("forget").addEventListener("click", () => { localStorage.removeItem(STORE); data = null; showLock(""); });
+document.getElementById("copylink").addEventListener("click", async e => {
+  const s = JSON.parse(localStorage.getItem(STORE) || "null"); if (!s) return;
+  const url = location.origin + location.pathname + "#k=" + encodeURIComponent(s.k);
+  try { await navigator.clipboard.writeText(url); e.target.textContent = "Link copied"; }
+  catch { prompt("Private link (opens without a password):", url); }
+  setTimeout(() => e.target.textContent = "Copy private link", 2000);
+});
+
+// ---------- numbers ----------
+const DAY = 864e5;
+const todayPT = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Los_Angeles"}).format(new Date()); // YYYY-MM-DD
+const t = d => Date.parse(d + "T12:00:00Z");
+const fmt = n => n.toLocaleString("en-US");
+const money = cents => "$" + (cents / 100).toLocaleString("en-US", {minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2});
+const fmtDate = (d, year) => new Date(t(d)).toLocaleDateString("en-US", {month:"short", day:"numeric", timeZone:"UTC", ...(year ? {year:"numeric"} : {})});
+
+function series(field){ return data.rows.filter(r => r[field] != null).map(r => ({d:r.date, v:r[field]})); }
+// Baseline for a range: the last check-in at least N days before today; "all" (or a short history) uses the first one.
+function baseline(pts){
+  if (!pts.length) return null;
+  if (range === "all") return pts[0];
+  const cut = t(todayPT) - Number(range) * DAY;
+  let b = null; for (const p of pts) if (t(p.d) <= cut) b = p;
+  return b || pts[0];
+}
+// Start of the selected range: N days ago, or for "all" the earliest reading on any platform,
+// so every card shares one time axis and a platform's missing stretch shows as "No data".
+function rangeStart(){
+  if (range !== "all") return t(todayPT) - Number(range) * DAY;
+  return Math.min(...Object.keys(LABEL).map(f => { const s = series(f); return s.length ? t(s[0].d) : Infinity; }));
+}
+function change(field){
+  const pts = series(field); if (!pts.length) return null;
+  const b = baseline(pts), last = pts[pts.length - 1];
+  // A percentage from a tiny starting count (TikTok began at 1) is noise, so leave it out.
+  return {pts, b, last, diff:last.v - b.v, pct: b.v >= 10 ? (last.v - b.v) / b.v : null};
+}
+
+// ---------- render ----------
+function showDash(){
+  document.getElementById("lock").hidden = true;
+  document.getElementById("dash").hidden = false;
+  for (const b of document.querySelectorAll(".ranges button")) {
+    b.setAttribute("aria-pressed", String(b.dataset.range === range));
+    b.onclick = () => { range = b.dataset.range; localStorage.setItem(RANGE_STORE, range); showDash(); };
+  }
+  const grid = document.getElementById("grid"); grid.textContent = "";
+  for (const p of PLATFORMS) grid.appendChild(card(p));
+  const up = data.updated ? new Date(data.updated) : null;
+  document.getElementById("updated").textContent = up ? "Updated " + up.toLocaleString("en-US", {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}) + " · checked twice a day" : "";
+}
+
+function trendText(c, money){
+  const {diff, pct} = c, f = money ? n => "$" + (n / 100).toLocaleString("en-US", {maximumFractionDigits:2}) : fmt;
+  if (c.b === c.last) return {cls:"flat", text:"first reading"};
+  if (!diff) return {cls:"flat", text:"no change"};
+  const p = pct != null && !money ? " (" + (diff > 0 ? "+" : "−") + Math.abs(pct * 100).toFixed(Math.abs(pct) < .1 ? 1 : 0) + "%)" : "";
+  return {cls: diff > 0 ? "up" : "down", text:(diff > 0 ? "▲ +" : "▼ −") + f(Math.abs(diff)) + p};
+}
+const sinceText = b => fmtDate(b.d, t(b.d) < t(todayPT) - 300 * DAY);
+
+function card(p){
+  const el = document.createElement("article"); el.className = "card";
+  const h = document.createElement("h2");
+  // title: avatar, platform, handle; the whole thing links to her profile
+  const prof = (data.profiles || {})[p.id] || {};
+  const who = document.createElement(prof.url ? "a" : "span"); who.className = "who";
+  if (prof.url) { who.href = prof.url; who.target = "_blank"; who.rel = "noopener"; }
+  if (prof.avatar) { const img = document.createElement("img"); img.src = prof.avatar; img.alt = ""; who.appendChild(img); }
+  const nm = document.createElement("span"); nm.textContent = p.name; who.appendChild(nm);
+  if (prof.handle) { const hd = document.createElement("span"); hd.className = "handle"; hd.textContent = prof.handle; who.append(hd); }
+  if (prof.url) { const ar = document.createElement("span"); ar.className = "arrow"; ar.textContent = "↗"; who.appendChild(ar); }
+  h.appendChild(who);
+  el.appendChild(h);
+
+  const cs = p.fields.map(f => ({f, c:change(f)})).filter(x => x.c);
+  if (!cs.length) {
+    const ch = document.createElement("div"); ch.className = "chart"; ch.innerHTML = '<div class="empty">No numbers yet</div>'; el.appendChild(ch);
+    return el;
+  }
+  const lastDate = cs.map(x => x.c.last.d).sort().pop();
+  if (lastDate < todayPT) { const a = document.createElement("span"); a.className = "asof"; a.textContent = "as of " + fmtDate(lastDate); h.appendChild(a); }
+
+  // each number sits right next to its own change; one caption says what the change is measured from
+  const ref = cs[0].c.b;
+  p.rows.forEach((row, ri) => {
+    const line = document.createElement("div");
+    line.className = "metric" + (ri ? " small" : "") + (row[0].money ? " money" : "");
+    row.forEach((m, mi) => {
+      const c = change(m.f); if (!c) return;
+      if (mi && line.childNodes.length) { const dot = document.createElement("span"); dot.className = "sep"; dot.textContent = "·"; line.appendChild(dot); }
+      const item = document.createElement("span"); item.className = "item";
+      const num = document.createElement("span"); num.className = "num"; num.textContent = m.money ? money(c.last.v) : fmt(c.last.v);
+      const unit = document.createElement("span"); unit.className = "unit"; unit.textContent = m.unit;
+      const tr = trendText(c, m.money), tEl = document.createElement("span"); tEl.className = "trend " + tr.cls; tEl.textContent = tr.text;
+      if (c.b.d !== ref.d && c.b !== c.last) { const sm = document.createElement("small"); sm.textContent = " since " + sinceText(c.b); tEl.appendChild(sm); }
+      item.append(num, " ", unit, " ", tEl);
+      line.appendChild(item);
+    });
+    if (line.childNodes.length) el.appendChild(line);
+  });
+  const firstOnly = ref === cs[0].c.pts[0] && t(ref.d) > rangeStart() + DAY / 2;
+  const cap = document.createElement("div"); cap.className = "caption";
+  cap.textContent = cs[0].c.b === cs[0].c.last ? "" : (firstOnly ? "Change since first reading, " : "Change since ") + sinceText(ref);
+  el.appendChild(cap);
+
+  if (p.fields.length > 1) {
+    const lg = document.createElement("div"); lg.className = "legend";
+    cs.forEach(x => { const s = document.createElement("span"); const i = document.createElement("i"); i.style.background = COLOR[x.f]; s.append(i, p.labels[x.f]); lg.appendChild(s); });
+    el.appendChild(lg);
+  }
+  el.appendChild(chart(p, cs));
+  return el;
+}
+
+const NS = "http://www.w3.org/2000/svg";
+let clipSeq = 0;
+function svgEl(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+function chart(p, cs){
+  const wrap = document.createElement("div"); wrap.className = "chart";
+  const W = 420, H = 150, L = 4, R = p.fields.length > 1 ? 34 : 8, T = 10, B = 22;
+  const x0 = rangeStart(), x1 = t(todayPT);
+  const lines = cs.map(x => ({f:x.f, pts:x.c.pts.filter(q => t(q.d) >= t(x.c.b.d))}));
+  const shown = lines.flatMap(l => l.pts.filter(q => t(q.d) >= x0));
+  const vals = (shown.length ? shown : lines.flatMap(l => l.pts)).map(q => q.v);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const minSpan = Math.max(4, hi * .03);
+  if (hi - lo < minSpan) { const mid = (hi + lo) / 2; lo = mid - minSpan / 2; hi = mid + minSpan / 2; }
+  const pad = (hi - lo) * .12; lo = Math.max(lo - pad, Math.min(lo, 0)); hi += pad;
+  const X = ms => L + (x1 === x0 ? 0.5 : (ms - x0) / (x1 - x0)) * (W - L - R);
+  const Y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+
+  const svg = svgEl("svg", {viewBox:`0 0 ${W} ${H}`, preserveAspectRatio:"none", role:"img", "aria-label":p.name + " over time"}, wrap);
+  // lines from a sparse baseline before the range start are clipped at the plot's left edge
+  const clipId = "clip" + (++clipSeq);
+  const cp = svgEl("clipPath", {id:clipId}, svgEl("defs", {}, svg));
+  svgEl("rect", {x:L, y:0, width:W - L - R, height:H}, cp);
+  const plot = svgEl("g", {"clip-path":`url(#${clipId})`});
+  // before this platform's first reading: shade the stretch and say so
+  const firstT = Math.min(...cs.map(x => t(x.c.pts[0].d)));
+  if (firstT > x0 + DAY / 2) {
+    const nd = document.createElement("div"); nd.className = "nodata";
+    const left = X(x0) / W * 100, width = (X(Math.min(firstT, x1)) - X(x0)) / W * 100;
+    nd.style.cssText = `left:${left}%;width:${width}%;top:${T / H * 150}px;height:${(H - B - T) / H * 150}px`;
+    const firstD = new Date(firstT).toISOString().slice(0, 10);
+    nd.title = "No data before " + fmtDate(firstD, true);
+    nd.textContent = width > 34 ? "No data before " + fmtDate(firstD) : width > 14 ? "No data" : "";
+    wrap.appendChild(nd);
+  }
+  // recessive frame: baseline and a midline
+  svgEl("line", {x1:L, x2:W - R, y1:H - B, y2:H - B, stroke:"#e3e3e3", "vector-effect":"non-scaling-stroke"}, svg);
+  svgEl("line", {x1:L, x2:W - R, y1:(T + H - B) / 2, y2:(T + H - B) / 2, stroke:"var(--grid)", "vector-effect":"non-scaling-stroke"}, svg);
+
+  svg.appendChild(plot);
+  const single = lines.length === 1;
+  for (const l of lines) {
+    if (!l.pts.length) continue;
+    const color = single ? "var(--s1)" : COLOR[l.f];
+    const pts = l.pts.map(q => [X(t(q.d)), Y(q.v)]);
+    const dPath = pts.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join("");
+    if (single && pts.length > 1) svgEl("path", {d:dPath + `L${pts[pts.length-1][0].toFixed(1)} ${H - B}L${pts[0][0].toFixed(1)} ${H - B}Z`, fill:"var(--s1-soft)", stroke:"none"}, plot);
+    svgEl("path", {d:dPath, fill:"none", stroke:color, "stroke-width":2, "stroke-linejoin":"round", "stroke-linecap":"round", "vector-effect":"non-scaling-stroke"}, plot);
+    if (pts.length === 1) { const s = document.createElement("span"); s.className = "dot"; s.style.borderColor = color; s.style.background = color; s.dataset.x = pts[0][0] / W; s.style.top = (pts[0][1] / H * 150) + "px"; s.style.left = (pts[0][0] / W * 100) + "%"; wrap.appendChild(s); }
+    // carried forward: last known value held flat to today, dashed
+    const last = pts[pts.length - 1];
+    if (X(x1) - last[0] > 1) svgEl("path", {d:`M${last[0].toFixed(1)} ${last[1].toFixed(1)}H${X(x1).toFixed(1)}`, fill:"none", stroke:color, "stroke-width":1.5, "stroke-dasharray":"3 4", opacity:.6, "vector-effect":"non-scaling-stroke"}, svg);
+  }
+
+  // x axis: start and end dates (HTML so the text doesn't stretch with the viewBox)
+  const ax = document.createElement("div"); ax.style.cssText = "display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint);margin-top:-18px;padding:0 2px;position:relative";
+  const yr = new Date(x0).getUTCFullYear() !== new Date(x1).getUTCFullYear();
+  const a = document.createElement("span"); a.textContent = fmtDate(new Date(x0).toISOString().slice(0, 10), yr);
+  const b = document.createElement("span"); b.textContent = "Today";
+  if (x0 === x1) a.textContent = ""; ax.append(a, b); wrap.appendChild(ax);
+
+  // direct labels for the two Patreon lines, at their right ends
+  if (!single) {
+    for (const l of lines) {
+      if (!l.pts.length) continue;
+      const lab = document.createElement("span");
+      lab.textContent = fmt(l.pts[l.pts.length - 1].v);
+      lab.style.cssText = `position:absolute;right:0;font-size:11.5px;font-weight:600;color:var(--muted);transform:translateY(-50%);top:${(Y(l.pts[l.pts.length - 1].v) / H * 150).toFixed(1)}px`;
+      wrap.appendChild(lab);
+    }
+  }
+
+  // hover: crosshair snaps to the nearest check-in; one tooltip lists every series
+  const all = [...new Set(lines.flatMap(l => l.pts.map(q => q.d)))].sort();
+  const inRange = all.filter(d => t(d) >= x0);
+  const dates = inRange.length ? inRange : all.slice(-1);
+  const cross = svgEl("line", {y1:T, y2:H - B, stroke:"#bdbdbd", "vector-effect":"non-scaling-stroke", visibility:"hidden"}, svg);
+  const dots = lines.map(l => { const s = document.createElement("span"); s.className = "dot"; s.hidden = true; s.style.borderColor = single ? "var(--s1)" : COLOR[l.f]; wrap.appendChild(s); return s; });
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; wrap.appendChild(tip);
+  const valueAt = (l, d) => { let v = null; for (const q of l.pts) if (q.d <= d) v = q.v; return v; };
+  function move(ev){
+    const r = svg.getBoundingClientRect();
+    const px = (ev.clientX - r.left) / r.width * W;
+    let best = dates[0]; for (const d of dates) if (Math.abs(X(t(d)) - px) < Math.abs(X(t(best)) - px)) best = d;
+    const cx = X(t(best));
+    cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible");
+    tip.textContent = "";
+    const k = document.createElement("span"); k.className = "k"; k.textContent = fmtDate(best) + "  "; tip.appendChild(k);
+    lines.forEach((l, i) => {
+      const v = valueAt(l, best);
+      if (v == null) { dots[i].hidden = true; return; }
+      dots[i].style.left = (cx / W * r.width) + "px"; dots[i].style.top = (Y(v) / H * 150) + "px"; dots[i].hidden = false;
+      if (i) tip.append(" · ");
+      if (!single) tip.append(p.labels[l.f] + " ");
+      const bb = document.createElement("b"); bb.textContent = fmt(v); tip.appendChild(bb);
+    });
+    tip.hidden = false;
+    const left = cx / W * r.width;
+    tip.style.left = Math.min(Math.max(left, tip.offsetWidth / 2), r.width - tip.offsetWidth / 2) + "px";
+    tip.style.top = "-30px";
+  }
+  function leave(){ cross.setAttribute("visibility", "hidden"); dots.forEach(d => d.hidden = true); tip.hidden = true; }
+  svg.addEventListener("pointermove", move);
+  svg.addEventListener("pointerdown", move);
+  svg.addEventListener("pointerleave", leave);
+  return wrap;
+}
+
+boot();
+</script>
+</body>
+</html>

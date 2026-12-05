@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Daily audience check for Rach (letitbebreath): pdubslax.com/letitbebreath.
+"""Daily audience check for Rach (letitbebreath): pdubslax.com/breath.
 
 Reads TikTok, YouTube, Instagram and Patreon counts, merges them into today's row
 (Pacific date), and writes the whole history encrypted with a shared password.
@@ -21,7 +21,7 @@ Environment:
     LIB_TOKEN_KEY       base64 32-byte key that encrypts ig_token.enc.json
     YOUTUBE_CHANNEL_ID  default UCiJKf434GcEIBywokF990rA
 
-Encrypted file format (read by letitbebreath/index.html):
+Encrypted file format (read by breath/index.html):
     {"v":1,"kdf":"PBKDF2-SHA256","iter":N,"salt":b64,"iv":b64,"ct":b64}
 AES-256-GCM over JSON {"updated","rows":[{date,tiktok,youtube,instagram,patreon,patreon_free,note}],"sources":{...}}.
 The salt stays the same between runs so a browser can keep its derived key; it only changes with the password.
@@ -77,6 +77,15 @@ def encrypt(data, password, salt):
 
 # ---------- fetch helpers ----------
 
+PROFILE = {}  # name -> {"handle", "url", "avatar_src"}; filled by the readers, avatars downloaded in main()
+
+
+def get_bytes(url, timeout=30):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(), r.headers.get("Content-Type", "image/jpeg").split(";")[0]
+
+
 def get(url, headers=None, timeout=30):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9", **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -98,8 +107,12 @@ def youtube():
     cid = os.environ.get("YOUTUBE_CHANNEL_ID") or "UCiJKf434GcEIBywokF990rA"
     key = os.environ.get("YOUTUBE_API_KEY")
     if key:
-        q = urllib.parse.urlencode({"part": "statistics", "id": cid, "key": key})
-        stats = json.loads(get(f"https://www.googleapis.com/youtube/v3/channels?{q}"))["items"][0]["statistics"]
+        q = urllib.parse.urlencode({"part": "statistics,snippet", "id": cid, "key": key})
+        item = json.loads(get(f"https://www.googleapis.com/youtube/v3/channels?{q}"))["items"][0]
+        stats, snip = item["statistics"], item.get("snippet", {})
+        handle = snip.get("customUrl") or snip.get("title")
+        PROFILE["youtube"] = {"handle": handle, "url": f"https://www.youtube.com/{handle}" if (handle or "").startswith("@") else f"https://www.youtube.com/channel/{cid}",
+                              "avatar_src": (snip.get("thumbnails", {}).get("default") or {}).get("url")}
         if stats.get("hiddenSubscriberCount"):
             raise RuntimeError("subscriber count is hidden")
         return {"youtube": int(stats["subscriberCount"]), "youtube_views": int(stats["viewCount"])}
@@ -119,6 +132,14 @@ def youtube():
             m = re.search(r'"viewCountText":"([\d,]+) views?"', html)
             if m:
                 out["youtube_views"] = int(m.group(1).replace(",", ""))
+        if "youtube" not in PROFILE:
+            h = re.search(r'youtube\.com/(@[\w.\-]+)', html)
+            img = re.search(r'<meta property="og:image" content="([^"]+)"', html)
+            if h or img:
+                PROFILE["youtube"] = {"handle": h.group(1) if h else None,
+                                      "url": f"https://www.youtube.com/{h.group(1)}" if h else f"https://www.youtube.com/channel/{cid}",
+                                      # og:image is large; yt3 images take a size suffix
+                                      "avatar_src": re.sub(r"=s\d+", "=s96", img.group(1)) if img else None}
         if len(out) == 2:
             break
     if "youtube" not in out:
@@ -254,6 +275,11 @@ def ig_backfill(token, ig_id, total_now, today):
     return totals
 
 
+def ig_profile(r, handle):
+    u = r.get("username") or handle
+    PROFILE["instagram"] = {"handle": "@" + u, "url": f"https://www.instagram.com/{u}/", "avatar_src": r.get("profile_picture_url")}
+
+
 def instagram():
     st = load_ig_token()
     handle = os.environ.get("INSTAGRAM_HANDLE") or "letitbe.breath"
@@ -263,9 +289,11 @@ def instagram():
             st = {**st, "ig_id": ig_user_id(st["token"], handle)}
             print(f"instagram: account id {st['ig_id']}")
             save_ig_token(st)
-        q = urllib.parse.urlencode({"fields": "followers_count", "access_token": st["token"]})
+        q = urllib.parse.urlencode({"fields": "followers_count,username,profile_picture_url", "access_token": st["token"]})
         try:
-            return {"instagram": int(json.loads(get(f"{FB}/{st['ig_id']}?{q}"))["followers_count"])}
+            r = json.loads(get(f"{FB}/{st['ig_id']}?{q}"))
+            ig_profile(r, handle)
+            return {"instagram": int(r["followers_count"])}
         except urllib.error.HTTPError as e:
             raise RuntimeError(f"Instagram API HTTP {e.code} (token revoked or missing instagram_basic?)") from None
     if st:
@@ -282,9 +310,11 @@ def instagram():
                 if last is None:
                     st = {**st, "refreshed": None}
         save_ig_token(st)
-        q = urllib.parse.urlencode({"fields": "followers_count", "access_token": st["token"]})
+        q = urllib.parse.urlencode({"fields": "followers_count,username,profile_picture_url", "access_token": st["token"]})
         try:
-            return {"instagram": int(json.loads(get(f"https://graph.instagram.com/me?{q}"))["followers_count"])}
+            r = json.loads(get(f"https://graph.instagram.com/me?{q}"))
+            ig_profile(r, handle)
+            return {"instagram": int(r["followers_count"])}
         except urllib.error.HTTPError as e:
             raise RuntimeError(f"Instagram API HTTP {e.code} (token expired or revoked? set a new INSTAGRAM_TOKEN)") from None
     html = get(f"https://www.instagram.com/{handle}/")
@@ -310,6 +340,9 @@ def tiktok():
     if not found:
         sc = re.search(r'"statusCode":(\d+)', html)
         raise RuntimeError(f"no followerCount for @{handle}" + (f" (statusCode {sc.group(1)})" if sc else ""))
+    av = re.search(r'"avatar(?:Thumb|Medium)":"([^"]+)"', html)
+    PROFILE["tiktok"] = {"handle": "@" + handle, "url": f"https://www.tiktok.com/@{handle}",
+                         "avatar_src": json.loads('"' + av.group(1) + '"') if av else None}
     key = next((k for k, v in found.items() if v % 100), next(iter(found)))
     v = found[key]
     # Log where the count came from and whether it looks rounded, never the count itself (public logs).
@@ -322,8 +355,14 @@ def patreon():
     if not token:
         raise RuntimeError("PATREON_TOKEN not set")
     auth = {"Authorization": f"Bearer {token}"}
-    camp = json.loads(get("https://www.patreon.com/api/oauth2/v2/campaigns?fields%5Bcampaign%5D=patron_count", auth))
+    q = urllib.parse.urlencode({"include": "creator", "fields[campaign]": "patron_count,url,vanity", "fields[user]": "thumb_url,image_url"})
+    camp = json.loads(get(f"https://www.patreon.com/api/oauth2/v2/campaigns?{q}", auth))
     cid = camp["data"][0]["id"]
+    ca = camp["data"][0].get("attributes", {})
+    user = next((i.get("attributes", {}) for i in camp.get("included", []) if i.get("type") == "user"), {})
+    link = ca.get("url") or (f"https://www.patreon.com/{ca['vanity']}" if ca.get("vanity") else None)
+    PROFILE["patreon"] = {"handle": (link or "").replace("https://www.", "").replace("https://", "") or None, "url": link,
+                          "avatar_src": user.get("thumb_url") or user.get("image_url")}
     paid = free = cents_total = 0
     q = urllib.parse.urlencode({
         "fields[member]": "patron_status,currently_entitled_amount_cents,is_follower",
@@ -445,6 +484,18 @@ def main():
             sources[name] = {**sources.get(name, {}), "error": msg, "tried": now.isoformat(timespec="seconds")}
             print(f"{name}: failed ({msg})")
 
+    profiles = data.setdefault("profiles", {})
+    for name, pinfo in PROFILE.items():
+        cur = profiles.setdefault(name, {})
+        cur.update({k: v for k, v in pinfo.items() if k in ("handle", "url") and v})
+        if pinfo.get("avatar_src"):
+            try:
+                img, ctype = get_bytes(pinfo["avatar_src"])
+                if len(img) <= 80_000 and ctype.startswith("image/"):
+                    cur["avatar"] = f"data:{ctype};base64,{b64(img)}"
+            except Exception as e:
+                print(f"{name}: avatar not downloaded ({type(e).__name__})")
+    print("profiles: " + ", ".join(f"{n}{'+avatar' if p.get('avatar') else ''}" for n, p in profiles.items()))
     if imp and got:  # how today's live reading joins the imported history (a percentage, never the numbers)
         for f in imp.splitlines()[0].split(",")[1:]:
             prev = last_known([r for r in rows if r["date"] < today], f)
