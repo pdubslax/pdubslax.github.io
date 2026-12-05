@@ -47,8 +47,6 @@ h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,5.5vw,44px);lin
 
 /* dashboard */
 header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.summary{margin:14px 0 0;max-width:640px;color:#333;font-size:16px;text-wrap:pretty}
-.summary b{font-weight:600}
 .ranges{display:inline-flex;background:#f4f4f4;border-radius:10px;padding:3px;gap:2px}
 .ranges button{font:inherit;font-size:13px;font-weight:500;border:0;background:transparent;color:var(--muted);padding:7px 12px;border-radius:8px;cursor:pointer}
 .ranges button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
@@ -104,7 +102,6 @@ footer button{font:inherit;color:var(--muted);background:none;border:0;padding:0
         <button data-range="182" aria-pressed="false">6 months</button>
         <button data-range="all" aria-pressed="false">All time</button>
       </div>
-      <p class="summary" id="summary"></p>
     </header>
     <div class="grid" id="grid"></div>
     <footer>
@@ -236,31 +233,10 @@ function showDash(){
     b.setAttribute("aria-pressed", String(b.dataset.range === range));
     b.onclick = () => { range = b.dataset.range; localStorage.setItem(RANGE_STORE, range); showDash(); };
   }
-  renderSummary();
   const grid = document.getElementById("grid"); grid.textContent = "";
   for (const p of PLATFORMS) grid.appendChild(card(p));
   const up = data.updated ? new Date(data.updated) : null;
   document.getElementById("updated").textContent = up ? "Updated " + up.toLocaleString("en-US", {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}) + " · checked twice a day" : "";
-}
-
-function renderSummary(){
-  const el = document.getElementById("summary"); el.textContent = "";
-  const latest = f => { const s = series(f); return s.length ? s[s.length - 1].v : null; };
-  const social = ["tiktok","youtube","instagram"].filter(f => latest(f) != null);
-  const total = social.reduce((a, f) => a + latest(f), 0);
-  const names = social.map(f => LABEL[f]);
-  const list = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0] || "";
-  const add = (txt, bold) => { const n = bold ? document.createElement("b") : document.createTextNode(txt); if (bold) n.textContent = txt; el.appendChild(n); };
-  add("Rach reaches "); add(fmt(total) + " followers", true); add(" across " + list);
-  const paid = latest("patreon"), free = latest("patreon_free");
-  if (paid != null) { add(", plus "); add(fmt(paid) + " paid", true); add(" and "); add(fmt(free ?? 0) + " free", true); add(" Patreon members"); }
-  add(". ");
-  let best = null;
-  for (const f of Object.keys(LABEL)) { const c = change(f); if (c && c.pct != null && c.b !== c.last && (!best || c.pct > best.pct)) best = {f, pct:c.pct}; }
-  if (best && best.pct > 0) {
-    const when = range === "all" ? "since tracking began" : "over the last " + ({30:"30 days", 90:"90 days", 182:"6 months"})[range];
-    add("Fastest growing " + when + ": "); add(LABEL[best.f] + " (+" + (best.pct * 100).toFixed(best.pct < .1 ? 1 : 0) + "%)", true); add(".");
-  }
 }
 
 function card(p){
