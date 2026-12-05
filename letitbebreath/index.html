@@ -128,6 +128,10 @@ const PLATFORMS = [
 ];
 const LABEL = {tiktok:"TikTok", youtube:"YouTube", instagram:"Instagram", patreon:"Patreon paid", patreon_free:"Patreon free"};
 const COLOR = {patreon:"var(--s1)", patreon_free:"var(--s2)"};
+const SUBLINE = {
+  patreon: {field:"patreon_monthly", fmt:c => money(c), suffix:" a month"},
+  youtube: {field:"youtube_views", fmt:n => fmt(n), suffix:" total views"},
+};
 
 let blob = null, data = null, range = localStorage.getItem(RANGE_STORE) || "90";
 
@@ -266,20 +270,19 @@ function card(p){
   }
   el.appendChild(v);
 
-  // Patreon: what paid members pledge per month, with the change over the range once there's history
-  if (p.id === "patreon") {
-    const mc = change("patreon_monthly");
-    if (mc) {
-      const m = document.createElement("div"); m.className = "money";
-      const amt = document.createElement("b"); amt.textContent = money(mc.last.v);
-      m.append(amt, " a month");
-      if (mc.b !== mc.last && mc.diff) {
-        const n = document.createElement("span"); n.className = "n " + (mc.diff > 0 ? "up" : "down");
-        n.textContent = (mc.diff > 0 ? "▲ +" : "▼ −") + money(Math.abs(mc.diff));
-        m.append("  ", n, " since " + fmtDate(mc.b.d));
-      }
-      el.appendChild(m);
+  // A second number under the headline: Patreon's monthly pledges, YouTube's lifetime views
+  const sub = SUBLINE[p.id], mc = sub && change(sub.field);
+  if (mc) {
+    const m = document.createElement("div"); m.className = "money";
+    const amt = document.createElement("b"); amt.textContent = sub.fmt(mc.last.v);
+    m.append(amt, sub.suffix);
+    if (mc.b !== mc.last && mc.diff) {
+      const n = document.createElement("span"); n.className = "n " + (mc.diff > 0 ? "up" : "down");
+      n.textContent = (mc.diff > 0 ? "▲ +" : "▼ −") + sub.fmt(Math.abs(mc.diff));
+      const firstOnly = mc.b === mc.pts[0] && t(mc.b.d) > rangeStart() + DAY / 2;
+      m.append("  ", n, (firstOnly ? " since first reading " : " since ") + fmtDate(mc.b.d));
     }
+    el.appendChild(m);
   }
 
   const d = document.createElement("div"); d.className = "delta";

@@ -44,7 +44,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 
-FIELDS = ["tiktok", "youtube", "instagram", "patreon", "patreon_free", "patreon_monthly"]  # patreon_monthly: cents/month
+FIELDS = ["tiktok", "youtube", "instagram", "patreon", "patreon_free", "patreon_monthly", "youtube_views"]  # patreon_monthly: cents/month; youtube_views: lifetime channel views
 ITER = 600_000
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
@@ -94,6 +94,7 @@ def parse_count(s):
 
 
 def youtube():
+    """Subscribers and lifetime channel views."""
     cid = os.environ.get("YOUTUBE_CHANNEL_ID") or "UCiJKf434GcEIBywokF990rA"
     key = os.environ.get("YOUTUBE_API_KEY")
     if key:
@@ -101,18 +102,30 @@ def youtube():
         stats = json.loads(get(f"https://www.googleapis.com/youtube/v3/channels?{q}"))["items"][0]["statistics"]
         if stats.get("hiddenSubscriberCount"):
             raise RuntimeError("subscriber count is hidden")
-        return {"youtube": int(stats["subscriberCount"])}
-    # No key: read the public channel page. YouTube serves a few layouts (and sometimes a consent page),
-    # so try two URLs with a consent cookie and a loose pattern before giving up.
-    for url in (f"https://www.youtube.com/channel/{cid}?hl=en&gl=US", f"https://www.youtube.com/channel/{cid}/about?hl=en&gl=US"):
+        return {"youtube": int(stats["subscriberCount"]), "youtube_views": int(stats["viewCount"])}
+    # No key: read the public channel pages. YouTube serves a few layouts (and sometimes a consent page),
+    # so try two URLs with a consent cookie. Lifetime views are only on the About page ("viewCountText").
+    out = {}
+    for url in (f"https://www.youtube.com/channel/{cid}/about?hl=en&gl=US", f"https://www.youtube.com/channel/{cid}?hl=en&gl=US"):
         try:
             html = get(url, {"Cookie": "SOCS=CAI; CONSENT=YES+1"})
         except Exception:
             continue
-        m = re.search(r'(\d[\d.,]*\s?[KM]?)\s+subscribers?\b', html)
-        if m:
-            return {"youtube": parse_count(m.group(1).replace(" ", ""))}
-    raise RuntimeError("no subscriber count on the channel page (set YOUTUBE_API_KEY)")
+        if "youtube" not in out:
+            m = re.search(r'(\d[\d.,]*\s?[KM]?)\s+subscribers?\b', html)
+            if m:
+                out["youtube"] = parse_count(m.group(1).replace(" ", ""))
+        if "youtube_views" not in out:
+            m = re.search(r'"viewCountText":"([\d,]+) views?"', html)
+            if m:
+                out["youtube_views"] = int(m.group(1).replace(",", ""))
+        if len(out) == 2:
+            break
+    if "youtube" not in out:
+        raise RuntimeError("no subscriber count on the channel page (set YOUTUBE_API_KEY)")
+    if "youtube_views" not in out:
+        print("youtube: total views not found on the About page (a YOUTUBE_API_KEY would give them)")
+    return out
 
 
 # Instagram API with Instagram Login. Tokens last 60 days; the job renews weekly and keeps the current token
@@ -412,7 +425,7 @@ def main():
             row.update(vals)
             n += 1
         rows.sort(key=lambda r: r["date"])
-        print(f"imported {n} rows ({', '.join(f for f in FIELDS if f in imp.splitlines()[0])})")
+        print(f"imported {n} rows ({', '.join(f for f in imp.splitlines()[0].split(',') if f in FIELDS)})")
     now = dt.datetime.now(dt.timezone.utc)
     today = now.astimezone(PT).date().isoformat()
     got = {}
