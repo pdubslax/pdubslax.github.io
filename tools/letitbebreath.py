@@ -248,11 +248,24 @@ def instagram():
 def tiktok():
     handle = (os.environ.get("TIKTOK_HANDLE") or "letitbebreath").lstrip("@")
     html = get(f"https://www.tiktok.com/@{handle}")
-    m = re.search(r'"followerCount":(\d+)', html)
-    if not m:
+    # The page data has "stats" (numbers) and often "statsV2" (strings); take the most precise reading.
+    found = {}
+    for key in ("statsV2", "stats"):
+        m = re.search(r'"' + key + r'":\{[^{}]*?"followerCount":"?(\d+)"?', html)
+        if m:
+            found[key] = int(m.group(1))
+    if not found:
+        m = re.search(r'"followerCount":"?(\d+)"?', html)
+        if m:
+            found["other"] = int(m.group(1))
+    if not found:
         sc = re.search(r'"statusCode":(\d+)', html)
         raise RuntimeError(f"no followerCount for @{handle}" + (f" (statusCode {sc.group(1)})" if sc else ""))
-    return {"tiktok": int(m.group(1))}
+    key = next((k for k, v in found.items() if v % 100), next(iter(found)))
+    v = found[key]
+    # Log where the count came from and whether it looks rounded, never the count itself (public logs).
+    print(f"tiktok: read from {key} ({'looks rounded to 100' if v % 100 == 0 else 'exact'}); sources {sorted(found)}")
+    return {"tiktok": v}
 
 
 def patreon():
