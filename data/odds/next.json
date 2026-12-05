@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-05T16:12:05+00:00",
+ "ts": "2026-12-05T16:32:25+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -11,7 +11,7 @@
    "right": "Alex Michael Bagels",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 110.96,
+   "leftProj": 110.95,
    "rightScore": 0.0,
    "rightProj": 115.41,
    "leftPct": 46,
@@ -34,11 +34,11 @@
      "player": "K. Cousins",
      "pos": "QB",
      "slot": "QB",
-     "rem": 17.98,
+     "rem": 17.97,
      "state": "pending",
      "pts": 0.0,
-     "proj": 17.98,
-     "live": 17.98,
+     "proj": 17.97,
+     "live": 17.97,
      "game": "Thu 8:15 pm @ NE"
     },
     {
