@@ -652,6 +652,12 @@ def main():
                        if r["date"] < today and r.get(f) and r["date"] in hist]
                 if pts:
                     print(f"patreon rebuild: {f} at earlier points: {'; '.join(pts)}")
+                    def month_end(d):
+                        nxt = (dt.date.fromisoformat(d[:8] + "01") + dt.timedelta(days=32)).replace(day=1)
+                        return min(nxt - dt.timedelta(days=1), dt.date.fromisoformat(today) - dt.timedelta(days=1)).isoformat()
+                    pts = [f"{r['date'][:7]} {100 * (hist[month_end(r['date'])][f] - r[f]) / r[f]:+.0f}%" for r in rows
+                           if r["date"] < today and r.get(f) and r["date"] in hist and month_end(r["date"]) in hist]
+                    print(f"patreon rebuild: {f} vs the same points at month end: {'; '.join(pts)}")
             print(f"patreon rebuild: current patrons fixed up: {', '.join(notes['mismatch']) or 'none needed'}; months with paid activity: {', '.join(notes['paid_months'])}")
             if mode.startswith("write:"):
                 fields = [f for f in mode[6:].split(",") if f in ("patreon", "patreon_monthly", "patreon_free")]
