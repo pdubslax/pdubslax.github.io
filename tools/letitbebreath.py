@@ -148,6 +148,15 @@ def save_ig_token(st):
 FB = "https://graph.facebook.com/v21.0"
 
 
+def meta_err(e):
+    """Meta's error message from an HTTPError body (never includes the token)."""
+    try:
+        err = json.loads(e.read().decode())["error"]
+        return f"{e.code} {err.get('type', '')} {err.get('code', '')}: {err.get('message', '')}"[:240]
+    except Exception:
+        return f"{type(e).__name__} {getattr(e, 'code', '')}"
+
+
 def ig_user_id(token, handle):
     """Find the Instagram account id a Facebook-style (EAA...) system-user token can read. The id isn't secret."""
     if os.environ.get("INSTAGRAM_USER_ID"):
@@ -166,7 +175,13 @@ def ig_user_id(token, handle):
         if not ids:
             print(f"instagram: token grant lists no Instagram ids (scopes: {[g.get('scope') for g in dbg.get('granular_scopes', [])]})")
     except Exception as e:
-        print(f"instagram: debug_token failed ({type(e).__name__}: {getattr(e, 'code', '')})")
+        print(f"instagram: debug_token failed ({meta_err(e)})")
+    for path, fields in (("me", "id,name"), ("me/accounts", "id,name,instagram_business_account"), ("me/businesses", "id,name")):
+        try:
+            r = q(path, fields)
+            print(f"instagram: {path} -> {json.dumps(r.get('data', r))[:300]}")
+        except Exception as e:
+            print(f"instagram: {path} failed ({meta_err(e)})")
     try:
         for p in q("me/accounts", "instagram_business_account{id,username}").get("data", []):
             if p.get("instagram_business_account"):
