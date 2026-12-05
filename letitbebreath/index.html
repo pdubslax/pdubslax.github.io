@@ -49,6 +49,8 @@ h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,5.5vw,44px);lin
 header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .ranges{display:inline-flex;background:#f4f4f4;border-radius:10px;padding:3px;gap:2px}
 .ranges button{font:inherit;font-size:13px;font-weight:500;border:0;background:transparent;color:var(--muted);padding:7px 12px;border-radius:8px;cursor:pointer}
+.ranges button{white-space:nowrap}
+@media (max-width:420px){.ranges{width:100%;justify-content:space-between}.ranges button{padding:7px 8px;font-size:12.5px}}
 .ranges button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
 @media (max-width:700px){.grid{grid-template-columns:1fr}}
@@ -101,6 +103,7 @@ footer button{font:inherit;color:var(--muted);background:none;border:0;padding:0
         <h1>Rachael's Social Media</h1>
       </div>
       <div class="ranges" role="group" aria-label="Time range">
+        <button data-range="7" aria-pressed="false">7 days</button>
         <button data-range="30" aria-pressed="false">30 days</button>
         <button data-range="90" aria-pressed="false">90 days</button>
         <button data-range="182" aria-pressed="false">6 months</button>
