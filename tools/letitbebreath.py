@@ -445,6 +445,11 @@ def main():
             sources[name] = {**sources.get(name, {}), "error": msg, "tried": now.isoformat(timespec="seconds")}
             print(f"{name}: failed ({msg})")
 
+    if imp and got:  # how today's live reading joins the imported history (a percentage, never the numbers)
+        for f in imp.splitlines()[0].split(",")[1:]:
+            prev = last_known([r for r in rows if r["date"] < today], f)
+            if f in got and prev:
+                print(f"import check: {f} today is {100 * (got[f] - prev) / prev:+.1f}% vs the last imported day")
     if got:
         row = next((r for r in rows if r["date"] == today), None)
         if row is None:
