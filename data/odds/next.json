@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-05T15:31:32+00:00",
+ "ts": "2026-12-05T15:51:49+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -13,8 +13,8 @@
    "leftScore": 0.0,
    "leftProj": 110.96,
    "rightScore": 0.0,
-   "rightProj": 111.78,
-   "leftPct": 49,
+   "rightProj": 115.41,
+   "leftPct": 46,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -121,15 +121,15 @@
    ],
    "rightActive": [
     {
-     "player": "B. Purdy",
+     "player": "J. Goff",
      "pos": "QB",
      "slot": "QB",
-     "rem": 22.31,
+     "rem": 25.94,
      "state": "pending",
      "pts": 0.0,
-     "proj": 22.31,
-     "live": 22.31,
-     "game": "Sun 4:25 pm vs LAR"
+     "proj": 25.94,
+     "live": 25.94,
+     "game": "Sun 1:00 pm vs Ten"
     },
     {
      "player": "K. Walker III",
