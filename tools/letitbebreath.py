@@ -97,11 +97,17 @@ def youtube():
         if stats.get("hiddenSubscriberCount"):
             raise RuntimeError("subscriber count is hidden")
         return {"youtube": int(stats["subscriberCount"])}
-    html = get(f"https://www.youtube.com/channel/{cid}")
-    m = re.search(r'"(\d[\d.,]*[KM]?) subscribers?"', html)
-    if not m:
-        raise RuntimeError("no subscriber count on the channel page (set YOUTUBE_API_KEY)")
-    return {"youtube": parse_count(m.group(1))}
+    # No key: read the public channel page. YouTube serves a few layouts (and sometimes a consent page),
+    # so try two URLs with a consent cookie and a loose pattern before giving up.
+    for url in (f"https://www.youtube.com/channel/{cid}?hl=en&gl=US", f"https://www.youtube.com/channel/{cid}/about?hl=en&gl=US"):
+        try:
+            html = get(url, {"Cookie": "SOCS=CAI; CONSENT=YES+1"})
+        except Exception:
+            continue
+        m = re.search(r'(\d[\d.,]*\s?[KM]?)\s+subscribers?\b', html)
+        if m:
+            return {"youtube": parse_count(m.group(1).replace(" ", ""))}
+    raise RuntimeError("no subscriber count on the channel page (set YOUTUBE_API_KEY)")
 
 
 def instagram():
