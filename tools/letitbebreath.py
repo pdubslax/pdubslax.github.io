@@ -390,6 +390,98 @@ def patreon():
     return {"patreon": paid, "patreon_free": free, "patreon_monthly": cents_total}
 
 
+def patreon_history(today):
+    """Rebuild daily Patreon history from each member's join date and pledge events.
+    Returns ({date: {"patreon", "patreon_monthly", "patreon_free"}}, notes) for every day from the first event to today.
+    Paid and $/month follow pledge start / upgrade / downgrade / delete (and paid charges).
+    Free counts only people who are still members (Patreon forgets free members who left), so older free counts run low."""
+    auth = {"Authorization": f"Bearer {os.environ['PATREON_TOKEN']}"}
+    cid = json.loads(get("https://www.patreon.com/api/oauth2/v2/campaigns", auth))["data"][0]["id"]
+    q = urllib.parse.urlencode({
+        "include": "pledge_history",
+        "fields[member]": "patron_status,currently_entitled_amount_cents,pledge_relationship_start",
+        "fields[pledge-event]": "date,type,amount_cents,currency_code,payment_status",
+        "page[count]": "500",
+    })
+    url = f"https://www.patreon.com/api/oauth2/v2/campaigns/{cid}/members?{q}"
+    members, events = [], {}
+    while url:
+        page = json.loads(get(url, auth))
+        for i in page.get("included", []):
+            if i.get("type") == "pledge-event":
+                events[i["id"]] = i.get("attributes", {})
+        members += page.get("data", [])
+        url = page.get("links", {}).get("next")
+
+    def pt_day(iso):
+        return dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(PT).date()
+
+    end = dt.date.fromisoformat(today)
+    delta = {}  # day -> [paid, cents, free] changes taking effect that day
+    types, currencies = set(), set()
+    first = end
+    for m in members:
+        a = m.get("attributes", {})
+        now_cents = a.get("currently_entitled_amount_cents") or 0
+        status = a.get("patron_status")
+        free_now = status in (None, "active_patron") and now_cents == 0
+        evs = [events[r["id"]] for r in (m.get("relationships", {}).get("pledge_history", {}).get("data") or []) if r["id"] in events]
+        evs = sorted((e for e in evs if e.get("date")), key=lambda e: e["date"])
+        for e in evs:
+            types.add(e.get("type"))
+            if e.get("currency_code"):
+                currencies.add(e["currency_code"])
+        # member's own currency -> campaign currency, from their current pledge when there is one
+        last_amt = next((e.get("amount_cents") for e in reversed(evs) if (e.get("amount_cents") or 0) > 0), 0)
+        factor = now_cents / last_amt if now_cents and last_amt else 1
+        joined = pt_day(a["pledge_relationship_start"]) if a.get("pledge_relationship_start") else None
+        steps = []  # (day, state, cents) with state in free / paid / gone
+        if joined:
+            steps.append((joined, "free", 0))
+        paid_seen = False
+        for e in evs:
+            t, amt = e.get("type"), e.get("amount_cents") or 0
+            d = pt_day(e["date"])
+            if t == "pledge_delete":
+                steps.append((d, "gone", 0))
+            elif t in ("pledge_start", "pledge_upgrade", "pledge_downgrade") and amt > 0:
+                steps.append((d, "paid", round(amt * factor)))
+                paid_seen = True
+            elif t == "subscription" and amt > 0 and (e.get("payment_status") or "Paid") == "Paid":
+                steps.append((d, "paid", round(amt * factor)))
+                paid_seen = True
+        paying_now = status == "active_patron" and now_cents > 0
+        if paying_now and not paid_seen:  # no pledge events kept for them: paying since they joined
+            if not joined:
+                continue
+            steps.append((joined, "paid", now_cents))
+        if not steps or (not paid_seen and not paying_now and not free_now):
+            continue  # a former free member: they were here once, but not when
+        steps.sort(key=lambda x: x[0])
+        if not paying_now and steps[-1][1] == "paid":  # stopped paying with no cancel event: gone a month after the last charge
+            steps.append((steps[-1][0] + dt.timedelta(days=31), "gone", 0))
+        # after a cancel, someone who is free today went back to free
+        if free_now:
+            steps = [(d, "free" if st == "gone" else st, c) for d, st, c in steps]
+        prev = ("gone", 0)
+        for d, st, c in steps:
+            d = min(d, end)
+            first = min(first, d)
+            dd = delta.setdefault(d, [0, 0, 0])
+            dd[0] += (st == "paid") - (prev[0] == "paid")
+            dd[1] += (c if st == "paid" else 0) - (prev[1] if prev[0] == "paid" else 0)
+            dd[2] += (st == "free") - (prev[0] == "free")
+            prev = (st, c)
+    out, run, d = {}, [0, 0, 0], first
+    while d <= end:
+        for k, v in enumerate(delta.get(d, [0, 0, 0])):
+            run[k] += v
+        out[d.isoformat()] = {"patreon": run[0], "patreon_monthly": run[1], "patreon_free": run[2]}
+        d += dt.timedelta(days=1)
+    notes = {"types": sorted(t for t in types if t), "currencies": sorted(currencies), "events": bool(events)}
+    return out, notes
+
+
 SOURCES = [("youtube", youtube), ("patreon", patreon), ("instagram", instagram), ("tiktok", tiktok)]
 
 
@@ -532,6 +624,39 @@ def main():
             data["ig_backfilled"] = now.isoformat(timespec="seconds")
         except Exception as e:
             print(f"instagram backfill: not yet ({meta_err(e) if isinstance(e, urllib.error.HTTPError) else type(e).__name__})")
+    # Patreon history rebuild, on request: PATREON_REBUILD=check logs how it compares (percentages only);
+    # write:<fields> overwrites those fields on every day before today. Workflow input on a manual run.
+    mode = (os.environ.get("PATREON_REBUILD") or "").strip()
+    if mode and "patreon" in got:
+        try:
+            hist, notes = patreon_history(today)
+            days = sorted(hist)
+            print(f"patreon rebuild: {len(days)} days from {days[0] if days else '-'}; event types {', '.join(notes['types']) or 'none'}; currencies {', '.join(notes['currencies']) or 'none'}")
+            for f in ("patreon", "patreon_monthly", "patreon_free"):
+                live = got.get(f)
+                mine = hist.get(today, {}).get(f)
+                vs_live = f"{100 * (mine - live) / live:+.0f}%" if live else "n/a"
+                diffs = [100 * (hist[r["date"]][f] - r[f]) / r[f] for r in rows
+                         if r["date"] < today and r.get(f) and r["date"] in hist]
+                vs_old = f"{sum(diffs) / len(diffs):+.0f}% on average, worst {max(diffs, key=abs):+.0f}% (over {len(diffs)} earlier points)" if diffs else "no earlier points to compare"
+                print(f"patreon rebuild: {f}: today {vs_live} vs live; {vs_old}")
+            if mode.startswith("write:"):
+                fields = [f for f in mode[6:].split(",") if f in ("patreon", "patreon_monthly", "patreon_free")]
+                n = 0
+                for d, vals in hist.items():
+                    if d >= today:
+                        continue
+                    row = next((r for r in rows if r["date"] == d), None)
+                    if row is None:
+                        row = {"date": d}
+                        rows.append(row)
+                    for f in fields:
+                        row[f] = vals[f]
+                    n += 1
+                data["patreon_rebuilt"] = {"at": now.isoformat(timespec="seconds"), "fields": fields}
+                print(f"patreon rebuild: wrote {', '.join(fields)} for {n} days")
+        except Exception as e:
+            print(f"patreon rebuild: failed ({type(e).__name__}: {str(e)[:120]})")
     data["rows"] = sorted(rows, key=lambda r: r["date"])
     data["updated"] = now.isoformat(timespec="seconds")
 

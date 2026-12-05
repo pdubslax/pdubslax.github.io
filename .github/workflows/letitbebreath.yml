@@ -1,6 +1,11 @@
 name: letitbebreath audience
 on:
   workflow_dispatch:
+    inputs:
+      patreon_rebuild:
+        description: 'Patreon history rebuild: blank, check, or write:<fields>'
+        required: false
+        default: ''
   schedule:
     # UTC. 7 AM Pacific (standard time; 8 AM in summer), plus an afternoon pass that retries anything the morning missed.
     - cron: '0 15 * * *'
@@ -37,6 +42,7 @@ jobs:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           LIB_TOKEN_KEY: ${{ secrets.LIB_TOKEN_KEY }}
           INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID }}
+          PATREON_REBUILD: ${{ inputs.patreon_rebuild }}
         # Prints only ok/failed per source, never the numbers: this repo's logs are public.
         run: python tools/letitbebreath.py audience-data/audience.enc.json
       - name: Push
