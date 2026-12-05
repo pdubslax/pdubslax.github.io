@@ -360,6 +360,12 @@ def patreon():
     cid = camp["data"][0]["id"]
     ca = camp["data"][0].get("attributes", {})
     user = next((i.get("attributes", {}) for i in camp.get("included", []) if i.get("type") == "user"), {})
+    if not (user.get("thumb_url") or user.get("image_url")):
+        try:  # the creator token's own identity is Rach
+            q2 = urllib.parse.urlencode({"fields[user]": "thumb_url,image_url"})
+            user = json.loads(get(f"https://www.patreon.com/api/oauth2/v2/identity?{q2}", auth))["data"].get("attributes", {})
+        except Exception:
+            pass
     link = ca.get("url") or (f"https://www.patreon.com/{ca['vanity']}" if ca.get("vanity") else None)
     PROFILE["patreon"] = {"handle": (link or "").replace("https://www.", "").replace("https://", "") or None, "url": link,
                           "avatar_src": user.get("thumb_url") or user.get("image_url")}
@@ -488,13 +494,19 @@ def main():
     for name, pinfo in PROFILE.items():
         cur = profiles.setdefault(name, {})
         cur.update({k: v for k, v in pinfo.items() if k in ("handle", "url") and v})
-        if pinfo.get("avatar_src"):
-            try:
-                img, ctype = get_bytes(pinfo["avatar_src"])
-                if len(img) <= 80_000 and ctype.startswith("image/"):
-                    cur["avatar"] = f"data:{ctype};base64,{b64(img)}"
-            except Exception as e:
-                print(f"{name}: avatar not downloaded ({type(e).__name__})")
+        if not pinfo.get("avatar_src"):
+            print(f"{name}: no profile picture address")
+            continue
+        try:
+            img, ctype = get_bytes(pinfo["avatar_src"])
+            if not ctype.startswith("image/"):
+                print(f"{name}: profile picture came back as {ctype}")
+            elif len(img) > 300_000:
+                print(f"{name}: profile picture too big ({len(img) // 1000} KB)")
+            else:
+                cur["avatar"] = f"data:{ctype};base64,{b64(img)}"
+        except Exception as e:
+            print(f"{name}: avatar not downloaded ({type(e).__name__})")
     print("profiles: " + ", ".join(f"{n}{'+avatar' if p.get('avatar') else ''}" for n, p in profiles.items()))
     if imp and got:  # how today's live reading joins the imported history (a percentage, never the numbers)
         for f in imp.splitlines()[0].split(",")[1:]:
