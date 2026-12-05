@@ -16,6 +16,7 @@ Environment:
     PATREON_TOKEN       Patreon Creator Access Token (Patreon is skipped without it)
     TIKTOK_HANDLE       default letitbebreath
     INSTAGRAM_HANDLE    default letitbe.breath (public page, usually blocked; used only without a token)
+    LIB_IMPORT          optional one-off CSV "date,<field>,..." merged over stored values (remove after use)
     INSTAGRAM_TOKEN     Instagram API token (Instagram Login); renewed weekly into ig_token.enc.json
     LIB_TOKEN_KEY       base64 32-byte key that encrypts ig_token.enc.json
     YOUTUBE_CHANNEL_ID  default UCiJKf434GcEIBywokF990rA
@@ -394,6 +395,23 @@ def main():
     salt = salt or os.urandom(16)
 
     rows = sorted(data["rows"], key=lambda r: r["date"])
+    # One-off history import (e.g. a TikTok Studio export): LIB_IMPORT is a CSV "date,<field>,...".
+    # Its values replace what's stored for those dates. Remove the secret once a run has merged it.
+    imp = os.environ.get("LIB_IMPORT")
+    if imp:
+        n = 0
+        for r in csv.DictReader(io.StringIO(imp)):
+            vals = {k: int(float(v)) for k, v in r.items() if k in FIELDS and (v or "").strip()}
+            if not vals:
+                continue
+            row = next((x for x in rows if x["date"] == r["date"]), None)
+            if row is None:
+                row = {"date": r["date"]}
+                rows.append(row)
+            row.update(vals)
+            n += 1
+        rows.sort(key=lambda r: r["date"])
+        print(f"imported {n} rows ({', '.join(f for f in FIELDS if f in imp.splitlines()[0])})")
     now = dt.datetime.now(dt.timezone.utc)
     today = now.astimezone(PT).date().isoformat()
     got = {}

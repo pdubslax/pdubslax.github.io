@@ -29,6 +29,7 @@ jobs:
           LIB_PASSWORD: ${{ secrets.LIB_PASSWORD }}
           LIB_OLD_PASSWORD: ${{ secrets.LIB_OLD_PASSWORD }}
           LIB_SEED: ${{ secrets.LIB_SEED }}
+          LIB_IMPORT: ${{ secrets.LIB_IMPORT }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           PATREON_TOKEN: ${{ secrets.PATREON_TOKEN }}
           TIKTOK_HANDLE: ${{ vars.TIKTOK_HANDLE }}
