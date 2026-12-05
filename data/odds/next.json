@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-05T11:05:32+00:00",
+ "ts": "2026-12-05T11:25:58+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -1034,7 +1034,7 @@
      "game": "Mon 8:15 pm @ Jax"
     },
     {
-     "player": "Buffalo",
+     "player": "Bills",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.45,
@@ -1102,7 +1102,7 @@
      "game": "Sun 1:00 pm @ Was"
     },
     {
-     "player": "Philadelphia",
+     "player": "Eagles",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 8.98,
