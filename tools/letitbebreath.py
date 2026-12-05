@@ -205,6 +205,41 @@ def ig_user_id(token, handle):
     raise RuntimeError(f"no Instagram account id found for this token ({len(found)} candidates); set INSTAGRAM_USER_ID")
 
 
+def ig_backfill(token, ig_id, total_now, today):
+    """Rebuild the last ~30 days of Instagram totals from daily insights (needs instagram_manage_insights).
+    Prefers follows minus unfollows per day; falls back to new followers per day (no unfollows, so it runs slightly high).
+    Returns {date: total at the end of that Pacific day}."""
+    day0 = dt.date.fromisoformat(today)
+    days = [day0 - dt.timedelta(days=k) for k in range(1, 31)]  # yesterday back 30 days
+
+    def midnight(d):
+        return int(dt.datetime(d.year, d.month, d.day, tzinfo=PT).timestamp())
+
+    def ins(params):
+        return json.loads(get(f"{FB}/{ig_id}/insights?" + urllib.parse.urlencode({**params, "access_token": token})))["data"]
+
+    net, how = {}, "follows minus unfollows"
+    try:
+        for d in days:
+            data = ins({"metric": "follows_and_unfollows", "period": "day", "metric_type": "total_value",
+                        "breakdown": "follow_type", "since": midnight(d), "until": midnight(d + dt.timedelta(days=1))})
+            res = {r["dimension_values"][0]: r["value"] for b in data[0]["total_value"].get("breakdowns", []) for r in b.get("results", [])}
+            net[d] = res.get("FOLLOWER", 0) - res.get("NON_FOLLOWER", 0)
+    except Exception as e:
+        print(f"instagram backfill: follows_and_unfollows unavailable ({meta_err(e) if isinstance(e, urllib.error.HTTPError) else type(e).__name__}); trying follower_count")
+        net, how = {}, "new followers only"
+        data = ins({"metric": "follower_count", "period": "day", "since": midnight(days[-1]), "until": midnight(day0)})
+        for v in data[0]["values"]:
+            end = dt.datetime.fromisoformat(v["end_time"].replace("+0000", "+00:00")).astimezone(PT)
+            net[(end - dt.timedelta(minutes=1)).date()] = v["value"]
+    totals, running = {}, total_now
+    for d in sorted(net, reverse=True):  # end of yesterday ~ now (today's changes are not in insights yet)
+        totals[d.isoformat()] = running
+        running -= net[d]
+    print(f"instagram backfill: {len(totals)} days from {how}")
+    return totals
+
+
 def instagram():
     st = load_ig_token()
     handle = os.environ.get("INSTAGRAM_HANDLE") or "letitbe.breath"
@@ -384,6 +419,19 @@ def main():
             row = {"date": today}
             rows.append(row)
         row.update(got)
+    # One-time Instagram backfill once the token has insights access; retried each run until it works.
+    st = load_ig_token() if "instagram" in got else None
+    if st and st.get("ig_id") and st["token"].startswith("EAA") and not data.get("ig_backfilled"):
+        try:
+            for d, v in ig_backfill(st["token"], st["ig_id"], got["instagram"], today).items():
+                row = next((r for r in rows if r["date"] == d), None)
+                if row is None:
+                    row = {"date": d}
+                    rows.append(row)
+                row.setdefault("instagram", v)
+            data["ig_backfilled"] = now.isoformat(timespec="seconds")
+        except Exception as e:
+            print(f"instagram backfill: not yet ({meta_err(e) if isinstance(e, urllib.error.HTTPError) else type(e).__name__})")
     data["rows"] = sorted(rows, key=lambda r: r["date"])
     data["updated"] = now.isoformat(timespec="seconds")
 
