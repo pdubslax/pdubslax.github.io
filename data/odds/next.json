@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-05T21:37:58+00:00",
+ "ts": "2026-12-05T21:58:20+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -13,7 +13,7 @@
    "leftScore": 0.0,
    "leftProj": 110.89,
    "rightScore": 0.0,
-   "rightProj": 116.31,
+   "rightProj": 116.34,
    "leftPct": 45,
    "leftRem": 9,
    "rightRem": 9,
