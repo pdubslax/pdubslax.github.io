@@ -145,8 +145,52 @@ def save_ig_token(st):
         json.dump({"iv": b64(iv), "ct": b64(ct)}, f)
 
 
+FB = "https://graph.facebook.com/v21.0"
+
+
+def ig_user_id(token, handle):
+    """Find the Instagram account id a Facebook-style (EAA...) system-user token can read. The id isn't secret."""
+    if os.environ.get("INSTAGRAM_USER_ID"):
+        return os.environ["INSTAGRAM_USER_ID"]
+    q = lambda path, fields: json.loads(get(f"{FB}/{path}?" + urllib.parse.urlencode({"fields": fields, "access_token": token, "limit": 100})))
+    found = []
+    try:
+        for p in q("me/accounts", "instagram_business_account{id,username}").get("data", []):
+            if p.get("instagram_business_account"):
+                found.append(p["instagram_business_account"])
+    except Exception:
+        pass
+    try:
+        for b in q("me/businesses", "id").get("data", []):
+            for edge in ("owned_instagram_accounts", "instagram_accounts", "instagram_business_accounts"):
+                try:
+                    found += q(f"{b['id']}/{edge}", "id,username").get("data", [])
+                except Exception:
+                    pass
+    except Exception:
+        pass
+    for a in found:
+        if a.get("username", "").lower() == handle.lower():
+            return a["id"]
+    if len(found) == 1:
+        return found[0]["id"]
+    raise RuntimeError(f"no Instagram account id found for this token ({len(found)} candidates); set INSTAGRAM_USER_ID")
+
+
 def instagram():
     st = load_ig_token()
+    handle = os.environ.get("INSTAGRAM_HANDLE") or "letitbe.breath"
+    if st and st["token"].startswith("EAA"):
+        # Unified login system-user token: never expires, read through the Facebook Graph API.
+        if not st.get("ig_id"):
+            st = {**st, "ig_id": ig_user_id(st["token"], handle)}
+            print(f"instagram: account id {st['ig_id']}")
+            save_ig_token(st)
+        q = urllib.parse.urlencode({"fields": "followers_count", "access_token": st["token"]})
+        try:
+            return {"instagram": int(json.loads(get(f"{FB}/{st['ig_id']}?{q}"))["followers_count"])}
+        except urllib.error.HTTPError as e:
+            raise RuntimeError(f"Instagram API HTTP {e.code} (token revoked or missing instagram_basic?)") from None
     if st:
         now = dt.datetime.now(dt.timezone.utc)
         last = dt.datetime.fromisoformat(st["refreshed"]) if st.get("refreshed") else None
@@ -166,7 +210,6 @@ def instagram():
             return {"instagram": int(json.loads(get(f"https://graph.instagram.com/me?{q}"))["followers_count"])}
         except urllib.error.HTTPError as e:
             raise RuntimeError(f"Instagram API HTTP {e.code} (token expired or revoked? set a new INSTAGRAM_TOKEN)") from None
-    handle = os.environ.get("INSTAGRAM_HANDLE") or "letitbe.breath"
     html = get(f"https://www.instagram.com/{handle}/")
     m = re.search(r'content="([\d.,]+[KM]?) Followers', html)
     if not m:
