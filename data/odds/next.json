@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-05T21:17:37+00:00",
+ "ts": "2026-12-05T21:37:58+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -157,11 +157,11 @@
      "player": "O. Hampton",
      "pos": "RB",
      "slot": "RB",
-     "rem": 12.45,
+     "rem": 12.48,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.45,
-     "live": 12.45,
+     "proj": 12.48,
+     "live": 12.48,
      "game": "Sun 4:05 pm @ LV"
     },
     {
