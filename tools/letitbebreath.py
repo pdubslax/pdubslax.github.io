@@ -44,7 +44,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 
-FIELDS = ["tiktok", "youtube", "instagram", "patreon", "patreon_free"]
+FIELDS = ["tiktok", "youtube", "instagram", "patreon", "patreon_free", "patreon_monthly"]  # patreon_monthly: cents/month
 ITER = 600_000
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
@@ -311,7 +311,7 @@ def patreon():
     auth = {"Authorization": f"Bearer {token}"}
     camp = json.loads(get("https://www.patreon.com/api/oauth2/v2/campaigns?fields%5Bcampaign%5D=patron_count", auth))
     cid = camp["data"][0]["id"]
-    paid = free = 0
+    paid = free = cents_total = 0
     q = urllib.parse.urlencode({
         "fields[member]": "patron_status,currently_entitled_amount_cents,is_follower",
         "page[count]": "500",
@@ -325,10 +325,11 @@ def patreon():
             cents = a.get("currently_entitled_amount_cents") or 0
             if status == "active_patron" and cents > 0:
                 paid += 1
+                cents_total += cents
             elif status in (None, "active_patron") and cents == 0:
                 free += 1
         url = page.get("links", {}).get("next")
-    return {"patreon": paid, "patreon_free": free}
+    return {"patreon": paid, "patreon_free": free, "patreon_monthly": cents_total}
 
 
 SOURCES = [("youtube", youtube), ("patreon", patreon), ("instagram", instagram), ("tiktok", tiktok)]
@@ -359,7 +360,7 @@ def last_known(rows, field):
 
 def plausible(field, value, prev):
     """Reject a misread: a jump of more than half (or a big absolute jump on small counts) in one day."""
-    if prev is None or prev < 50:
+    if field not in ("tiktok", "youtube", "instagram") or prev is None or prev < 50:  # Patreon comes from its API
         return True
     return abs(value - prev) <= max(0.5 * prev, 50)
 

@@ -57,6 +57,10 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 .card h2 .asof{font-weight:400;color:var(--faint)}
 .val{font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-top:6px}
 .val small{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:2px}
+.money{font-size:15px;color:var(--muted);margin-top:2px}
+.money b{color:var(--ink);font-weight:600}
+.money .n{font-size:13.5px;font-weight:600}
+.money .up{color:var(--up)} .money .down{color:var(--down)}
 .delta{font-size:13.5px;margin-top:3px;color:var(--muted)}
 .delta .n{font-weight:600}
 .delta .up{color:var(--up)} .delta .down{color:var(--down)}
@@ -201,6 +205,7 @@ const DAY = 864e5;
 const todayPT = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Los_Angeles"}).format(new Date()); // YYYY-MM-DD
 const t = d => Date.parse(d + "T12:00:00Z");
 const fmt = n => n.toLocaleString("en-US");
+const money = cents => "$" + (cents / 100).toLocaleString("en-US", {minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2});
 const fmtDate = (d, year) => new Date(t(d)).toLocaleDateString("en-US", {month:"short", day:"numeric", timeZone:"UTC", ...(year ? {year:"numeric"} : {})});
 
 function series(field){ return data.rows.filter(r => r[field] != null).map(r => ({d:r.date, v:r[field]})); }
@@ -260,6 +265,22 @@ function card(p){
     cs.forEach((x, i) => { if (i) v.append("  "); v.append(fmt(x.c.last.v)); const s = document.createElement("small"); s.textContent = " " + p.labels[x.f].toLowerCase() + (i < cs.length - 1 ? " ·" : ""); v.appendChild(s); });
   }
   el.appendChild(v);
+
+  // Patreon: what paid members pledge per month, with the change over the range once there's history
+  if (p.id === "patreon") {
+    const mc = change("patreon_monthly");
+    if (mc) {
+      const m = document.createElement("div"); m.className = "money";
+      const amt = document.createElement("b"); amt.textContent = money(mc.last.v);
+      m.append(amt, " a month");
+      if (mc.b !== mc.last && mc.diff) {
+        const n = document.createElement("span"); n.className = "n " + (mc.diff > 0 ? "up" : "down");
+        n.textContent = (mc.diff > 0 ? "▲ +" : "▼ −") + money(Math.abs(mc.diff));
+        m.append("  ", n, " since " + fmtDate(mc.b.d));
+      }
+      el.appendChild(m);
+    }
+  }
 
   const d = document.createElement("div"); d.className = "delta";
   cs.forEach((x, i) => {
