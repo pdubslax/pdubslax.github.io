@@ -1,0 +1,46 @@
+name: letitbebreath audience
+on:
+  workflow_dispatch:
+  schedule:
+    # UTC. 7 AM Pacific (standard time; 8 AM in summer), plus an afternoon pass that retries anything the morning missed.
+    - cron: '0 15 * * *'
+    - cron: '0 23 * * *'
+concurrency:
+  group: letitbebreath
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: audience-data
+          path: audience-data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q cryptography
+      - name: Fetch counts and write the encrypted history
+        env:
+          LIB_PASSWORD: ${{ secrets.LIB_PASSWORD }}
+          LIB_OLD_PASSWORD: ${{ secrets.LIB_OLD_PASSWORD }}
+          LIB_SEED: ${{ secrets.LIB_SEED }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          PATREON_TOKEN: ${{ secrets.PATREON_TOKEN }}
+          TIKTOK_HANDLE: ${{ vars.TIKTOK_HANDLE }}
+          INSTAGRAM_HANDLE: ${{ vars.INSTAGRAM_HANDLE }}
+        # Prints only ok/failed per source, never the numbers: this repo's logs are public.
+        run: python tools/letitbebreath.py audience-data/audience.enc.json
+      - name: Push
+        run: |
+          cd audience-data
+          git config user.name "letitbebreath-bot"
+          git config user.email "letitbebreath-bot@users.noreply.github.com"
+          git add audience.enc.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "audience $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q
