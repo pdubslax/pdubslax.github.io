@@ -68,6 +68,8 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 .chart svg{display:block;width:100%;height:150px;overflow:visible}
 .chart .empty{height:150px;display:grid;place-items:center;color:var(--faint);font-size:13px}
 .dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid;transform:translate(-50%,-50%);pointer-events:none}
+.nodata{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11.5px;color:var(--faint);
+  background:repeating-linear-gradient(135deg,#f4f4f4 0 5px,#fbfbfb 5px 10px);border-right:1px dashed #d9d9d9;border-radius:6px 0 0 6px;overflow:hidden;white-space:nowrap}
 .tip{position:absolute;top:0;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.08);border-radius:8px;padding:5px 8px;font-size:12px;white-space:nowrap;transform:translateX(-50%)}
 .tip b{font-weight:600}
 .tip .k{color:var(--muted)}
@@ -213,10 +215,17 @@ function baseline(pts){
   let b = null; for (const p of pts) if (t(p.d) <= cut) b = p;
   return b || pts[0];
 }
+// Start of the selected range: N days ago, or for "all" the earliest reading on any platform,
+// so every card shares one time axis and a platform's missing stretch shows as "No data".
+function rangeStart(){
+  if (range !== "all") return t(todayPT) - Number(range) * DAY;
+  return Math.min(...Object.keys(LABEL).map(f => { const s = series(f); return s.length ? t(s[0].d) : Infinity; }));
+}
 function change(field){
   const pts = series(field); if (!pts.length) return null;
   const b = baseline(pts), last = pts[pts.length - 1];
-  return {pts, b, last, diff:last.v - b.v, pct: b.v > 0 ? (last.v - b.v) / b.v : null};
+  // A percentage from a tiny starting count (TikTok began at 1) is noise, so leave it out.
+  return {pts, b, last, diff:last.v - b.v, pct: b.v >= 10 ? (last.v - b.v) / b.v : null};
 }
 
 // ---------- render ----------
@@ -285,7 +294,8 @@ function card(p){
     if (!diff) n.textContent = b === x.c.last ? "Tracking began" : "No change";
     if (p.fields.length > 1) d.append(p.labels[x.f] + " ");
     d.appendChild(n);
-    if (i === cs.length - 1) d.append((b === x.c.last ? " " : " since ") + fmtDate(b.d, t(b.d) < t(todayPT) - 300 * DAY));
+    const firstOnly = b === x.c.pts[0] && t(b.d) > rangeStart() + DAY / 2;
+    if (i === cs.length - 1) d.append((b === x.c.last ? " " : firstOnly ? " since first reading " : " since ") + fmtDate(b.d, t(b.d) < t(todayPT) - 300 * DAY));
   });
   el.appendChild(d);
 
@@ -299,14 +309,16 @@ function card(p){
 }
 
 const NS = "http://www.w3.org/2000/svg";
+let clipSeq = 0;
 function svgEl(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 
 function chart(p, cs){
   const wrap = document.createElement("div"); wrap.className = "chart";
   const W = 420, H = 150, L = 4, R = p.fields.length > 1 ? 34 : 8, T = 10, B = 22;
-  const x0 = Math.min(...cs.map(x => t(x.c.b.d))), x1 = t(todayPT);
+  const x0 = rangeStart(), x1 = t(todayPT);
   const lines = cs.map(x => ({f:x.f, pts:x.c.pts.filter(q => t(q.d) >= t(x.c.b.d))}));
-  const vals = lines.flatMap(l => l.pts.map(q => q.v));
+  const shown = lines.flatMap(l => l.pts.filter(q => t(q.d) >= x0));
+  const vals = (shown.length ? shown : lines.flatMap(l => l.pts)).map(q => q.v);
   let lo = Math.min(...vals), hi = Math.max(...vals);
   const minSpan = Math.max(4, hi * .03);
   if (hi - lo < minSpan) { const mid = (hi + lo) / 2; lo = mid - minSpan / 2; hi = mid + minSpan / 2; }
@@ -315,18 +327,35 @@ function chart(p, cs){
   const Y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
 
   const svg = svgEl("svg", {viewBox:`0 0 ${W} ${H}`, preserveAspectRatio:"none", role:"img", "aria-label":p.name + " over time"}, wrap);
+  // lines from a sparse baseline before the range start are clipped at the plot's left edge
+  const clipId = "clip" + (++clipSeq);
+  const cp = svgEl("clipPath", {id:clipId}, svgEl("defs", {}, svg));
+  svgEl("rect", {x:L, y:0, width:W - L - R, height:H}, cp);
+  const plot = svgEl("g", {"clip-path":`url(#${clipId})`});
+  // before this platform's first reading: shade the stretch and say so
+  const firstT = Math.min(...cs.map(x => t(x.c.pts[0].d)));
+  if (firstT > x0 + DAY / 2) {
+    const nd = document.createElement("div"); nd.className = "nodata";
+    const left = X(x0) / W * 100, width = (X(Math.min(firstT, x1)) - X(x0)) / W * 100;
+    nd.style.cssText = `left:${left}%;width:${width}%;top:${T / H * 150}px;height:${(H - B - T) / H * 150}px`;
+    const firstD = new Date(firstT).toISOString().slice(0, 10);
+    nd.title = "No data before " + fmtDate(firstD, true);
+    nd.textContent = width > 34 ? "No data before " + fmtDate(firstD) : width > 14 ? "No data" : "";
+    wrap.appendChild(nd);
+  }
   // recessive frame: baseline and a midline
   svgEl("line", {x1:L, x2:W - R, y1:H - B, y2:H - B, stroke:"#e3e3e3", "vector-effect":"non-scaling-stroke"}, svg);
   svgEl("line", {x1:L, x2:W - R, y1:(T + H - B) / 2, y2:(T + H - B) / 2, stroke:"var(--grid)", "vector-effect":"non-scaling-stroke"}, svg);
 
+  svg.appendChild(plot);
   const single = lines.length === 1;
   for (const l of lines) {
     if (!l.pts.length) continue;
     const color = single ? "var(--s1)" : COLOR[l.f];
     const pts = l.pts.map(q => [X(t(q.d)), Y(q.v)]);
     const dPath = pts.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join("");
-    if (single && pts.length > 1) svgEl("path", {d:dPath + `L${pts[pts.length-1][0].toFixed(1)} ${H - B}L${pts[0][0].toFixed(1)} ${H - B}Z`, fill:"var(--s1-soft)", stroke:"none"}, svg);
-    svgEl("path", {d:dPath, fill:"none", stroke:color, "stroke-width":2, "stroke-linejoin":"round", "stroke-linecap":"round", "vector-effect":"non-scaling-stroke"}, svg);
+    if (single && pts.length > 1) svgEl("path", {d:dPath + `L${pts[pts.length-1][0].toFixed(1)} ${H - B}L${pts[0][0].toFixed(1)} ${H - B}Z`, fill:"var(--s1-soft)", stroke:"none"}, plot);
+    svgEl("path", {d:dPath, fill:"none", stroke:color, "stroke-width":2, "stroke-linejoin":"round", "stroke-linecap":"round", "vector-effect":"non-scaling-stroke"}, plot);
     if (pts.length === 1) { const s = document.createElement("span"); s.className = "dot"; s.style.borderColor = color; s.style.background = color; s.dataset.x = pts[0][0] / W; s.style.top = (pts[0][1] / H * 150) + "px"; s.style.left = (pts[0][0] / W * 100) + "%"; wrap.appendChild(s); }
     // carried forward: last known value held flat to today, dashed
     const last = pts[pts.length - 1];
@@ -352,7 +381,9 @@ function chart(p, cs){
   }
 
   // hover: crosshair snaps to the nearest check-in; one tooltip lists every series
-  const dates = [...new Set(lines.flatMap(l => l.pts.map(q => q.d)))].sort();
+  const all = [...new Set(lines.flatMap(l => l.pts.map(q => q.d)))].sort();
+  const inRange = all.filter(d => t(d) >= x0);
+  const dates = inRange.length ? inRange : all.slice(-1);
   const cross = svgEl("line", {y1:T, y2:H - B, stroke:"#bdbdbd", "vector-effect":"non-scaling-stroke", visibility:"hidden"}, svg);
   const dots = lines.map(l => { const s = document.createElement("span"); s.className = "dot"; s.hidden = true; s.style.borderColor = single ? "var(--s1)" : COLOR[l.f]; wrap.appendChild(s); return s; });
   const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; wrap.appendChild(tip);
