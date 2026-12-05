@@ -15,7 +15,9 @@ Environment:
     YOUTUBE_API_KEY     YouTube Data API v3 key (falls back to the public channel page)
     PATREON_TOKEN       Patreon Creator Access Token (Patreon is skipped without it)
     TIKTOK_HANDLE       default letitbebreath
-    INSTAGRAM_HANDLE    default letitbe.breath
+    INSTAGRAM_HANDLE    default letitbe.breath (public page, usually blocked; used only without a token)
+    INSTAGRAM_TOKEN     Instagram API token (Instagram Login); renewed weekly into ig_token.enc.json
+    LIB_TOKEN_KEY       base64 32-byte key that encrypts ig_token.enc.json
     YOUTUBE_CHANNEL_ID  default UCiJKf434GcEIBywokF990rA
 
 Encrypted file format (read by letitbebreath/index.html):
@@ -24,6 +26,7 @@ AES-256-GCM over JSON {"updated","rows":[{date,tiktok,youtube,instagram,patreon,
 The salt stays the same between runs so a browser can keep its derived key; it only changes with the password.
 """
 import base64
+import hashlib
 import csv
 import datetime as dt
 import io
@@ -31,6 +34,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
@@ -110,7 +114,58 @@ def youtube():
     raise RuntimeError("no subscriber count on the channel page (set YOUTUBE_API_KEY)")
 
 
+# Instagram API with Instagram Login. Tokens last 60 days; the job renews weekly and keeps the current token
+# AES-GCM encrypted (key = LIB_TOKEN_KEY secret) in ig_token.enc.json next to the data file, because a workflow
+# cannot rewrite its own secrets. A new INSTAGRAM_TOKEN secret (different hash) replaces the stored one.
+TOKEN_PATH = None
+
+
+def load_ig_token():
+    seed = os.environ.get("INSTAGRAM_TOKEN")
+    key = os.environ.get("LIB_TOKEN_KEY")
+    seed_hash = hashlib.sha256(seed.encode()).hexdigest() if seed else None
+    if key and TOKEN_PATH and os.path.exists(TOKEN_PATH):
+        try:
+            b = json.load(open(TOKEN_PATH))
+            st = json.loads(AESGCM(base64.b64decode(key)).decrypt(base64.b64decode(b["iv"]), base64.b64decode(b["ct"]), None))
+            if not seed_hash or st.get("seed") == seed_hash:
+                return st
+        except Exception as e:
+            print(f"instagram token store unreadable ({type(e).__name__}); using INSTAGRAM_TOKEN")
+    return {"token": seed, "seed": seed_hash, "refreshed": None} if seed else None
+
+
+def save_ig_token(st):
+    key = os.environ.get("LIB_TOKEN_KEY")
+    if not (key and TOKEN_PATH):
+        return
+    iv = os.urandom(12)
+    ct = AESGCM(base64.b64decode(key)).encrypt(iv, json.dumps(st).encode(), None)
+    with open(TOKEN_PATH, "w") as f:
+        json.dump({"iv": b64(iv), "ct": b64(ct)}, f)
+
+
 def instagram():
+    st = load_ig_token()
+    if st:
+        now = dt.datetime.now(dt.timezone.utc)
+        last = dt.datetime.fromisoformat(st["refreshed"]) if st.get("refreshed") else None
+        if last is None or now - last > dt.timedelta(days=7):
+            try:
+                q = urllib.parse.urlencode({"grant_type": "ig_refresh_token", "access_token": st["token"]})
+                r = json.loads(get(f"https://graph.instagram.com/refresh_access_token?{q}"))
+                st = {**st, "token": r["access_token"], "refreshed": now.isoformat(timespec="seconds")}
+                print("instagram: token renewed")
+            except Exception as e:  # a token under 24 hours old cannot be renewed yet; try again next run
+                print(f"instagram: token not renewed ({type(e).__name__})")
+                if last is None:
+                    st = {**st, "refreshed": None}
+        save_ig_token(st)
+        q = urllib.parse.urlencode({"fields": "followers_count", "access_token": st["token"]})
+        try:
+            return {"instagram": int(json.loads(get(f"https://graph.instagram.com/me?{q}"))["followers_count"])}
+        except urllib.error.HTTPError as e:
+            raise RuntimeError(f"Instagram API HTTP {e.code} (token expired or revoked? set a new INSTAGRAM_TOKEN)") from None
     handle = os.environ.get("INSTAGRAM_HANDLE") or "letitbe.breath"
     html = get(f"https://www.instagram.com/{handle}/")
     m = re.search(r'content="([\d.,]+[KM]?) Followers', html)
@@ -193,6 +248,8 @@ def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     path = sys.argv[1]
+    global TOKEN_PATH
+    TOKEN_PATH = os.path.join(os.path.dirname(os.path.abspath(path)), "ig_token.enc.json")
     password = os.environ.get("LIB_PASSWORD")
     if not password:
         sys.exit("LIB_PASSWORD is not set")

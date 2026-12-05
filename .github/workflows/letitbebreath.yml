@@ -33,6 +33,8 @@ jobs:
           PATREON_TOKEN: ${{ secrets.PATREON_TOKEN }}
           TIKTOK_HANDLE: ${{ vars.TIKTOK_HANDLE }}
           INSTAGRAM_HANDLE: ${{ vars.INSTAGRAM_HANDLE }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          LIB_TOKEN_KEY: ${{ secrets.LIB_TOKEN_KEY }}
         # Prints only ok/failed per source, never the numbers: this repo's logs are public.
         run: python tools/letitbebreath.py audience-data/audience.enc.json
       - name: Push
@@ -40,7 +42,7 @@ jobs:
           cd audience-data
           git config user.name "letitbebreath-bot"
           git config user.email "letitbebreath-bot@users.noreply.github.com"
-          git add audience.enc.json
+          git add audience.enc.json $(ls ig_token.enc.json 2>/dev/null)
           git diff --cached --quiet && exit 0
           git commit -qm "audience $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q
