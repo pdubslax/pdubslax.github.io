@@ -418,7 +418,7 @@ def patreon_history(today):
 
     end = dt.date.fromisoformat(today)
     delta = {}  # day -> [paid, cents, free] changes taking effect that day
-    types, currencies = set(), set()
+    types, currencies, mismatch, first_paid = set(), set(), set(), {}
     first = end
     for m in members:
         a = m.get("attributes", {})
@@ -463,6 +463,13 @@ def patreon_history(today):
         # after a cancel, someone who is free today went back to free
         if free_now:
             steps = [(d, "free" if st == "gone" else st, c) for d, st, c in steps]
+        if paying_now and (steps[-1][1] != "paid" or steps[-1][2] != now_cents):
+            why = ("ends in a cancel" if steps[-1][1] == "gone" else "ends free") if steps[-1][1] != "paid" else "amount differs from today's pledge"
+            mismatch.add(why)
+            steps.append((steps[-1][0], "paid", now_cents))  # anchor on today's real pledge
+        for d, st, c in steps:
+            if st == "paid":
+                first_paid.setdefault(d.strftime("%Y-%m"), 0)
         prev = ("gone", 0)
         for d, st, c in steps:
             d = min(d, end)
@@ -478,7 +485,8 @@ def patreon_history(today):
             run[k] += v
         out[d.isoformat()] = {"patreon": run[0], "patreon_monthly": run[1], "patreon_free": run[2]}
         d += dt.timedelta(days=1)
-    notes = {"types": sorted(t for t in types if t), "currencies": sorted(currencies), "events": bool(events)}
+    notes = {"types": sorted(t for t in types if t), "currencies": sorted(currencies), "events": bool(events),
+             "mismatch": sorted(mismatch), "paid_months": sorted(first_paid)}
     return out, notes
 
 
@@ -640,6 +648,11 @@ def main():
                          if r["date"] < today and r.get(f) and r["date"] in hist]
                 vs_old = f"{sum(diffs) / len(diffs):+.0f}% on average, worst {max(diffs, key=abs):+.0f}% (over {len(diffs)} earlier points)" if diffs else "no earlier points to compare"
                 print(f"patreon rebuild: {f}: today {vs_live} vs live; {vs_old}")
+                pts = [f"{r['date']} {100 * (hist[r['date']][f] - r[f]) / r[f]:+.0f}%" for r in rows
+                       if r["date"] < today and r.get(f) and r["date"] in hist]
+                if pts:
+                    print(f"patreon rebuild: {f} at earlier points: {'; '.join(pts)}")
+            print(f"patreon rebuild: current patrons fixed up: {', '.join(notes['mismatch']) or 'none needed'}; months with paid activity: {', '.join(notes['paid_months'])}")
             if mode.startswith("write:"):
                 fields = [f for f in mode[6:].split(",") if f in ("patreon", "patreon_monthly", "patreon_free")]
                 n = 0
