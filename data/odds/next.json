@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-06T17:42:17+00:00",
+ "ts": "2026-12-06T18:03:07+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -1123,7 +1123,7 @@
    "leftScore": 0.0,
    "leftProj": 124.32,
    "rightScore": 0.0,
-   "rightProj": 134.77,
+   "rightProj": 134.76,
    "leftPct": 42,
    "leftRem": 9,
    "rightRem": 9,
@@ -1234,11 +1234,11 @@
      "player": "C. Williams",
      "pos": "QB",
      "slot": "QB",
-     "rem": 24.02,
+     "rem": 24.01,
      "state": "pending",
      "pts": 0.0,
-     "proj": 24.02,
-     "live": 24.02,
+     "proj": 24.01,
+     "live": 24.01,
      "game": "Sun 1:00 pm @ Mia"
     },
     {
