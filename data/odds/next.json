@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-06T17:21:59+00:00",
+ "ts": "2026-12-06T17:42:17+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -230,7 +230,7 @@
    "leftScore": 0.0,
    "leftProj": 98.4,
    "rightScore": 0.0,
-   "rightProj": 85.41,
+   "rightProj": 85.4,
    "leftPct": 64,
    "leftRem": 9,
    "rightRem": 8,
@@ -356,11 +356,11 @@
      "player": "C.J. Stroud",
      "pos": "QB",
      "slot": "QB",
-     "rem": 21.74,
+     "rem": 21.73,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.74,
-     "live": 21.74,
+     "proj": 21.73,
+     "live": 21.73,
      "game": "Sun 1:00 pm @ Was"
     },
     {
@@ -672,7 +672,7 @@
    "leftScore": 0.0,
    "leftProj": 81.96,
    "rightScore": 0.0,
-   "rightProj": 112.89,
+   "rightProj": 112.11,
    "leftPct": 22,
    "leftRem": 8,
    "rightRem": 9,
@@ -795,17 +795,6 @@
      "game": "Sun 1:00 pm vs KC"
     },
     {
-     "player": "T. Higgins",
-     "pos": "WR",
-     "slot": "W/R/T",
-     "rem": 14.37,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 14.37,
-     "live": 14.37,
-     "game": "Sun 1:00 pm vs KC"
-    },
-    {
      "player": "J. Coleman",
      "pos": "RB",
      "slot": "RB",
@@ -815,6 +804,17 @@
      "proj": 14.02,
      "live": 14.02,
      "game": "Sun 1:00 pm @ NYJ"
+    },
+    {
+     "player": "S. Barkley",
+     "pos": "RB",
+     "slot": "W/R/T",
+     "rem": 13.59,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 13.59,
+     "live": 13.59,
+     "game": "Sun 1:00 pm vs Ind"
     },
     {
      "player": "C. Olave",
@@ -891,7 +891,7 @@
    "right": "James Ray Ervin Yonts",
    "rightRec": "8-4",
    "leftScore": 0.0,
-   "leftProj": 103.55,
+   "leftProj": 103.54,
    "rightScore": 0.0,
    "rightProj": 75.74,
    "leftPct": 75,
@@ -960,11 +960,11 @@
      "player": "J. Daniels",
      "pos": "QB",
      "slot": "QB",
-     "rem": 22.97,
+     "rem": 22.96,
      "state": "pending",
      "pts": 0.0,
-     "proj": 22.97,
-     "live": 22.97,
+     "proj": 22.96,
+     "live": 22.96,
      "game": "Sun 1:00 pm vs Hou"
     },
     {
