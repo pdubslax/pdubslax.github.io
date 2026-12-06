@@ -736,6 +736,12 @@ def main():
     # It travels inside the encrypted file, so only someone who can unlock the page can use it.
     if os.environ.get("LIB_DISPATCH_TOKEN"):
         data["dispatch"] = os.environ["LIB_DISPATCH_TOKEN"].strip()
+        try:  # can the key see this workflow? (a read; it doesn't start anything)
+            get("https://api.github.com/repos/pdubslax/pdubslax.github.io/actions/workflows/letitbebreath.yml",
+                {"Authorization": f"Bearer {data['dispatch']}", "Accept": "application/vnd.github+json"})
+            print("refresh button: key included and GitHub accepts it")
+        except Exception as e:
+            print(f"refresh button: key included, but GitHub refused it ({type(e).__name__}: {str(e)[:60]})")
     else:
         data.pop("dispatch", None)
     data["rows"] = sorted(rows, key=lambda r: r["date"])
