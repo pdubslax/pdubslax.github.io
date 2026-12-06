@@ -373,6 +373,12 @@ const NS = "http://www.w3.org/2000/svg";
 let clipSeq = 0;
 function svgEl(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 
+// Instagram before its first live reading was rebuilt from insights: an estimate, drawn dashed
+function estimatedBefore(f){
+  if (f !== "instagram" || !data || !data.ig_backfilled) return null;
+  return new Intl.DateTimeFormat("en-CA", {timeZone:"America/Los_Angeles"}).format(new Date(data.ig_backfilled));
+}
+
 function chart(p, cs){
   const wrap = document.createElement("div"); wrap.className = "chart";
   const W = 420, H = 150, L = 4, R = p.fields.length > 1 ? 34 : 8, T = 10, B = 22;
@@ -416,7 +422,11 @@ function chart(p, cs){
     const pts = l.pts.map(q => [X(t(q.d)), Y(q.v)]);
     const dPath = pts.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join("");
     if (single && pts.length > 1) svgEl("path", {d:dPath + `L${pts[pts.length-1][0].toFixed(1)} ${H - B}L${pts[0][0].toFixed(1)} ${H - B}Z`, fill:"var(--s1-soft)", stroke:"none"}, plot);
-    svgEl("path", {d:dPath, fill:"none", stroke:color, "stroke-width":2, "stroke-linejoin":"round", "stroke-linecap":"round", "vector-effect":"non-scaling-stroke"}, plot);
+    const est = estimatedBefore(l.f);
+    const k = est ? l.pts.filter(q => q.d < est).length : 0; // points before the first live reading
+    const seg = a => a.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join("");
+    if (k) svgEl("path", {d:seg(pts.slice(0, Math.min(k + 1, pts.length))), fill:"none", stroke:color, "stroke-width":2, "stroke-dasharray":"4 4", opacity:.5, "stroke-linejoin":"round", "vector-effect":"non-scaling-stroke"}, plot);
+    if (k < pts.length) svgEl("path", {d:seg(pts.slice(k)), fill:"none", stroke:color, "stroke-width":2, "stroke-linejoin":"round", "stroke-linecap":"round", "vector-effect":"non-scaling-stroke"}, plot);
     if (pts.length === 1) { const s = document.createElement("span"); s.className = "dot"; s.style.borderColor = color; s.style.background = color; s.dataset.x = pts[0][0] / W; s.style.top = (pts[0][1] / H * 150) + "px"; s.style.left = (pts[0][0] / W * 100) + "%"; wrap.appendChild(s); }
     // carried forward: last known value held flat to today, dashed
     const last = pts[pts.length - 1];
@@ -464,6 +474,8 @@ function chart(p, cs){
       if (i) tip.append(" · ");
       if (!single) tip.append(p.labels[l.f] + " ");
       const bb = document.createElement("b"); bb.textContent = fmt(v); tip.appendChild(bb);
+      const est = estimatedBefore(l.f);
+      if (est && best < est) { const e = document.createElement("span"); e.className = "k"; e.textContent = " estimated"; tip.appendChild(e); }
     });
     tip.hidden = false;
     const left = cx / W * r.width;
