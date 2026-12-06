@@ -7,7 +7,7 @@ on:
         required: false
         default: ''
       ig_rebuild:
-        description: 'Instagram history rebuild now: blank or now'
+        description: 'Instagram: blank, now (rebuild history) or compare (log last week)'
         required: false
         default: ''
   schedule:

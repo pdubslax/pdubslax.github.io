@@ -309,6 +309,35 @@ def ig_rebuild(token, ig_id, anchor_day, anchor_value, anchor_at, oldest, today)
     return totals
 
 
+def ig_compare(token, ig_id, total_now, today):
+    """Diagnostic for the last week, as a share of today's followers: follows minus unfollows, follows alone,
+    and the separate follower_count metric (new followers per day). Percentages only."""
+    def midnight(d):
+        return int(dt.datetime(d.year, d.month, d.day, tzinfo=PT).timestamp())
+    end = dt.date.fromisoformat(today)
+    days = [end - dt.timedelta(days=k) for k in range(7, -1, -1)]
+    fc = {}
+    try:
+        q = {"metric": "follower_count", "period": "day", "since": midnight(days[0]), "until": midnight(end), "access_token": token}
+        for v in json.loads(get(f"{FB}/{ig_id}/insights?" + urllib.parse.urlencode(q)))["data"][0]["values"]:
+            e = dt.datetime.fromisoformat(v["end_time"].replace("+0000", "+00:00")).astimezone(PT)
+            fc[(e - dt.timedelta(minutes=1)).date()] = v["value"]
+    except Exception as e:
+        print(f"instagram compare: follower_count unavailable ({meta_err(e) if isinstance(e, urllib.error.HTTPError) else type(e).__name__})")
+    pct = lambda n: f"{100 * n / total_now:+.1f}%" if n is not None else "-"
+    for d in days:
+        q = {"metric": "follows_and_unfollows", "period": "day", "metric_type": "total_value", "breakdown": "follow_type",
+             "since": midnight(d), "until": midnight(d + dt.timedelta(days=1)), "access_token": token}
+        try:
+            data = json.loads(get(f"{FB}/{ig_id}/insights?" + urllib.parse.urlencode(q)))["data"]
+            res = {r["dimension_values"][0]: r["value"] for b in data[0]["total_value"].get("breakdowns", []) for r in b.get("results", [])}
+            f, u = res.get("FOLLOWER", 0), res.get("NON_FOLLOWER", 0)
+        except Exception:
+            f = u = None
+        print(f"instagram compare {d.isoformat()[5:]}: follows-unfollows {pct(None if f is None else f - u)}, "
+              f"follows {pct(f)}, follower_count {pct(fc.get(d))}")
+
+
 def ig_profile(r, handle):
     u = r.get("username") or handle
     PROFILE["instagram"] = {"handle": "@" + u, "url": f"https://www.instagram.com/{u}/", "avatar_src": r.get("profile_picture_url")}
@@ -671,6 +700,8 @@ def main():
     # The first backfill above started from "now" as if it were the end of yesterday, and insights can lag by
     # up to 48 hours, so it ran high. Once, three days after the first live reading, rebuild it carefully.
     forced = (os.environ.get("IG_REBUILD") or "").strip() == "now"  # manual run; the automatic one still follows
+    if (os.environ.get("IG_REBUILD") or "").strip() == "compare" and st and st.get("ig_id") and "instagram" in got:
+        ig_compare(st["token"], st["ig_id"], got["instagram"], today)
     if st and st.get("ig_id") and data.get("ig_backfilled") and (forced or not data.get("ig_rebuilt")):
         first_live = dt.datetime.fromisoformat(data["ig_backfilled"]).astimezone(PT).date()
         arow = next((r for r in rows if r["date"] == first_live.isoformat()), None)
