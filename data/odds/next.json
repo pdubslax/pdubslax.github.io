@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-06T00:42:31+00:00",
+ "ts": "2026-12-06T01:02:49+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -13,8 +13,8 @@
    "leftScore": 0.0,
    "leftProj": 111.06,
    "rightScore": 0.0,
-   "rightProj": 117.49,
-   "leftPct": 45,
+   "rightProj": 113.85,
+   "leftPct": 48,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -121,15 +121,15 @@
    ],
    "rightActive": [
     {
-     "player": "J. Goff",
+     "player": "B. Purdy",
      "pos": "QB",
      "slot": "QB",
-     "rem": 25.94,
+     "rem": 22.3,
      "state": "pending",
      "pts": 0.0,
-     "proj": 25.94,
-     "live": 25.94,
-     "game": "Sun 1:00 pm vs Ten"
+     "proj": 22.3,
+     "live": 22.3,
+     "game": "Sun 4:25 pm vs LAR"
     },
     {
      "player": "K. Walker III",
@@ -449,7 +449,7 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 121.49,
+   "leftProj": 121.47,
    "rightScore": 0.0,
    "rightProj": 107.4,
    "leftPct": 62,
@@ -476,11 +476,11 @@
      "player": "J. Gibbs",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 30.64,
+     "rem": 30.62,
      "state": "pending",
      "pts": 0.0,
-     "proj": 30.64,
-     "live": 30.64,
+     "proj": 30.62,
+     "live": 30.62,
      "game": "Sun 1:00 pm vs Ten"
     },
     {
@@ -1123,7 +1123,7 @@
    "leftScore": 0.0,
    "leftProj": 123.59,
    "rightScore": 0.0,
-   "rightProj": 134.42,
+   "rightProj": 134.41,
    "leftPct": 42,
    "leftRem": 9,
    "rightRem": 9,
@@ -1155,11 +1155,11 @@
      "player": "J. Jefferson",
      "pos": "WR",
      "slot": "WR",
-     "rem": 15.97,
+     "rem": 15.98,
      "state": "pending",
      "pts": 0.0,
-     "proj": 15.97,
-     "live": 15.97,
+     "proj": 15.98,
+     "live": 15.98,
      "game": "Thu 8:15 pm @ NE"
     },
     {
@@ -1177,11 +1177,11 @@
      "player": "J. Williams",
      "pos": "WR",
      "slot": "WR",
-     "rem": 14.21,
+     "rem": 14.2,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.21,
-     "live": 14.21,
+     "proj": 14.2,
+     "live": 14.2,
      "game": "Sun 1:00 pm vs Ten"
     },
     {
@@ -1245,11 +1245,11 @@
      "player": "A. St. Brown",
      "pos": "WR",
      "slot": "WR",
-     "rem": 21.4,
+     "rem": 21.39,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.4,
-     "live": 21.4,
+     "proj": 21.39,
+     "live": 21.39,
      "game": "Sun 1:00 pm vs Ten"
     },
     {
