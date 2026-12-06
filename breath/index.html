@@ -72,6 +72,7 @@ a.who:hover .handle{text-decoration:underline;text-underline-offset:2px}
 .metric.small .num{font-size:17px;letter-spacing:0}
 .metric.small .unit{font-size:14px}
 .metric.money .num{color:var(--money);font-size:36px}
+.metric.money .per{color:var(--money);font-size:20px;font-weight:600;margin-left:-5px}  /* undo the item gap: "$96.25/month" reads as one */
 .metric .sep{color:var(--faint)}
 .trend.up{color:var(--up)} .trend.down{color:var(--down)} .trend.flat{color:var(--faint);font-weight:500}
 .caption{font-size:12px;color:var(--faint);margin-top:4px;min-height:14px}
@@ -138,7 +139,7 @@ const PLATFORMS = [
   {id:"youtube", name:"YouTube", fields:["youtube"], rows:[[{f:"youtube", unit:"subscribers"}], [{f:"youtube_views", unit:"total views"}]]},
   {id:"instagram", name:"Instagram", fields:["instagram"], rows:[[{f:"instagram", unit:"followers"}]]},
   {id:"patreon", name:"Patreon", fields:["patreon","patreon_free"], labels:{patreon:"Paid", patreon_free:"Free"},
-   rows:[[{f:"patreon_monthly", unit:"a month", money:true}], [{f:"patreon", unit:"paid"}, {f:"patreon_free", unit:"free"}]]},
+   rows:[[{f:"patreon_monthly", unit:"/month", money:true}], [{f:"patreon", unit:"paid"}, {f:"patreon_free", unit:"free"}]]},
 ];
 const LABEL = {tiktok:"TikTok", youtube:"YouTube", instagram:"Instagram", patreon:"Patreon paid", patreon_free:"Patreon free"};
 const COLOR = {patreon:"var(--s1)", patreon_free:"var(--s2)"};
@@ -302,7 +303,8 @@ function card(p){
       const unit = document.createElement("span"); unit.className = "unit"; unit.textContent = m.unit;
       const tr = trendText(c, m.money), tEl = document.createElement("span"); tEl.className = "trend " + tr.cls; tEl.textContent = tr.text;
       if (c.b.d !== ref.d && c.b !== c.last) { const sm = document.createElement("small"); sm.textContent = " since " + sinceText(c.b); tEl.appendChild(sm); }
-      item.append(num, " ", unit, " ", tEl);
+      if (m.money) { unit.className = "unit per"; item.append(num, unit, " ", tEl); }  // "$96.25/month", no gap
+      else item.append(num, " ", unit, " ", tEl);
       line.appendChild(item);
     });
     if (line.childNodes.length) el.appendChild(line);
