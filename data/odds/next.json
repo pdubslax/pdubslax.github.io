@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-06T17:01:41+00:00",
+ "ts": "2026-12-06T17:21:59+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -67,11 +67,11 @@
      "player": "T. Etienne Jr.",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 12.02,
+     "rem": 12.04,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.02,
-     "live": 12.02,
+     "proj": 12.04,
+     "live": 12.04,
      "game": "Sun 1:00 pm @ Car"
     },
     {
@@ -449,10 +449,10 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 121.94,
+   "leftProj": 124.15,
    "rightScore": 0.0,
    "rightProj": 107.7,
-   "leftPct": 62,
+   "leftPct": 63,
    "leftRem": 8,
    "rightRem": 9,
    "shotgun": [
@@ -506,6 +506,17 @@
      "game": "Sun 1:00 pm @ Mia"
     },
     {
+     "player": "T. McMillan",
+     "pos": "WR",
+     "slot": "WR",
+     "rem": 14.16,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 14.16,
+     "live": 14.16,
+     "game": "Sun 1:00 pm vs NO"
+    },
+    {
      "player": "M. Evans",
      "pos": "WR",
      "slot": "WR",
@@ -526,17 +537,6 @@
      "proj": 12.89,
      "live": 12.89,
      "game": "Sun 4:25 pm @ SF"
-    },
-    {
-     "player": "S. Diggs",
-     "pos": "WR",
-     "slot": "WR",
-     "rem": 11.95,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 11.95,
-     "live": 11.95,
-     "game": "Sun 1:00 pm vs Hou"
     },
     {
      "player": "W. Reichard",
