@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-06T01:23:09+00:00",
+ "ts": "2026-12-06T01:43:27+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -11,7 +11,7 @@
    "right": "Alex Michael Bagels",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 111.06,
+   "leftProj": 111.13,
    "rightScore": 0.0,
    "rightProj": 113.85,
    "leftPct": 48,
@@ -34,12 +34,12 @@
      "player": "K. Cousins",
      "pos": "QB",
      "slot": "QB",
-     "rem": 17.98,
+     "rem": 18.05,
      "state": "pending",
      "pts": 0.0,
-     "proj": 17.98,
-     "live": 17.98,
-     "game": "Thu 8:15 pm @ NE"
+     "proj": 18.05,
+     "live": 18.05,
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "M. Golden",
@@ -228,10 +228,10 @@
    "right": "Chubb will Rise Again",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 98.16,
+   "leftProj": 98.21,
    "rightScore": 0.0,
    "rightProj": 85.25,
-   "leftPct": 63,
+   "leftPct": 64,
    "leftRem": 9,
    "rightRem": 8,
    "shotgun": [
@@ -288,12 +288,12 @@
      "player": "J. Mason",
      "pos": "RB",
      "slot": "RB",
-     "rem": 10.27,
+     "rem": 10.32,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.27,
-     "live": 10.27,
-     "game": "Thu 8:15 pm @ NE"
+     "proj": 10.32,
+     "live": 10.32,
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "J. Waddle",
@@ -449,9 +449,9 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 121.47,
+   "leftProj": 121.52,
    "rightScore": 0.0,
-   "rightProj": 107.4,
+   "rightProj": 107.44,
    "leftPct": 62,
    "leftRem": 8,
    "rightRem": 9,
@@ -542,12 +542,12 @@
      "player": "W. Reichard",
      "pos": "K",
      "slot": "K",
-     "rem": 9.63,
+     "rem": 9.68,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.63,
-     "live": 9.63,
-     "game": "Thu 8:15 pm @ NE"
+     "proj": 9.68,
+     "live": 9.68,
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "Packers",
@@ -610,12 +610,12 @@
      "player": "A. Jones Sr.",
      "pos": "RB",
      "slot": "RB",
-     "rem": 9.85,
+     "rem": 9.89,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.85,
-     "live": 9.85,
-     "game": "Thu 8:15 pm @ NE"
+     "proj": 9.89,
+     "live": 9.89,
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "E. Pineiro",
@@ -670,7 +670,7 @@
    "right": "Alex Michael Pagels",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 81.39,
+   "leftProj": 81.44,
    "rightScore": 0.0,
    "rightProj": 111.88,
    "leftPct": 22,
@@ -730,12 +730,12 @@
      "player": "Vikings",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 10.22,
+     "rem": 10.27,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.22,
-     "live": 10.22,
-     "game": "Thu 8:15 pm @ NE"
+     "proj": 10.27,
+     "live": 10.27,
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "T. Kraft",
@@ -1121,9 +1121,9 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 123.59,
+   "leftProj": 123.52,
    "rightScore": 0.0,
-   "rightProj": 134.41,
+   "rightProj": 134.42,
    "leftPct": 42,
    "leftRem": 9,
    "rightRem": 9,
@@ -1155,23 +1155,23 @@
      "player": "J. Jefferson",
      "pos": "WR",
      "slot": "WR",
-     "rem": 15.98,
+     "rem": 16.0,
      "state": "pending",
      "pts": 0.0,
-     "proj": 15.98,
-     "live": 15.98,
-     "game": "Thu 8:15 pm @ NE"
+     "proj": 16.0,
+     "live": 16.0,
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "R. Stevenson",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 14.97,
+     "rem": 14.88,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.97,
-     "live": 14.97,
-     "game": "Thu 8:15 pm vs Min"
+     "proj": 14.88,
+     "live": 14.88,
+     "game": "Thu 8:15 pm vs Min"
     },
     {
      "player": "J. Williams",
@@ -1300,12 +1300,12 @@
      "player": "T.J. Hockenson",
      "pos": "TE",
      "slot": "TE",
-     "rem": 10.0,
+     "rem": 10.01,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.0,
-     "live": 10.0,
-     "game": "Thu 8:15 pm @ NE"
+     "proj": 10.01,
+     "live": 10.01,
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "W. Lutz",
