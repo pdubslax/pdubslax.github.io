@@ -52,6 +52,10 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 .ranges button{white-space:nowrap}
 @media (max-width:420px){.ranges{width:100%;justify-content:space-between}.ranges button{padding:7px 8px;font-size:12.5px}}
 .ranges button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.status{margin:8px 0 0;font-size:13px;color:var(--faint);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.status button{font:inherit;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.status .busy{color:var(--muted)}
+.status .err{color:var(--down)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
 @media (max-width:700px){.grid{grid-template-columns:1fr}}
 .card{border:1px solid var(--line);border-radius:14px;padding:16px 18px 12px;background:var(--card);position:relative;display:flex;flex-direction:column}
@@ -112,6 +116,7 @@ footer button{font:inherit;color:var(--muted);background:none;border:0;padding:0
       <div>
         <p class="eyebrow">Let It Be Breath</p>
         <h1>Rachael's Social Media</h1>
+        <p class="status"><span id="updated"></span><button id="refresh" type="button" hidden>Refresh now</button></p>
       </div>
       <div class="ranges" role="group" aria-label="Time range">
         <button data-range="7" aria-pressed="false">7 days</button>
@@ -123,7 +128,6 @@ footer button{font:inherit;color:var(--muted);background:none;border:0;padding:0
     </header>
     <div class="grid" id="grid"></div>
     <footer>
-      <span id="updated"></span>
       <span><button id="copylink" type="button">Copy private link</button> · <button id="forget" type="button">Lock this device</button></span>
     </footer>
   </section>
@@ -132,6 +136,7 @@ footer button{font:inherit;color:var(--muted);background:none;border:0;padding:0
 <script>
 "use strict";
 const DATA_URL = "https://raw.githubusercontent.com/pdubslax/pdubslax.github.io/audience-data/audience.enc.json";
+const REPO = "pdubslax/pdubslax.github.io";
 const STORE = "letitbebreath.key";
 const RANGE_STORE = "letitbebreath.range";
 const PLATFORMS = [
@@ -144,6 +149,7 @@ const PLATFORMS = [
 const LABEL = {tiktok:"TikTok", youtube:"YouTube", instagram:"Instagram", patreon:"Patreon paid", patreon_free:"Patreon free"};
 const COLOR = {patreon:"var(--s1)", patreon_free:"var(--s2)"};
 
+let KEY = null, refreshing = false, refreshNote = null;  // refreshNote: {cls, text} shown after the "Updated" time
 let blob = null, data = null, range = localStorage.getItem(RANGE_STORE) || "90";
 
 // ---------- crypto ----------
@@ -157,6 +163,7 @@ async function deriveRaw(pw, saltB64, iter){
 async function openWith(raw){
   const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
   const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64d(blob.iv)}, key, b64d(blob.ct));
+  KEY = raw;
   return JSON.parse(new TextDecoder().decode(pt));
 }
 function saveKey(raw){ localStorage.setItem(STORE, JSON.stringify({salt:blob.salt, k:b64e(raw)})); }
@@ -255,9 +262,47 @@ function showDash(){
   }
   const grid = document.getElementById("grid"); grid.textContent = "";
   for (const p of PLATFORMS) grid.appendChild(card(p));
-  const up = data.updated ? new Date(data.updated) : null;
-  document.getElementById("updated").textContent = up ? "Updated " + up.toLocaleString("en-US", {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}) + " · checked twice a day" : "";
+  renderStatus();
 }
+function renderStatus(){
+  const up = data.updated ? new Date(data.updated) : null, el = document.getElementById("updated");
+  el.textContent = up ? "Updated " + up.toLocaleString("en-US", {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}) : "";
+  const note = refreshing ? {cls:"busy", text:"Checking all four now… about a minute"} : refreshNote;
+  if (note) { const s = document.createElement("span"); s.className = note.cls; s.textContent = " · " + note.text; el.appendChild(s); }
+  document.getElementById("refresh").hidden = refreshing || !data.dispatch;
+}
+
+// ---------- refresh now: start the job on GitHub, then wait for the new file ----------
+function gh(path, opts = {}){
+  return fetch("https://api.github.com/repos/" + REPO + path,
+    {cache:"no-store", ...opts, headers:{Authorization:"Bearer " + data.dispatch, Accept:"application/vnd.github+json", ...(opts.headers || {})}});
+}
+async function refreshNow(){
+  if (refreshing || !data.dispatch) return;
+  refreshing = true; refreshNote = null; renderStatus();
+  const was = data.updated, startedAt = Date.now();
+  try {
+    const r = await gh("/actions/workflows/letitbebreath.yml/dispatches", {method:"POST", body:JSON.stringify({ref:"master"})});
+    if (r.status !== 204) throw new Error("GitHub said " + r.status);
+    while (Date.now() - startedAt < 5 * 60 * 1000) {
+      await new Promise(res => setTimeout(res, 8000));
+      const f = await gh("/contents/audience.enc.json?ref=audience-data", {headers:{Accept:"application/vnd.github.raw+json"}});
+      if (!f.ok) continue;
+      const b = await f.json();
+      if (b.salt !== blob.salt) continue;
+      const prev = blob; blob = b;
+      let d; try { d = await openWith(KEY); } catch { blob = prev; continue; }
+      if (d.updated !== was) { data = d; refreshing = false; refreshNote = null; showDash(); return; }
+      blob = prev;
+    }
+    throw new Error("it's taking longer than usual");
+  } catch (e) {
+    refreshing = false;
+    refreshNote = {cls:"err", text:"Couldn't refresh (" + e.message + "). Try again in a few minutes."};
+    renderStatus();
+  }
+}
+document.getElementById("refresh").addEventListener("click", refreshNow);
 
 function trendText(c, money){
   const {diff, pct} = c, f = money ? n => "$" + (n / 100).toLocaleString("en-US", {maximumFractionDigits:2}) : fmt;

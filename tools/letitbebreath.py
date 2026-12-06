@@ -275,6 +275,37 @@ def ig_backfill(token, ig_id, total_now, today):
     return totals
 
 
+def ig_rebuild(token, ig_id, anchor_day, anchor_value, anchor_at, oldest):
+    """Second, careful Instagram backfill, run once insights have caught up (they can lag up to 48 hours).
+    Starts from the last live reading on anchor_day (taken at anchor_at) and walks back one day at a time:
+    end of day d-1 = end of day d minus that day's follows minus unfollows. For the anchor day itself only the
+    share of the day before the reading counts. Returns ({date: total}, how far back it got)."""
+    def midnight(d):
+        return int(dt.datetime(d.year, d.month, d.day, tzinfo=PT).timestamp())
+
+    def net(d):
+        q = {"metric": "follows_and_unfollows", "period": "day", "metric_type": "total_value", "breakdown": "follow_type",
+             "since": midnight(d), "until": midnight(d + dt.timedelta(days=1)), "access_token": token}
+        data = json.loads(get(f"{FB}/{ig_id}/insights?" + urllib.parse.urlencode(q)))["data"]
+        res = {r["dimension_values"][0]: r["value"] for b in data[0]["total_value"].get("breakdowns", []) for r in b.get("results", [])}
+        return res.get("FOLLOWER", 0) - res.get("NON_FOLLOWER", 0)
+
+    a = dt.date.fromisoformat(anchor_day)
+    start = midnight(a)
+    frac = min(max((dt.datetime.fromisoformat(anchor_at).timestamp() - start) / 86400, 0), 1) if anchor_at else 2 / 3
+    running = anchor_value - round(net(a) * frac)
+    totals, d = {}, a - dt.timedelta(days=1)
+    stop = dt.date.fromisoformat(oldest)
+    while d >= stop:
+        totals[d.isoformat()] = running
+        try:
+            running -= net(d)
+        except Exception:
+            break  # insights don't reach further back; the caller shifts older days by the same amount
+        d -= dt.timedelta(days=1)
+    return totals
+
+
 def ig_profile(r, handle):
     u = r.get("username") or handle
     PROFILE["instagram"] = {"handle": "@" + u, "url": f"https://www.instagram.com/{u}/", "avatar_src": r.get("profile_picture_url")}
@@ -619,6 +650,8 @@ def main():
             row = {"date": today}
             rows.append(row)
         row.update(got)
+        if "instagram" in got:
+            row["instagram_at"] = now.isoformat(timespec="seconds")  # when the day's reading was taken, for ig_rebuild
     # One-time Instagram backfill once the token has insights access; retried each run until it works.
     st = load_ig_token() if "instagram" in got else None
     if st and st.get("ig_id") and st["token"].startswith("EAA") and not data.get("ig_backfilled"):
@@ -632,6 +665,29 @@ def main():
             data["ig_backfilled"] = now.isoformat(timespec="seconds")
         except Exception as e:
             print(f"instagram backfill: not yet ({meta_err(e) if isinstance(e, urllib.error.HTTPError) else type(e).__name__})")
+    # The first backfill above started from "now" as if it were the end of yesterday, and insights can lag by
+    # up to 48 hours, so it ran high. Once, three days after the first live reading, rebuild it carefully.
+    if st and st.get("ig_id") and data.get("ig_backfilled") and not data.get("ig_rebuilt"):
+        first_live = dt.datetime.fromisoformat(data["ig_backfilled"]).astimezone(PT).date()
+        arow = next((r for r in rows if r["date"] == first_live.isoformat()), None)
+        if arow and arow.get("instagram") and dt.date.fromisoformat(today) >= first_live + dt.timedelta(days=3):
+            try:
+                before = {r["date"]: r["instagram"] for r in rows if r["date"] < first_live.isoformat() and r.get("instagram") is not None}
+                new = ig_rebuild(st["token"], st["ig_id"], first_live.isoformat(), arow["instagram"], arow.get("instagram_at"), min(before))
+                if not new:
+                    raise RuntimeError("no days rebuilt")
+                shift = new[min(new)] - before.get(min(new), new[min(new)])  # for days older than insights reach
+                moved = []
+                for r in rows:
+                    if r["date"] in before:
+                        v = new.get(r["date"], before[r["date"]] + shift)
+                        moved.append(100 * (v - before[r["date"]]) / before[r["date"]])
+                        r["instagram"] = v
+                data["ig_rebuilt"] = now.isoformat(timespec="seconds")
+                print(f"instagram rebuild: {len(new)} days from insights, {len(before) - len(new)} older days shifted; "
+                      f"history moved {sum(moved) / len(moved):+.1f}% on average (from {min(moved):+.1f}% to {max(moved):+.1f}%)")
+            except Exception as e:
+                print(f"instagram rebuild: not yet ({meta_err(e) if isinstance(e, urllib.error.HTTPError) else type(e).__name__})")
     # Patreon history rebuild, on request: PATREON_REBUILD=check logs how it compares (percentages only);
     # write:<fields> overwrites those fields on every day before today. Workflow input on a manual run.
     mode = (os.environ.get("PATREON_REBUILD") or "").strip()
@@ -676,6 +732,12 @@ def main():
                 print(f"patreon rebuild: wrote {', '.join(fields)} for {n} days")
         except Exception as e:
             print(f"patreon rebuild: failed ({type(e).__name__}: {str(e)[:120]})")
+    # The page's Refresh button starts this job with a GitHub key that can only run Actions on this repo.
+    # It travels inside the encrypted file, so only someone who can unlock the page can use it.
+    if os.environ.get("LIB_DISPATCH_TOKEN"):
+        data["dispatch"] = os.environ["LIB_DISPATCH_TOKEN"].strip()
+    else:
+        data.pop("dispatch", None)
     data["rows"] = sorted(rows, key=lambda r: r["date"])
     data["updated"] = now.isoformat(timespec="seconds")
 

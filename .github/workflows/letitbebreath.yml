@@ -43,6 +43,7 @@ jobs:
           LIB_TOKEN_KEY: ${{ secrets.LIB_TOKEN_KEY }}
           INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID }}
           PATREON_REBUILD: ${{ inputs.patreon_rebuild }}
+          LIB_DISPATCH_TOKEN: ${{ secrets.LIB_DISPATCH_TOKEN }}
         # Prints only ok/failed per source, never the numbers: this repo's logs are public.
         run: python tools/letitbebreath.py audience-data/audience.enc.json
       - name: Push
