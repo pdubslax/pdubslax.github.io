@@ -275,7 +275,7 @@ def ig_backfill(token, ig_id, total_now, today):
     return totals
 
 
-def ig_rebuild(token, ig_id, anchor_day, anchor_value, anchor_at, oldest):
+def ig_rebuild(token, ig_id, anchor_day, anchor_value, anchor_at, oldest, today):
     """Second, careful Instagram backfill, run once insights have caught up (they can lag up to 48 hours).
     Starts from the last live reading on anchor_day (taken at anchor_at) and walks back one day at a time:
     end of day d-1 = end of day d minus that day's follows minus unfollows. For the anchor day itself only the
@@ -292,7 +292,10 @@ def ig_rebuild(token, ig_id, anchor_day, anchor_value, anchor_at, oldest):
 
     a = dt.date.fromisoformat(anchor_day)
     start = midnight(a)
-    frac = min(max((dt.datetime.fromisoformat(anchor_at).timestamp() - start) / 86400, 0), 1) if anchor_at else 2 / 3
+    if anchor_day == today:
+        frac = 1  # the day isn't over: insights only hold its follows so far
+    else:
+        frac = min(max((dt.datetime.fromisoformat(anchor_at).timestamp() - start) / 86400, 0), 1) if anchor_at else 2 / 3
     running = anchor_value - round(net(a) * frac)
     totals, d = {}, a - dt.timedelta(days=1)
     stop = dt.date.fromisoformat(oldest)
@@ -667,13 +670,14 @@ def main():
             print(f"instagram backfill: not yet ({meta_err(e) if isinstance(e, urllib.error.HTTPError) else type(e).__name__})")
     # The first backfill above started from "now" as if it were the end of yesterday, and insights can lag by
     # up to 48 hours, so it ran high. Once, three days after the first live reading, rebuild it carefully.
-    if st and st.get("ig_id") and data.get("ig_backfilled") and not data.get("ig_rebuilt"):
+    forced = (os.environ.get("IG_REBUILD") or "").strip() == "now"  # manual run; the automatic one still follows
+    if st and st.get("ig_id") and data.get("ig_backfilled") and (forced or not data.get("ig_rebuilt")):
         first_live = dt.datetime.fromisoformat(data["ig_backfilled"]).astimezone(PT).date()
         arow = next((r for r in rows if r["date"] == first_live.isoformat()), None)
-        if arow and arow.get("instagram") and dt.date.fromisoformat(today) >= first_live + dt.timedelta(days=3):
+        if arow and arow.get("instagram") and (forced or dt.date.fromisoformat(today) >= first_live + dt.timedelta(days=3)):
             try:
                 before = {r["date"]: r["instagram"] for r in rows if r["date"] < first_live.isoformat() and r.get("instagram") is not None}
-                new = ig_rebuild(st["token"], st["ig_id"], first_live.isoformat(), arow["instagram"], arow.get("instagram_at"), min(before))
+                new = ig_rebuild(st["token"], st["ig_id"], first_live.isoformat(), arow["instagram"], arow.get("instagram_at"), min(before), today)
                 if not new:
                     raise RuntimeError("no days rebuilt")
                 shift = new[min(new)] - before.get(min(new), new[min(new)])  # for days older than insights reach
@@ -683,7 +687,10 @@ def main():
                         v = new.get(r["date"], before[r["date"]] + shift)
                         moved.append(100 * (v - before[r["date"]]) / before[r["date"]])
                         r["instagram"] = v
-                data["ig_rebuilt"] = now.isoformat(timespec="seconds")
+                if not forced:
+                    data["ig_rebuilt"] = now.isoformat(timespec="seconds")
+                recent = [f"{r['date'][5:]} {100 * (r['instagram'] - before[r['date']]) / before[r['date']]:+.1f}%" for r in rows if r["date"] in before][-4:]
+                print(f"instagram rebuild{' (manual)' if forced else ''}: last days moved {', '.join(recent)}")
                 print(f"instagram rebuild: {len(new)} days from insights, {len(before) - len(new)} older days shifted; "
                       f"history moved {sum(moved) / len(moved):+.1f}% on average (from {min(moved):+.1f}% to {max(moved):+.1f}%)")
             except Exception as e:
