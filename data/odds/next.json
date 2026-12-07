@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-07T17:54:04+00:00",
+ "ts": "2026-12-07T18:14:20+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -13,7 +13,7 @@
    "leftScore": 0.0,
    "leftProj": 111.65,
    "rightScore": 0.0,
-   "rightProj": 114.24,
+   "rightProj": 114.17,
    "leftPct": 48,
    "leftRem": 9,
    "rightRem": 9,
@@ -97,7 +97,7 @@
      "game": "Sun 4:25 pm vs NYG"
     },
     {
-     "player": "Houston",
+     "player": "Texans",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.67,
@@ -201,15 +201,15 @@
      "player": "K. Pitts Sr.",
      "pos": "TE",
      "slot": "TE",
-     "rem": 6.66,
+     "rem": 6.59,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.66,
-     "live": 6.66,
+     "proj": 6.59,
+     "live": 6.59,
      "game": "Sun 1:00 pm @ Cle"
     },
     {
-     "player": "K. City",
+     "player": "Chiefs",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.23,
@@ -340,7 +340,7 @@
      "game": "Sun 4:25 pm @ Sea"
     },
     {
-     "player": "Cincinnati",
+     "player": "Bengals",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.51,
@@ -397,7 +397,7 @@
      "game": "Sun 1:00 pm @ Mia"
     },
     {
-     "player": "Detroit",
+     "player": "Lions",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 8.07,
@@ -449,7 +449,7 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 132.95,
+   "leftProj": 132.94,
    "rightScore": 0.0,
    "rightProj": 107.51,
    "leftPct": 70,
@@ -538,11 +538,11 @@
      "player": "H. Fannin Jr.",
      "pos": "TE",
      "slot": "TE",
-     "rem": 9.31,
+     "rem": 9.3,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.31,
-     "live": 9.31,
+     "proj": 9.3,
+     "live": 9.3,
      "game": "Sun 1:00 pm vs Atl"
     },
     {
@@ -887,9 +887,9 @@
    "right": "James Ray Ervin Yonts",
    "rightRec": "8-4",
    "leftScore": 0.0,
-   "leftProj": 102.16,
+   "leftProj": 101.98,
    "rightScore": 0.0,
-   "rightProj": 108.86,
+   "rightProj": 108.74,
    "leftPct": 44,
    "leftRem": 8,
    "rightRem": 8,
@@ -939,11 +939,11 @@
      "player": "B. Robinson",
      "pos": "RB",
      "slot": "RB",
-     "rem": 19.94,
+     "rem": 19.76,
      "state": "pending",
      "pts": 0.0,
-     "proj": 19.94,
-     "live": 19.94,
+     "proj": 19.76,
+     "live": 19.76,
      "game": "Sun 1:00 pm @ Cle"
     },
     {
@@ -1051,11 +1051,11 @@
      "player": "D. London",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.15,
+     "rem": 13.03,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.15,
-     "live": 13.15,
+     "proj": 13.03,
+     "live": 13.03,
      "game": "Sun 1:00 pm @ Cle"
     },
     {
