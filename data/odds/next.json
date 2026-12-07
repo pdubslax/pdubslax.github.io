@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-07T19:15:14+00:00",
+ "ts": "2026-12-07T19:35:30+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -1111,7 +1111,7 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 123.78,
+   "leftProj": 123.79,
    "rightScore": 0.0,
    "rightProj": 134.32,
    "leftPct": 42,
@@ -1156,11 +1156,11 @@
      "player": "R. Stevenson",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 15.0,
+     "rem": 15.01,
      "state": "pending",
      "pts": 0.0,
-     "proj": 15.0,
-     "live": 15.0,
+     "proj": 15.01,
+     "live": 15.01,
      "game": "Thu 8:15 pm vs Min"
     },
     {
