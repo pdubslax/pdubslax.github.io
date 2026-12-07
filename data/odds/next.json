@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-07T18:14:20+00:00",
+ "ts": "2026-12-07T18:34:37+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -13,7 +13,7 @@
    "leftScore": 0.0,
    "leftProj": 111.65,
    "rightScore": 0.0,
-   "rightProj": 114.17,
+   "rightProj": 114.19,
    "leftPct": 48,
    "leftRem": 9,
    "rightRem": 9,
@@ -201,11 +201,11 @@
      "player": "K. Pitts Sr.",
      "pos": "TE",
      "slot": "TE",
-     "rem": 6.59,
+     "rem": 6.61,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.59,
-     "live": 6.59,
+     "proj": 6.61,
+     "live": 6.61,
      "game": "Sun 1:00 pm @ Cle"
     },
     {
@@ -889,7 +889,7 @@
    "leftScore": 0.0,
    "leftProj": 101.98,
    "rightScore": 0.0,
-   "rightProj": 108.74,
+   "rightProj": 108.76,
    "leftPct": 44,
    "leftRem": 8,
    "rightRem": 8,
@@ -1051,11 +1051,11 @@
      "player": "D. London",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.03,
+     "rem": 13.05,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.03,
-     "live": 13.03,
+     "proj": 13.05,
+     "live": 13.05,
      "game": "Sun 1:00 pm @ Cle"
     },
     {
