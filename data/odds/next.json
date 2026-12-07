@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-07T21:37:13+00:00",
+ "ts": "2026-12-07T21:57:32+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -794,11 +794,11 @@
      "player": "J. Coleman",
      "pos": "RB",
      "slot": "RB",
-     "rem": 13.93,
+     "rem": 13.91,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.93,
-     "live": 13.93,
+     "proj": 13.91,
+     "live": 13.91,
      "game": "Sun 1:00 pm @ NYJ"
     },
     {
