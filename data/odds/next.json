@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-07T17:33:47+00:00",
+ "ts": "2026-12-07T17:54:04+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -13,7 +13,7 @@
    "leftScore": 0.0,
    "leftProj": 111.65,
    "rightScore": 0.0,
-   "rightProj": 114.2,
+   "rightProj": 114.24,
    "leftPct": 48,
    "leftRem": 9,
    "rightRem": 9,
@@ -97,7 +97,7 @@
      "game": "Sun 4:25 pm vs NYG"
     },
     {
-     "player": "Texans",
+     "player": "Houston",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.67,
@@ -201,15 +201,15 @@
      "player": "K. Pitts Sr.",
      "pos": "TE",
      "slot": "TE",
-     "rem": 6.62,
+     "rem": 6.66,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.62,
-     "live": 6.62,
+     "proj": 6.66,
+     "live": 6.66,
      "game": "Sun 1:00 pm @ Cle"
     },
     {
-     "player": "Chiefs",
+     "player": "K. City",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.23,
@@ -228,7 +228,7 @@
    "right": "Chubb will Rise Again",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 98.44,
+   "leftProj": 98.43,
    "rightScore": 0.0,
    "rightProj": 85.15,
    "leftPct": 64,
@@ -321,11 +321,11 @@
      "player": "E. Egbuka",
      "pos": "WR",
      "slot": "WR",
-     "rem": 9.27,
+     "rem": 9.26,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.27,
-     "live": 9.27,
+     "proj": 9.26,
+     "live": 9.26,
      "game": "Sun 1:00 pm @ Bal"
     },
     {
@@ -340,7 +340,7 @@
      "game": "Sun 4:25 pm @ Sea"
     },
     {
-     "player": "Bengals",
+     "player": "Cincinnati",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.51,
@@ -397,7 +397,7 @@
      "game": "Sun 1:00 pm @ Mia"
     },
     {
-     "player": "Lions",
+     "player": "Detroit",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 8.07,
@@ -451,7 +451,7 @@
    "leftScore": 0.0,
    "leftProj": 132.95,
    "rightScore": 0.0,
-   "rightProj": 107.52,
+   "rightProj": 107.51,
    "leftPct": 70,
    "leftRem": 9,
    "rightRem": 9,
@@ -650,11 +650,11 @@
      "player": "C. Otton",
      "pos": "TE",
      "slot": "TE",
-     "rem": 5.63,
+     "rem": 5.62,
      "state": "pending",
      "pts": 0.0,
-     "proj": 5.63,
-     "live": 5.63,
+     "proj": 5.62,
+     "live": 5.62,
      "game": "Sun 1:00 pm @ Bal"
     }
    ]
@@ -668,7 +668,7 @@
    "leftScore": 0.0,
    "leftProj": 81.85,
    "rightScore": 0.0,
-   "rightProj": 111.68,
+   "rightProj": 111.63,
    "leftPct": 23,
    "leftRem": 8,
    "rightRem": 9,
@@ -849,11 +849,11 @@
      "player": "C. McLaughlin",
      "pos": "K",
      "slot": "K",
-     "rem": 8.9,
+     "rem": 8.87,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.9,
-     "live": 8.9,
+     "proj": 8.87,
+     "live": 8.87,
      "game": "Sun 1:00 pm @ Bal"
     },
     {
@@ -871,11 +871,11 @@
      "player": "Buccaneers",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 6.68,
+     "rem": 6.66,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.68,
-     "live": 6.68,
+     "proj": 6.66,
+     "live": 6.66,
      "game": "Sun 1:00 pm @ Bal"
     }
    ]
@@ -887,9 +887,9 @@
    "right": "James Ray Ervin Yonts",
    "rightRec": "8-4",
    "leftScore": 0.0,
-   "leftProj": 101.95,
+   "leftProj": 102.16,
    "rightScore": 0.0,
-   "rightProj": 108.74,
+   "rightProj": 108.86,
    "leftPct": 44,
    "leftRem": 8,
    "rightRem": 8,
@@ -939,11 +939,11 @@
      "player": "B. Robinson",
      "pos": "RB",
      "slot": "RB",
-     "rem": 19.73,
+     "rem": 19.94,
      "state": "pending",
      "pts": 0.0,
-     "proj": 19.73,
-     "live": 19.73,
+     "proj": 19.94,
+     "live": 19.94,
      "game": "Sun 1:00 pm @ Cle"
     },
     {
@@ -1029,11 +1029,11 @@
      "player": "B. Irving",
      "pos": "RB",
      "slot": "RB",
-     "rem": 17.89,
+     "rem": 17.85,
      "state": "pending",
      "pts": 0.0,
-     "proj": 17.89,
-     "live": 17.89,
+     "proj": 17.85,
+     "live": 17.85,
      "game": "Sun 1:00 pm @ Bal"
     },
     {
@@ -1051,11 +1051,11 @@
      "player": "D. London",
      "pos": "WR",
      "slot": "WR",
-     "rem": 12.99,
+     "rem": 13.15,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.99,
-     "live": 12.99,
+     "proj": 13.15,
+     "live": 13.15,
      "game": "Sun 1:00 pm @ Cle"
     },
     {
