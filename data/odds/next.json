@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-07T07:18:59+00:00",
+ "ts": "2026-12-07T07:39:21+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -546,7 +546,7 @@
      "game": "Sun 1:00 pm vs Atl"
     },
     {
-     "player": "Packers",
+     "player": "G. Bay",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.03,
@@ -592,7 +592,7 @@
      "game": "Sun 1:00 pm @ Det"
     },
     {
-     "player": "Bears",
+     "player": "Chicago",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 12.21,
@@ -1197,7 +1197,7 @@
      "game": "Sun 1:00 pm vs KC"
     },
     {
-     "player": "Broncos",
+     "player": "Denver",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.08,
@@ -1309,7 +1309,7 @@
      "game": "Sun 1:00 pm @ NYJ"
     },
     {
-     "player": "49ers",
+     "player": "S. Francisco",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.43,
