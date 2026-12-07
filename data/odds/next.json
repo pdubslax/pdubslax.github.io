@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-07T12:46:44+00:00",
+ "ts": "2026-12-07T13:07:08+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -11,7 +11,7 @@
    "right": "Alex Michael Bagels",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 111.76,
+   "leftProj": 111.8,
    "rightScore": 0.0,
    "rightProj": 114.01,
    "leftPct": 48,
@@ -39,7 +39,7 @@
      "pts": 0.0,
      "proj": 18.17,
      "live": 18.17,
-     "game": "Thu 8:15 pm @ NE"
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "M. Golden",
@@ -56,11 +56,11 @@
      "player": "S. LaPorta",
      "pos": "TE",
      "slot": "TE",
-     "rem": 12.13,
+     "rem": 12.17,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.13,
-     "live": 12.13,
+     "proj": 12.17,
+     "live": 12.17,
      "game": "Sun 1:00 pm vs Ten"
     },
     {
@@ -230,7 +230,7 @@
    "leftScore": 0.0,
    "leftProj": 98.7,
    "rightScore": 0.0,
-   "rightProj": 85.22,
+   "rightProj": 85.24,
    "leftPct": 64,
    "leftRem": 9,
    "rightRem": 8,
@@ -293,7 +293,7 @@
      "pts": 0.0,
      "proj": 10.24,
      "live": 10.24,
-     "game": "Thu 8:15 pm @ NE"
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "J. Waddle",
@@ -400,11 +400,11 @@
      "player": "Lions",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 8.07,
+     "rem": 8.09,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.07,
-     "live": 8.07,
+     "proj": 8.09,
+     "live": 8.09,
      "game": "Sun 1:00 pm vs Ten"
     },
     {
@@ -449,9 +449,9 @@
    "right": "Matt #2 Stephano",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 133.01,
+   "leftProj": 133.07,
    "rightScore": 0.0,
-   "rightProj": 108.89,
+   "rightProj": 108.91,
    "leftPct": 69,
    "leftRem": 9,
    "rightRem": 9,
@@ -461,11 +461,11 @@
      "player": "J. Gibbs",
      "pos": "RB",
      "slot": "RB",
-     "rem": 30.28,
+     "rem": 30.34,
      "state": "pending",
      "pts": 0.0,
-     "proj": 30.28,
-     "live": 30.28,
+     "proj": 30.34,
+     "live": 30.34,
      "game": "Sun 1:00 pm vs Ten"
     },
     {
@@ -532,7 +532,7 @@
      "pts": 0.0,
      "proj": 9.68,
      "live": 9.68,
-     "game": "Thu 8:15 pm @ NE"
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "H. Fannin Jr.",
@@ -584,11 +584,11 @@
      "player": "C. Tate",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.83,
+     "rem": 13.85,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.83,
-     "live": 13.83,
+     "proj": 13.85,
+     "live": 13.85,
      "game": "Sun 1:00 pm @ Det"
     },
     {
@@ -611,7 +611,7 @@
      "pts": 0.0,
      "proj": 9.85,
      "live": 9.85,
-     "game": "Thu 8:15 pm @ NE"
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "E. Pineiro",
@@ -731,7 +731,7 @@
      "pts": 0.0,
      "proj": 10.27,
      "live": 10.27,
-     "game": "Thu 8:15 pm @ NE"
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "T. Kraft",
@@ -1111,9 +1111,9 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "5-7",
    "leftScore": 0.0,
-   "leftProj": 124.04,
+   "leftProj": 124.08,
    "rightScore": 0.0,
-   "rightProj": 133.9,
+   "rightProj": 133.98,
    "leftPct": 42,
    "leftRem": 9,
    "rightRem": 9,
@@ -1150,7 +1150,7 @@
      "pts": 0.0,
      "proj": 16.13,
      "live": 16.13,
-     "game": "Thu 8:15 pm @ NE"
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "R. Stevenson",
@@ -1161,7 +1161,7 @@
      "pts": 0.0,
      "proj": 15.0,
      "live": 15.0,
-     "game": "Thu 8:15 pm vs Min"
+     "game": "Thu 8:15 pm vs Min"
     },
     {
      "player": "B. Corum",
@@ -1178,11 +1178,11 @@
      "player": "J. Williams",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.89,
+     "rem": 13.93,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.89,
-     "live": 13.89,
+     "proj": 13.93,
+     "live": 13.93,
      "game": "Sun 1:00 pm vs Ten"
     },
     {
@@ -1235,11 +1235,11 @@
      "player": "A. St. Brown",
      "pos": "WR",
      "slot": "WR",
-     "rem": 20.95,
+     "rem": 21.01,
      "state": "pending",
      "pts": 0.0,
-     "proj": 20.95,
-     "live": 20.95,
+     "proj": 21.01,
+     "live": 21.01,
      "game": "Sun 1:00 pm vs Ten"
     },
     {
@@ -1257,11 +1257,11 @@
      "player": "T. Pollard",
      "pos": "RB",
      "slot": "RB",
-     "rem": 16.26,
+     "rem": 16.28,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.26,
-     "live": 16.26,
+     "proj": 16.28,
+     "live": 16.28,
      "game": "Sun 1:00 pm @ Det"
     },
     {
@@ -1295,7 +1295,7 @@
      "pts": 0.0,
      "proj": 10.09,
      "live": 10.09,
-     "game": "Thu 8:15 pm @ NE"
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "W. Lutz",
