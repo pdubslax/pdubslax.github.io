@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-07T21:16:56+00:00",
+ "ts": "2026-12-07T21:37:13+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -228,7 +228,7 @@
    "right": "Chubb will Rise Again",
    "rightRec": "7-5",
    "leftScore": 0.0,
-   "leftProj": 98.4,
+   "leftProj": 98.13,
    "rightScore": 0.0,
    "rightProj": 84.95,
    "leftPct": 64,
@@ -296,17 +296,6 @@
      "game": "Thu 8:15 pm @ NE"
     },
     {
-     "player": "J. Waddle",
-     "pos": "WR",
-     "slot": "W/R/T",
-     "rem": 9.74,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 9.74,
-     "live": 9.74,
-     "game": "Sun 1:00 pm @ NYJ"
-    },
-    {
      "player": "I. Likely",
      "pos": "TE",
      "slot": "TE",
@@ -316,6 +305,17 @@
      "proj": 9.53,
      "live": 9.53,
      "game": "Sun 4:25 pm @ Sea"
+    },
+    {
+     "player": "J. Waddle",
+     "pos": "WR",
+     "slot": "W/R/T",
+     "rem": 9.47,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 9.47,
+     "live": 9.47,
+     "game": "Sun 1:00 pm @ NYJ"
     },
     {
      "player": "E. Egbuka",
@@ -668,7 +668,7 @@
    "leftScore": 0.0,
    "leftProj": 81.69,
    "rightScore": 0.0,
-   "rightProj": 111.57,
+   "rightProj": 111.55,
    "leftPct": 23,
    "leftRem": 8,
    "rightRem": 9,
