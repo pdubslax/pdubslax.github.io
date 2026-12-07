@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-07T03:07:06+00:00",
+ "ts": "2026-12-07T03:28:05+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -889,39 +889,11 @@
    "leftScore": 0.0,
    "leftProj": 101.96,
    "rightScore": 0.0,
-   "rightProj": 74.61,
-   "leftPct": 75,
+   "rightProj": 108.34,
+   "leftPct": 44,
    "leftRem": 8,
-   "rightRem": 6,
+   "rightRem": 8,
    "shotgun": [
-    {
-     "player": "D. Prescott",
-     "pos": "QB",
-     "team": "Dal",
-     "pts": 0.0,
-     "game": "Bye",
-     "tag": null,
-     "state": "bye",
-     "slot": "QB",
-     "manager": "James Ray Ervin Yonts",
-     "locked": false,
-     "live": 0.0,
-     "reason": "pts"
-    },
-    {
-     "player": "C. Lamb",
-     "pos": "WR",
-     "team": "Dal",
-     "pts": 0.0,
-     "game": "Bye",
-     "tag": null,
-     "state": "bye",
-     "slot": "WR",
-     "manager": "James Ray Ervin Yonts",
-     "locked": false,
-     "live": 0.0,
-     "reason": "pts"
-    },
     {
      "player": "G. Pickens",
      "pos": "WR",
@@ -1043,6 +1015,17 @@
    ],
    "rightActive": [
     {
+     "player": "F. Mendoza",
+     "pos": "QB",
+     "slot": "QB",
+     "rem": 21.3,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 21.3,
+     "live": 21.3,
+     "game": "Sun 4:05 pm vs LAC"
+    },
+    {
      "player": "B. Irving",
      "pos": "RB",
      "slot": "RB",
@@ -1074,6 +1057,17 @@
      "proj": 12.93,
      "live": 12.93,
      "game": "Sun 1:00 pm @ Cle"
+    },
+    {
+     "player": "R. Odunze",
+     "pos": "WR",
+     "slot": "WR",
+     "rem": 12.43,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 12.43,
+     "live": 12.43,
+     "game": "Sun 1:00 pm @ Mia"
     },
     {
      "player": "T. Kelce",
