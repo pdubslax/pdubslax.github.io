@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-07T14:08:21+00:00",
+ "ts": "2026-12-07T14:28:47+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -340,7 +340,7 @@
      "game": "Sun 4:25 pm @ Sea"
     },
     {
-     "player": "Bengals",
+     "player": "Cincinnati",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.55,
@@ -397,7 +397,7 @@
      "game": "Sun 1:00 pm @ Mia"
     },
     {
-     "player": "Lions",
+     "player": "Detroit",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 8.07,
@@ -546,7 +546,7 @@
      "game": "Sun 1:00 pm vs Atl"
     },
     {
-     "player": "Packers",
+     "player": "G. Bay",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.03,
@@ -592,7 +592,7 @@
      "game": "Sun 1:00 pm @ Det"
     },
     {
-     "player": "Bears",
+     "player": "Chicago",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 12.21,
