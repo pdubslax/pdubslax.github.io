@@ -303,8 +303,10 @@ YAHOO_TZ, TZ_LABEL = "America/New_York", "ET"
 
 PREVIEW_V = 3  # bump to force a refresh of next.json after a format change
 
-async def preview_next(out_dir, nweek, max_age_min=20):
-    """Snapshot next week's matchups (odds, projections, starters) so the page can stage the upcoming slate. Refreshed at most every max_age_min."""
+async def preview_next(out_dir, nweek, max_age_min=15):
+    """Snapshot next week's matchups (odds, projections, starters) so the page can stage the upcoming slate. Refreshed at most every max_age_min.
+    Kept under the workflow's 20 minute idle gap: at 20, a pass landing a few seconds short of 20 minutes skipped the refresh, so the
+    upcoming slate only moved every 40 minutes."""
     path = os.path.join(out_dir, "next.json")
     try:
         old = json.load(open(path))
