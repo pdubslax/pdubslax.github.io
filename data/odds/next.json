@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-08T12:07:48+00:00",
+ "ts": "2026-12-08T12:47:48+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -11,10 +11,10 @@
    "right": "RosterMogged",
    "rightRec": "6-7",
    "leftScore": 0.0,
-   "leftProj": 109.65,
+   "leftProj": 109.62,
    "rightScore": 0.0,
-   "rightProj": 115.92,
-   "leftPct": 45,
+   "rightProj": 120.62,
+   "leftPct": 41,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -78,11 +78,11 @@
      "player": "J. Croskey-Merritt",
      "pos": "RB",
      "slot": "RB",
-     "rem": 10.29,
+     "rem": 10.26,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.29,
-     "live": 10.29,
+     "proj": 10.26,
+     "live": 10.26,
      "game": "Sun 1:00 pm vs Hou"
     },
     {
@@ -121,15 +121,15 @@
    ],
    "rightActive": [
     {
-     "player": "B. Purdy",
+     "player": "J. Goff",
      "pos": "QB",
      "slot": "QB",
-     "rem": 22.29,
+     "rem": 25.36,
      "state": "pending",
      "pts": 0.0,
-     "proj": 22.29,
-     "live": 22.29,
-     "game": "Sun 4:25 pm vs LAR"
+     "proj": 25.36,
+     "live": 25.36,
+     "game": "Sun 1:00 pm vs Ten"
     },
     {
      "player": "K. Walker III",
@@ -145,7 +145,7 @@
     {
      "player": "Z. Charbonnet",
      "pos": "RB",
-     "slot": "W/R/T",
+     "slot": "RB",
      "rem": 15.66,
      "state": "pending",
      "pts": 0.0,
@@ -156,12 +156,23 @@
     {
      "player": "O. Hampton",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "W/R/T",
      "rem": 12.88,
      "state": "pending",
      "pts": 0.0,
      "proj": 12.88,
      "live": 12.88,
+     "game": "Sun 4:05 pm @ LV"
+    },
+    {
+     "player": "L. McConkey",
+     "pos": "WR",
+     "slot": "WR",
+     "rem": 11.46,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 11.46,
+     "live": 11.46,
      "game": "Sun 4:05 pm @ LV"
     },
     {
@@ -185,17 +196,6 @@
      "proj": 10.44,
      "live": 10.44,
      "game": "Sun 1:00 pm @ Mia"
-    },
-    {
-     "player": "K. Mumpfield",
-     "pos": "WR",
-     "slot": "WR",
-     "rem": 9.83,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 9.83,
-     "live": 9.83,
-     "game": "Sun 4:25 pm @ SF"
     },
     {
      "player": "K. Pitts Sr.",
@@ -230,7 +230,7 @@
    "leftScore": 0.0,
    "leftProj": 95.72,
    "rightScore": 0.0,
-   "rightProj": 83.01,
+   "rightProj": 83.05,
    "leftPct": 63,
    "leftRem": 9,
    "rightRem": 8,
@@ -356,11 +356,11 @@
      "player": "C.J. Stroud",
      "pos": "QB",
      "slot": "QB",
-     "rem": 21.7,
+     "rem": 21.74,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.7,
-     "live": 21.7,
+     "proj": 21.74,
+     "live": 21.74,
      "game": "Sun 1:00 pm @ Was"
     },
     {
@@ -668,7 +668,7 @@
    "leftScore": 0.0,
    "leftProj": 79.67,
    "rightScore": 0.0,
-   "rightProj": 111.82,
+   "rightProj": 111.85,
    "leftPct": 21,
    "leftRem": 8,
    "rightRem": 9,
@@ -860,11 +860,11 @@
      "player": "C. Okonkwo",
      "pos": "TE",
      "slot": "TE",
-     "rem": 8.16,
+     "rem": 8.19,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.16,
-     "live": 8.16,
+     "proj": 8.19,
+     "live": 8.19,
      "game": "Sun 1:00 pm vs Hou"
     },
     {
@@ -887,7 +887,7 @@
    "right": "James Ray Ervin Yonts",
    "rightRec": "9-4",
    "leftScore": 0.0,
-   "leftProj": 99.43,
+   "leftProj": 99.46,
    "rightScore": 0.0,
    "rightProj": 115.74,
    "leftPct": 35,
@@ -914,11 +914,11 @@
      "player": "J. Daniels",
      "pos": "QB",
      "slot": "QB",
-     "rem": 21.68,
+     "rem": 21.71,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.68,
-     "live": 21.68,
+     "proj": 21.71,
+     "live": 21.71,
      "game": "Sun 1:00 pm vs Hou"
     },
     {
@@ -1110,7 +1110,7 @@
    "leftScore": 0.0,
    "leftProj": 127.14,
    "rightScore": 0.0,
-   "rightProj": 133.9,
+   "rightProj": 133.93,
    "leftPct": 45,
    "leftRem": 9,
    "rightRem": 9,
@@ -1265,11 +1265,11 @@
      "player": "N. Collins",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.93,
+     "rem": 13.96,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.93,
-     "live": 13.93,
+     "proj": 13.96,
+     "live": 13.96,
      "game": "Sun 1:00 pm @ Was"
     },
     {
