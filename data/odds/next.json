@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-08T01:22:10+00:00",
+ "ts": "2026-12-08T01:43:09+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -889,10 +889,10 @@
    "leftScore": 0.0,
    "leftProj": 102.24,
    "rightScore": 0.0,
-   "rightProj": 108.49,
-   "leftPct": 44,
+   "rightProj": 116.22,
+   "leftPct": 38,
    "leftRem": 8,
-   "rightRem": 8,
+   "rightRem": 9,
    "shotgun": [
     {
      "player": "G. Pickens",
@@ -904,20 +904,6 @@
      "state": "bye",
      "slot": "WR",
      "manager": "MELONHEADS (daniel)",
-     "locked": false,
-     "live": 0.0,
-     "reason": "pts"
-    },
-    {
-     "player": "T. Allgeier",
-     "pos": "RB",
-     "team": "Ari",
-     "pts": 0.0,
-     "game": "Bye",
-     "tag": null,
-     "state": "bye",
-     "slot": "W/R/T",
-     "manager": "James Ray Ervin Yonts",
      "locked": false,
      "live": 0.0,
      "reason": "pts"
@@ -1101,6 +1087,17 @@
      "proj": 8.89,
      "live": 8.89,
      "game": "Sun 1:00 pm vs Ind"
+    },
+    {
+     "player": "E. Johnson",
+     "pos": "RB",
+     "slot": "W/R/T",
+     "rem": 7.73,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 7.73,
+     "live": 7.73,
+     "game": "Sun 1:00 pm @ Cin"
     }
    ]
   },
