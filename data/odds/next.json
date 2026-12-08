@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-08T15:08:51+00:00",
+ "ts": "2026-12-08T15:48:49+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -325,7 +325,7 @@
      "game": "Sun 4:25 pm @ Sea"
     },
     {
-     "player": "Cincinnati",
+     "player": "Bengals",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.11,
@@ -393,7 +393,7 @@
      "game": "Mon 8:15 pm vs Pit"
     },
     {
-     "player": "Seattle",
+     "player": "Seahawks",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.97,
@@ -445,10 +445,10 @@
    "right": "Matt #2 Stephano",
    "rightRec": "8-5",
    "leftScore": 0.0,
-   "leftProj": 124.63,
+   "leftProj": 124.84,
    "rightScore": 0.0,
-   "rightProj": 110.13,
-   "leftPct": 62,
+   "rightProj": 127.16,
+   "leftPct": 48,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -542,15 +542,15 @@
      "game": "Sun 1:00 pm vs Atl"
     },
     {
-     "player": "Packers",
+     "player": "Patriots",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 6.13,
+     "rem": 6.34,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.13,
-     "live": 6.13,
-     "game": "Sun 8:20 pm vs Buf"
+     "proj": 6.34,
+     "live": 6.34,
+     "game": "Thu 8:15 pm vs Min"
     }
    ],
    "rightActive": [
@@ -577,6 +577,17 @@
      "game": "Sun 4:25 pm vs LAR"
     },
     {
+     "player": "B. Bowers",
+     "pos": "TE",
+     "slot": "TE",
+     "rem": 17.19,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 17.19,
+     "live": 17.19,
+     "game": "Sun 4:05 pm vs LAC"
+    },
+    {
      "player": "C. Tate",
      "pos": "WR",
      "slot": "WR",
@@ -586,6 +597,17 @@
      "proj": 15.55,
      "live": 15.55,
      "game": "Sun 1:00 pm @ Det"
+    },
+    {
+     "player": "G. Wilson",
+     "pos": "WR",
+     "slot": "WR",
+     "rem": 12.31,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 12.31,
+     "live": 12.31,
+     "game": "Sun 1:00 pm vs Den"
     },
     {
      "player": "Bears",
@@ -621,37 +643,15 @@
      "game": "Sun 4:25 pm vs LAR"
     },
     {
-     "player": "DK Metcalf",
-     "pos": "WR",
-     "slot": "WR",
-     "rem": 8.15,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 8.15,
-     "live": 8.15,
-     "game": "Mon 8:15 pm @ Jax"
-    },
-    {
-     "player": "D. Vele",
+     "player": "T. Tucker",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 7.49,
+     "rem": 9.22,
      "state": "pending",
      "pts": 0.0,
-     "proj": 7.49,
-     "live": 7.49,
-     "game": "Sun 1:00 pm @ Car"
-    },
-    {
-     "player": "C. Otton",
-     "pos": "TE",
-     "slot": "TE",
-     "rem": 6.05,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 6.05,
-     "live": 6.05,
-     "game": "Sun 1:00 pm @ Bal"
+     "proj": 9.22,
+     "live": 9.22,
+     "game": "Sun 4:05 pm vs LAC"
     }
    ]
   },
@@ -662,10 +662,10 @@
    "right": "Alex Michael Pagels",
    "rightRec": "5-8",
    "leftScore": 0.0,
-   "leftProj": 101.28,
+   "leftProj": 102.5,
    "rightScore": 0.0,
    "rightProj": 112.6,
-   "leftPct": 40,
+   "leftPct": 41,
    "leftRem": 8,
    "rightRem": 9,
    "shotgun": [
@@ -732,7 +732,7 @@
     {
      "player": "DJ Moore",
      "pos": "WR",
-     "slot": "WR",
+     "slot": "W/R/T",
      "rem": 11.72,
      "state": "pending",
      "pts": 0.0,
@@ -763,15 +763,15 @@
      "game": "Sun 8:20 pm vs Buf"
     },
     {
-     "player": "M. Lemon",
+     "player": "E. Ayomanor",
      "pos": "WR",
-     "slot": "W/R/T",
-     "rem": 6.81,
+     "slot": "WR",
+     "rem": 8.03,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.81,
-     "live": 6.81,
-     "game": "Sun 1:00 pm vs Ind"
+     "proj": 8.03,
+     "live": 8.03,
+     "game": "Sun 1:00 pm @ Det"
     }
    ],
    "rightActive": [
