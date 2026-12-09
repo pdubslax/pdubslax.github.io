@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-09T07:11:55+00:00",
+ "ts": "2026-12-09T07:31:56+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -39,7 +39,7 @@
      "pts": 0.0,
      "proj": 18.88,
      "live": 18.88,
-     "game": "Thu 8:15 pm @ NE"
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "M. Golden",
@@ -289,7 +289,7 @@
      "pts": 0.0,
      "proj": 10.2,
      "live": 10.2,
-     "game": "Thu 8:15 pm @ NE"
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "J. Waddle",
@@ -528,7 +528,7 @@
      "pts": 0.0,
      "proj": 9.7,
      "live": 9.7,
-     "game": "Thu 8:15 pm @ NE"
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "H. Fannin Jr.",
@@ -550,7 +550,7 @@
      "pts": 0.0,
      "proj": 6.3,
      "live": 6.3,
-     "game": "Thu 8:15 pm vs Min"
+     "game": "Thu 8:15 pm vs Min"
     }
    ],
    "rightActive": [
@@ -629,7 +629,7 @@
      "pts": 0.0,
      "proj": 10.3,
      "live": 10.3,
-     "game": "Thu 8:15 pm @ NE"
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "E. Pineiro",
@@ -749,7 +749,7 @@
      "pts": 0.0,
      "proj": 9.67,
      "live": 9.67,
-     "game": "Thu 8:15 pm @ NE"
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "T. Kraft",
@@ -966,7 +966,7 @@
      "pts": 0.0,
      "proj": 8.61,
      "live": 8.61,
-     "game": "Thu 8:15 pm @ NE"
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "C. Skattebo",
@@ -1139,7 +1139,7 @@
      "pts": 0.0,
      "proj": 17.28,
      "live": 17.28,
-     "game": "Thu 8:15 pm @ NE"
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "B. Corum",
@@ -1161,7 +1161,7 @@
      "pts": 0.0,
      "proj": 15.83,
      "live": 15.83,
-     "game": "Thu 8:15 pm vs Min"
+     "game": "Thu 8:15 pm vs Min"
     },
     {
      "player": "J. Williams",
@@ -1284,7 +1284,7 @@
      "pts": 0.0,
      "proj": 10.18,
      "live": 10.18,
-     "game": "Thu 8:15 pm @ NE"
+     "game": "Thu 8:15 pm @ NE"
     },
     {
      "player": "W. Lutz",
