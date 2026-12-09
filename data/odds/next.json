@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-09T02:30:40+00:00",
+ "ts": "2026-12-09T02:50:39+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -445,10 +445,10 @@
    "right": "Matt #2 Stephano",
    "rightRec": "8-5",
    "leftScore": 0.0,
-   "leftProj": 127.62,
+   "leftProj": 128.92,
    "rightScore": 0.0,
    "rightProj": 128.02,
-   "leftPct": 50,
+   "leftPct": 51,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -509,15 +509,15 @@
      "game": "Sun 4:25 pm vs LAR"
     },
     {
-     "player": "K. Williams",
-     "pos": "RB",
+     "player": "S. Diggs",
+     "pos": "WR",
      "slot": "W/R/T",
-     "rem": 10.29,
+     "rem": 11.59,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.29,
-     "live": 10.29,
-     "game": "Sun 4:25 pm @ SF"
+     "proj": 11.59,
+     "live": 11.59,
+     "game": "Sun 1:00 pm vs Hou"
     },
     {
      "player": "W. Reichard",
