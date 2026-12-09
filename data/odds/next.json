@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-09T00:30:42+00:00",
+ "ts": "2026-12-09T00:50:40+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -325,7 +325,7 @@
      "game": "Sun 4:25 pm @ Sea"
     },
     {
-     "player": "Bengals",
+     "player": "Cincinnati",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.09,
@@ -404,7 +404,7 @@
      "game": "Mon 8:15 pm vs Pit"
     },
     {
-     "player": "Seahawks",
+     "player": "Seattle",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 10.03,
@@ -980,7 +980,7 @@
      "game": "Sun 4:25 pm @ Sea"
     },
     {
-     "player": "Bills",
+     "player": "Buffalo",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.27,
@@ -1070,7 +1070,7 @@
      "game": "Sun 1:00 pm @ Was"
     },
     {
-     "player": "Eagles",
+     "player": "Philadelphia",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 8.83,
