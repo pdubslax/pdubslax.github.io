@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-09T00:50:40+00:00",
+ "ts": "2026-12-09T01:10:40+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -83,7 +83,7 @@
      "pts": 0.0,
      "proj": 11.06,
      "live": 11.06,
-     "game": "Sun 1:00 pm vs Hou"
+     "game": "Sun 1:00 pm vs Hou"
     },
     {
      "player": "T. Etienne Jr.",
@@ -325,7 +325,7 @@
      "game": "Sun 4:25 pm @ Sea"
     },
     {
-     "player": "Cincinnati",
+     "player": "Bengals",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.09,
@@ -346,7 +346,7 @@
      "pts": 0.0,
      "proj": 21.54,
      "live": 21.54,
-     "game": "Sun 1:00 pm @ Was"
+     "game": "Sun 1:00 pm @ Was"
     },
     {
      "player": "J. Chase",
@@ -404,7 +404,7 @@
      "game": "Mon 8:15 pm vs Pit"
     },
     {
-     "player": "Seattle",
+     "player": "Seahawks",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 10.03,
@@ -861,7 +861,7 @@
      "pts": 0.0,
      "proj": 8.05,
      "live": 8.05,
-     "game": "Sun 1:00 pm vs Hou"
+     "game": "Sun 1:00 pm vs Hou"
     },
     {
      "player": "Buccaneers",
@@ -900,7 +900,7 @@
      "pts": 0.0,
      "proj": 21.45,
      "live": 21.45,
-     "game": "Sun 1:00 pm vs Hou"
+     "game": "Sun 1:00 pm vs Hou"
     },
     {
      "player": "B. Robinson",
@@ -980,7 +980,7 @@
      "game": "Sun 4:25 pm @ Sea"
     },
     {
-     "player": "Buffalo",
+     "player": "Bills",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.27,
@@ -1067,10 +1067,10 @@
      "pts": 0.0,
      "proj": 9.72,
      "live": 9.72,
-     "game": "Sun 1:00 pm @ Was"
+     "game": "Sun 1:00 pm @ Was"
     },
     {
-     "player": "Philadelphia",
+     "player": "Eagles",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 8.83,
@@ -1273,7 +1273,7 @@
      "pts": 0.0,
      "proj": 13.34,
      "live": 13.34,
-     "game": "Sun 1:00 pm @ Was"
+     "game": "Sun 1:00 pm @ Was"
     },
     {
      "player": "T.J. Hockenson",
