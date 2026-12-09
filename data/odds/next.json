@@ -2,7 +2,7 @@
  "v": 3,
  "week": 14,
  "tz": "ET",
- "ts": "2026-12-09T01:30:40+00:00",
+ "ts": "2026-12-09T01:50:41+00:00",
  "matchups": [
   {
    "id": "1v10",
@@ -50,7 +50,7 @@
      "pts": 0.0,
      "proj": 15.43,
      "live": 15.43,
-     "game": "Sun 8:20 pm vs Buf"
+     "game": "Sun 8:20 pm vs Buf"
     },
     {
      "player": "J. Coker",
@@ -256,7 +256,7 @@
      "pts": 0.0,
      "proj": 15.76,
      "live": 15.76,
-     "game": "Sun 8:20 pm vs Buf"
+     "game": "Sun 8:20 pm vs Buf"
     },
     {
      "player": "C. Brown",
@@ -563,7 +563,7 @@
      "pts": 0.0,
      "proj": 23.47,
      "live": 23.47,
-     "game": "Sun 8:20 pm @ GB"
+     "game": "Sun 8:20 pm @ GB"
     },
     {
      "player": "C. McCaffrey",
@@ -727,7 +727,7 @@
      "pts": 0.0,
      "proj": 11.79,
      "live": 11.79,
-     "game": "Sun 8:20 pm @ GB"
+     "game": "Sun 8:20 pm @ GB"
     },
     {
      "player": "B. Tuten",
@@ -760,7 +760,7 @@
      "pts": 0.0,
      "proj": 9.06,
      "live": 9.06,
-     "game": "Sun 8:20 pm vs Buf"
+     "game": "Sun 8:20 pm vs Buf"
     },
     {
      "player": "E. Ayomanor",
@@ -795,7 +795,7 @@
      "pts": 0.0,
      "proj": 14.78,
      "live": 14.78,
-     "game": "Sun 8:20 pm vs Buf"
+     "game": "Sun 8:20 pm vs Buf"
     },
     {
      "player": "J. Coleman",
@@ -944,7 +944,7 @@
      "pts": 0.0,
      "proj": 9.34,
      "live": 9.34,
-     "game": "Sun 8:20 pm @ GB"
+     "game": "Sun 8:20 pm @ GB"
     },
     {
      "player": "K. Shakir",
@@ -955,7 +955,7 @@
      "pts": 0.0,
      "proj": 9.15,
      "live": 9.15,
-     "game": "Sun 8:20 pm @ GB"
+     "game": "Sun 8:20 pm @ GB"
     },
     {
      "player": "J. Addison",
@@ -988,7 +988,7 @@
      "pts": 0.0,
      "proj": 6.27,
      "live": 6.27,
-     "game": "Sun 8:20 pm @ GB"
+     "game": "Sun 8:20 pm @ GB"
     }
    ],
    "rightActive": [
@@ -1117,7 +1117,7 @@
      "pts": 0.0,
      "proj": 20.97,
      "live": 20.97,
-     "game": "Sun 8:20 pm vs Buf"
+     "game": "Sun 8:20 pm vs Buf"
     },
     {
      "player": "J. Cook III",
@@ -1128,7 +1128,7 @@
      "pts": 0.0,
      "proj": 17.73,
      "live": 17.73,
-     "game": "Sun 8:20 pm @ GB"
+     "game": "Sun 8:20 pm @ GB"
     },
     {
      "player": "J. Jefferson",
@@ -1205,7 +1205,7 @@
      "pts": 0.0,
      "proj": 8.63,
      "live": 8.63,
-     "game": "Sun 8:20 pm @ GB"
+     "game": "Sun 8:20 pm @ GB"
     }
    ],
    "rightActive": [
