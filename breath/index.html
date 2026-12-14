@@ -59,6 +59,8 @@ header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-be
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
 @media (max-width:700px){.grid{grid-template-columns:1fr}}
 .card{border:1px solid var(--line);border-radius:14px;padding:16px 18px 12px;background:var(--card);position:relative;display:flex;flex-direction:column}
+.card.wide{grid-column:1/-1}
+.card .note{font-size:12px;color:var(--faint);margin-top:2px}
 .card h2{font-size:13.5px;font-weight:600;color:var(--muted);margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .card h2 .asof{font-weight:400;color:var(--faint);font-size:12.5px}
 .who{display:inline-flex;align-items:center;gap:7px;min-width:0;color:var(--ink);text-decoration:none}
@@ -140,6 +142,8 @@ const REPO = "pdubslax/pdubslax.github.io";
 const STORE = "letitbebreath.key";
 const RANGE_STORE = "letitbebreath.range";
 const PLATFORMS = [
+  {id:"total", name:"Total audience", wide:true, fields:["total"], rows:[[{f:"total", unit:"followers"}]],
+   note:"TikTok + Instagram + YouTube subscribers + Patreon members (paid and free). Someone who follows on two platforms counts twice."},
   {id:"tiktok", name:"TikTok", fields:["tiktok"], rows:[[{f:"tiktok", unit:"followers"}]]},
   {id:"youtube", name:"YouTube", fields:["youtube"], rows:[[{f:"youtube", unit:"subscribers"}], [{f:"youtube_views", unit:"total views"}]]},
   {id:"instagram", name:"Instagram", fields:["instagram"], rows:[[{f:"instagram", unit:"followers"}]]},
@@ -230,7 +234,22 @@ const fmt = n => n.toLocaleString("en-US");
 const money = cents => "$" + (cents / 100).toLocaleString("en-US", {minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2});
 const fmtDate = (d, year) => new Date(t(d)).toLocaleDateString("en-US", {month:"short", day:"numeric", timeZone:"UTC", ...(year ? {year:"numeric"} : {})});
 
-function series(field){ return data.rows.filter(r => r[field] != null).map(r => ({d:r.date, v:r[field]})); }
+// Total audience: on each day any platform reported, the sum of every platform's latest number.
+// Starts on the first day all of them have a reading, so the line never jumps when a platform's history begins.
+const TOTAL_OF = ["tiktok", "instagram", "youtube", "patreon", "patreon_free"];
+const totals = new WeakMap();
+function totalSeries(){
+  if (totals.has(data)) return totals.get(data);
+  const last = {}, out = [];
+  for (const r of [...data.rows].sort((a, b) => a.date < b.date ? -1 : 1)) {
+    let seen = false;
+    for (const f of TOTAL_OF) if (r[f] != null) { last[f] = r[f]; seen = true; }
+    if (seen && TOTAL_OF.every(f => last[f] != null)) out.push({d:r.date, v:TOTAL_OF.reduce((sum, f) => sum + last[f], 0)});
+  }
+  totals.set(data, out);
+  return out;
+}
+function series(field){ if (field === "total") return totalSeries(); return data.rows.filter(r => r[field] != null).map(r => ({d:r.date, v:r[field]})); }
 // Baseline for a range: the last check-in at least N days before today; "all" (or a short history) uses the first one.
 function baseline(pts){
   if (!pts.length) return null;
@@ -314,7 +333,7 @@ function trendText(c, money){
 const sinceText = b => fmtDate(b.d, t(b.d) < t(todayPT) - 300 * DAY);
 
 function card(p){
-  const el = document.createElement("article"); el.className = "card";
+  const el = document.createElement("article"); el.className = "card" + (p.wide ? " wide" : "");
   const h = document.createElement("h2");
   // title: avatar, platform, handle; the whole thing links to her profile
   const prof = (data.profiles || {})[p.id] || {};
@@ -358,6 +377,7 @@ function card(p){
   const cap = document.createElement("div"); cap.className = "caption";
   cap.textContent = cs[0].c.b === cs[0].c.last ? "" : (firstOnly ? "Change since first reading, " : "Change since ") + sinceText(ref);
   el.appendChild(cap);
+  if (p.note) { const n = document.createElement("div"); n.className = "note"; n.textContent = p.note; el.appendChild(n); }
 
   if (p.fields.length > 1) {
     const lg = document.createElement("div"); lg.className = "legend";
@@ -373,9 +393,9 @@ const NS = "http://www.w3.org/2000/svg";
 let clipSeq = 0;
 function svgEl(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 
-// Instagram before its first live reading was rebuilt from insights: an estimate, drawn dashed
+// Instagram before its first live reading was rebuilt from insights: an estimate, drawn dashed (and so is the total)
 function estimatedBefore(f){
-  if (f !== "instagram" || !data || !data.ig_backfilled) return null;
+  if ((f !== "instagram" && f !== "total") || !data || !data.ig_backfilled) return null;
   return new Intl.DateTimeFormat("en-CA", {timeZone:"America/Los_Angeles"}).format(new Date(data.ig_backfilled));
 }
 
