@@ -2,7 +2,7 @@
  "v": 3,
  "week": 15,
  "tz": "ET",
- "ts": "2026-12-15T11:38:55+00:00",
+ "ts": "2026-12-15T11:58:55+00:00",
  "matchups": [
   {
    "id": "3v11",
@@ -283,7 +283,7 @@
      "game": "Sun 1:00 pm @ Ten"
     },
     {
-     "player": "Seahawks",
+     "player": "Seattle",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 10.79,
@@ -417,7 +417,7 @@
      "game": "Sun 8:20 pm vs Det"
     },
     {
-     "player": "Raiders",
+     "player": "L. Vegas",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.08,
@@ -534,7 +534,7 @@
      "game": "Sun 1:00 pm @ Ten"
     },
     {
-     "player": "Browns",
+     "player": "Cleveland",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.43,
@@ -635,7 +635,7 @@
      "game": "Sun 1:00 pm vs Cle"
     },
     {
-     "player": "Falcons",
+     "player": "Atlanta",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.39,
