@@ -2,7 +2,7 @@
  "v": 4,
  "week": 15,
  "tz": "ET",
- "ts": "2026-12-15T19:05:21+00:00",
+ "ts": "2026-12-15T19:25:21+00:00",
  "matchups": [
   {
    "id": "3v11",
@@ -98,7 +98,7 @@
      "game": "Sun 1:00 pm vs Atl"
     },
     {
-     "player": "G. Bay",
+     "player": "Packers",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 11.05,
@@ -210,7 +210,7 @@
      "game": "Sun 1:00 pm vs Cin"
     },
     {
-     "player": "S. Francisco",
+     "player": "49ers",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 8.65,
