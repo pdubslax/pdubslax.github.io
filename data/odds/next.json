@@ -2,7 +2,7 @@
  "v": 3,
  "week": 15,
  "tz": "ET",
- "ts": "2026-12-15T10:17:59+00:00",
+ "ts": "2026-12-15T10:37:59+00:00",
  "matchups": [
   {
    "id": "3v11",
@@ -11,7 +11,7 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 103.43,
+   "leftProj": 103.6,
    "rightScore": 0.0,
    "rightProj": 133.02,
    "bracket": "champ",
@@ -24,11 +24,11 @@
      "player": "P. Mahomes",
      "pos": "QB",
      "slot": "QB",
-     "rem": 22.56,
+     "rem": 22.73,
      "state": "pending",
      "pts": 0.0,
-     "proj": 22.56,
-     "live": 22.56,
+     "proj": 22.73,
+     "live": 22.73,
      "game": "Mon 8:15 pm vs NE"
     },
     {
@@ -218,9 +218,9 @@
    "right": "MELONHEADS (daniel)",
    "rightRec": "8-6",
    "leftScore": 0.0,
-   "leftProj": 113.75,
+   "leftProj": 113.85,
    "rightScore": 0.0,
-   "rightProj": 111.67,
+   "rightProj": 111.68,
    "bracket": "champ",
    "leftPct": 52,
    "leftRem": 9,
@@ -261,7 +261,7 @@
      "game": "Sun 4:25 pm vs Den"
     },
     {
-     "player": "Seattle",
+     "player": "Seahawks",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 10.72,
@@ -308,11 +308,11 @@
      "player": "J. Downs",
      "pos": "WR",
      "slot": "WR",
-     "rem": 9.17,
+     "rem": 9.27,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.17,
-     "live": 9.17,
+     "proj": 9.27,
+     "live": 9.27,
      "game": "Mon 8:15 pm vs NE"
     },
     {
@@ -343,11 +343,11 @@
      "player": "B. Robinson",
      "pos": "RB",
      "slot": "RB",
-     "rem": 19.76,
+     "rem": 19.77,
      "state": "pending",
      "pts": 0.0,
-     "proj": 19.76,
-     "live": 19.76,
+     "proj": 19.77,
+     "live": 19.77,
      "game": "Sun 1:00 pm @ Was"
     },
     {
@@ -417,7 +417,7 @@
      "game": "Sun 8:20 pm vs Det"
     },
     {
-     "player": "L. Vegas",
+     "player": "Raiders",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.1,
@@ -438,7 +438,7 @@
    "leftScore": 0.0,
    "leftProj": 122.2,
    "rightScore": 0.0,
-   "rightProj": 112.72,
+   "rightProj": 112.71,
    "bracket": "cons",
    "leftPct": 58,
    "leftRem": 9,
@@ -561,11 +561,11 @@
      "player": "C. Watson",
      "pos": "WR",
      "slot": "WR",
-     "rem": 17.5,
+     "rem": 17.51,
      "state": "pending",
      "pts": 0.0,
-     "proj": 17.5,
-     "live": 17.5,
+     "proj": 17.51,
+     "live": 17.51,
      "game": "Sun 1:00 pm vs Mia"
     },
     {
@@ -583,22 +583,22 @@
      "player": "C. Brown",
      "pos": "RB",
      "slot": "RB",
-     "rem": 12.92,
+     "rem": 12.91,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.92,
-     "live": 12.92,
+     "proj": 12.91,
+     "live": 12.91,
      "game": "Sun 1:00 pm @ Car"
     },
     {
      "player": "I. Likely",
      "pos": "TE",
      "slot": "TE",
-     "rem": 11.5,
+     "rem": 11.49,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.5,
-     "live": 11.5,
+     "proj": 11.49,
+     "live": 11.49,
      "game": "Sun 1:00 pm vs Cle"
     },
     {
@@ -654,9 +654,9 @@
    "right": "RosterMogged",
    "rightRec": "6-8",
    "leftScore": 0.0,
-   "leftProj": 118.98,
+   "leftProj": 118.99,
    "rightScore": 0.0,
-   "rightProj": 116.62,
+   "rightProj": 116.59,
    "bracket": "cons",
    "leftPct": 52,
    "leftRem": 9,
@@ -667,11 +667,11 @@
      "player": "J. Burrow",
      "pos": "QB",
      "slot": "QB",
-     "rem": 25.69,
+     "rem": 25.7,
      "state": "pending",
      "pts": 0.0,
-     "proj": 25.69,
-     "live": 25.69,
+     "proj": 25.7,
+     "live": 25.7,
      "game": "Sun 1:00 pm @ Car"
     },
     {
@@ -752,7 +752,7 @@
      "game": "Sat 5:00 pm @ Phi"
     },
     {
-     "player": "Jaguars",
+     "player": "Jacksonville",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.44,
@@ -768,11 +768,11 @@
      "player": "K. Walker III",
      "pos": "RB",
      "slot": "RB",
-     "rem": 23.14,
+     "rem": 22.98,
      "state": "pending",
      "pts": 0.0,
-     "proj": 23.14,
-     "live": 23.14,
+     "proj": 22.98,
+     "live": 22.98,
      "game": "Mon 8:15 pm vs NE"
     },
     {
@@ -812,11 +812,11 @@
      "player": "R. Rice",
      "pos": "WR",
      "slot": "WR",
-     "rem": 10.84,
+     "rem": 10.97,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.84,
-     "live": 10.84,
+     "proj": 10.97,
+     "live": 10.97,
      "game": "Mon 8:15 pm vs NE"
     },
     {
@@ -831,7 +831,7 @@
      "game": "Thu 8:15 pm vs SF"
     },
     {
-     "player": "Chiefs",
+     "player": "K. City",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.82,
