@@ -2,7 +2,7 @@
  "v": 3,
  "week": 15,
  "tz": "ET",
- "ts": "2026-12-15T11:58:55+00:00",
+ "ts": "2026-12-15T12:18:54+00:00",
  "matchups": [
   {
    "id": "3v11",
@@ -11,11 +11,11 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 104.73,
+   "leftProj": 127.25,
    "rightScore": 0.0,
-   "rightProj": 137.91,
+   "rightProj": 137.83,
    "bracket": "champ",
-   "leftPct": 25,
+   "leftPct": 42,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -30,6 +30,17 @@
      "proj": 22.42,
      "live": 22.42,
      "game": "Mon 8:15 pm vs NE"
+    },
+    {
+     "player": "J. Gibbs",
+     "pos": "RB",
+     "slot": "RB",
+     "rem": 21.86,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 21.86,
+     "live": 21.86,
+     "game": "Sun 8:20 pm @ Min"
     },
     {
      "player": "T. McMillan",
@@ -57,11 +68,11 @@
      "player": "Packers",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 11.54,
+     "rem": 12.2,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.54,
-     "live": 11.54,
+     "proj": 12.2,
+     "live": 12.2,
      "game": "Sun 1:00 pm vs Mia"
     },
     {
@@ -191,11 +202,11 @@
      "player": "49ers",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 9.37,
+     "rem": 9.29,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.37,
-     "live": 9.37,
+     "proj": 9.29,
+     "live": 9.29,
      "game": "Thu 8:15 pm @ LAC"
     },
     {
@@ -218,11 +229,11 @@
    "right": "MELONHEADS (daniel)",
    "rightRec": "8-6",
    "leftScore": 0.0,
-   "leftProj": 119.66,
+   "leftProj": 119.92,
    "rightScore": 0.0,
-   "rightProj": 112.23,
+   "rightProj": 111.69,
    "bracket": "champ",
-   "leftPct": 56,
+   "leftPct": 57,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -283,14 +294,14 @@
      "game": "Sun 1:00 pm @ Ten"
     },
     {
-     "player": "Seattle",
+     "player": "Seahawks",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 10.79,
+     "rem": 11.05,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.79,
-     "live": 10.79,
+     "proj": 11.05,
+     "live": 11.05,
      "game": "Sat 5:00 pm @ Phi"
     },
     {
@@ -417,14 +428,14 @@
      "game": "Sun 8:20 pm vs Det"
     },
     {
-     "player": "L. Vegas",
+     "player": "Raiders",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 5.08,
+     "rem": 4.54,
      "state": "pending",
      "pts": 0.0,
-     "proj": 5.08,
-     "live": 5.08,
+     "proj": 4.54,
+     "live": 4.54,
      "game": "Sun 4:25 pm vs Den"
     }
    ]
@@ -436,9 +447,9 @@
    "right": "BDSM AI Stealth Founder",
    "rightRec": "3-11",
    "leftScore": 0.0,
-   "leftProj": 124.07,
+   "leftProj": 124.33,
    "rightScore": 0.0,
-   "rightProj": 119.48,
+   "rightProj": 119.45,
    "bracket": "cons",
    "leftPct": 54,
    "leftRem": 9,
@@ -523,6 +534,17 @@
      "game": "Sun 1:00 pm @ TB"
     },
     {
+     "player": "Browns",
+     "pos": "DEF",
+     "slot": "DEF",
+     "rem": 9.69,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 9.69,
+     "live": 9.69,
+     "game": "Sun 1:00 pm @ NYG"
+    },
+    {
      "player": "S. Shrader",
      "pos": "K",
      "slot": "K",
@@ -532,17 +554,6 @@
      "proj": 9.51,
      "live": 9.51,
      "game": "Sun 1:00 pm @ Ten"
-    },
-    {
-     "player": "Cleveland",
-     "pos": "DEF",
-     "slot": "DEF",
-     "rem": 9.43,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 9.43,
-     "live": 9.43,
-     "game": "Sun 1:00 pm @ NYG"
     }
    ],
    "rightActive": [
@@ -635,14 +646,14 @@
      "game": "Sun 1:00 pm vs Cle"
     },
     {
-     "player": "Atlanta",
+     "player": "Falcons",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 6.39,
+     "rem": 6.36,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.39,
-     "live": 6.39,
+     "proj": 6.36,
+     "live": 6.36,
      "game": "Sun 1:00 pm @ Was"
     }
    ]
@@ -654,9 +665,9 @@
    "right": "RosterMogged",
    "rightRec": "6-8",
    "leftScore": 0.0,
-   "leftProj": 117.97,
+   "leftProj": 118.07,
    "rightScore": 0.0,
-   "rightProj": 118.62,
+   "rightProj": 118.83,
    "bracket": "cons",
    "leftPct": 49,
    "leftRem": 9,
@@ -755,11 +766,11 @@
      "player": "Jaguars",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 5.2,
+     "rem": 5.3,
      "state": "pending",
      "pts": 0.0,
-     "proj": 5.2,
-     "live": 5.2,
+     "proj": 5.3,
+     "live": 5.3,
      "game": "Sun 1:00 pm @ Hou"
     }
    ],
@@ -834,11 +845,11 @@
      "player": "Chiefs",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 9.8,
+     "rem": 10.01,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.8,
-     "live": 9.8,
+     "proj": 10.01,
+     "live": 10.01,
      "game": "Mon 8:15 pm vs NE"
     },
     {
