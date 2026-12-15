@@ -118,16 +118,23 @@ def scoreboard(week=None):
     # matchup's odds against another's scores. Now a chunk that does not parse is skipped alone and the rest keep their ids.
     num = r"(-?\d+(?:\.\d+)?)"
     rx = rf"(.*?) (\d+)-(\d+)-\d+ \| \w+ {num} {num} vs {num} {num} (.*?) (\d+)-(\d+)-\d+ \|"
-    chunks = t[i:j].split("View Matchup ")[1:]
+    seg = t[i:j]
+    chunks = seg.split("View Matchup ")[1:]
     if len(chunks) != len(pairs):
         raise RuntimeError(f"scoreboard week {week}: {len(pairs)} matchup links but {len(chunks)} matchup blocks")
-    for (a, b), chunk in zip(pairs, chunks):
+    # Playoff weeks list the games under "Championship Bracket" and "Consolation Bracket" headings (a team on a bye reads
+    # "Name 9-5-0 | 2nd 0.00 0.00 vs Bye" with no View Matchup link, so it never becomes a chunk). Tag each game with its heading.
+    cons_at = seg.find("Consolation Bracket")
+    starts = [k.start() for k in re.finditer("View Matchup ", seg)]
+    brackets = [("cons" if 0 <= cons_at < s else "champ") if "Championship Bracket" in seg else None for s in starts]
+    for (a, b), chunk, bracket in zip(pairs, chunks, brackets):
         m = re.match(rx, chunk)
         if not m:
             print(f"scoreboard week {week}: could not read matchup {a}v{b}: {chunk[:120]!r}", file=sys.stderr); continue
         n1, w1, l1, c1, p1, c2, p2, n2, w2, l2 = m.groups()
         rows.append(dict(id=f"{a}v{b}", left=n1, leftRec=f"{w1}-{l1}", right=n2, rightRec=f"{w2}-{l2}",
                          leftScore=float(c1), leftProj=float(p1), rightScore=float(c2), rightProj=float(p2)))
+        if bracket: rows[-1]["bracket"] = bracket
     return week, rows
 
 
@@ -249,6 +256,40 @@ async def odds_for(page, week, mid):
 
 REG_WEEKS = 14   # the regular season's last week; the playoffs are Weeks 15, 16 and 17
 OUTLOOK_V = 1
+
+def final_seeds(out_dir, hist):
+    """The playoff seeds, 1 to 12, as team id strings: the final regular-season standings, winning percentage then points for.
+    From the standings the first playoff week was played from (its base runs through the regular season's last week), else
+    from the regular season's scores in outlook.json. Later playoff weeks cannot use their own base: the league feed's records
+    and points move on with playoff games, which do not count toward seeding."""
+    base = None
+    first = os.path.join(out_dir, f"week{REG_WEEKS + 1}.json")
+    for h in ([hist] if hist.get("week") == REG_WEEKS + 1 else []) + ([json.load(open(first, encoding="utf-8"))] if os.path.exists(first) else []):
+        if (h.get("base") or {}).get("through") == REG_WEEKS: base = h["base"]["teams"]; break
+    if base is None:
+        past = json.load(open(os.path.join(out_dir, "outlook.json"), encoding="utf-8")).get("past") or {}
+        if any(str(w) not in past for w in range(1, REG_WEEKS + 1)): return None
+        base = {}
+        for w in range(1, REG_WEEKS + 1):
+            for mid, (ls, lp, rs, rp) in past[str(w)].items():
+                for t, mine, theirs in zip(mid.split("v"), (ls, rs), (rs, ls)):
+                    b = base.setdefault(t, {"w": 0, "l": 0, "t": 0, "pf": 0.0})
+                    b["pf"] += mine; b["w" if mine > theirs else "l" if mine < theirs else "t"] += 1
+    key = lambda kv: (-(kv[1]["w"] + kv[1]["t"] / 2) / max(1, kv[1]["w"] + kv[1]["l"] + kv[1]["t"]), -kv[1]["pf"])
+    return [k for k, _ in sorted(base.items(), key=key)]
+
+def playoff_info(out_dir, week, hist):
+    """What the page needs to draw the bracket in a playoff week: the seeds, and the final score of every matchup in the playoff
+    weeks already played ({week: {matchup id: [left score, right score]}}), read from those weeks' files."""
+    seeds = final_seeds(out_dir, hist)
+    if not seeds: return None
+    results = {}
+    for w in range(REG_WEEKS + 1, week):
+        p = os.path.join(out_dir, f"week{w}.json")
+        if not os.path.exists(p): continue
+        s = (json.load(open(p, encoding="utf-8")).get("samples") or [None])[-1]
+        if s: results[str(w)] = {m["id"]: [m["leftScore"], m["rightScore"]] for m in s["matchups"]}
+    return {"seeds": seeds, "results": results}
 
 def refresh_outlook(out_dir, week, max_age_min=30):
     """outlook.json: what the page needs to play out the rest of the season for its playoff, bye and title odds. The page runs the
@@ -412,6 +453,12 @@ async def main(out_dir):
         if base: hist["base"] = base
     except Exception as e:
         print("standings base failed:", e, file=sys.stderr)
+    if week > REG_WEEKS:
+        try:
+            po = playoff_info(out_dir, week, hist)
+            if po: hist["playoffs"] = po
+        except Exception as e:
+            print("playoff info failed:", e, file=sys.stderr)
     windows = nfl_windows(week)
     if windows: hist["windows"] = windows
     windows = hist.get("windows")

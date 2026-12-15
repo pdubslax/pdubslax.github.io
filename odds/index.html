@@ -172,6 +172,51 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
   .strip .key span{white-space:nowrap}
   .strip .sub{white-space:normal}
 }
+/* Playoff weeks. The bracket: three rounds side by side, the round being played widest with its games as full cards, the others as
+   small boxes (results, byes, slots waiting on a winner). Each round splits its height evenly between its games, so a semifinal sits
+   level with the two games feeding it and the final with the semifinals. Narrower screens stack the rounds, the live one first. */
+.bk:empty,.cons:empty,.grid:empty{display:none}
+.bk,.cons{background:var(--panel);border:1px solid var(--line);padding:12px 16px 14px;display:grid;gap:10px;min-width:0}
+.bk .hd,.cons .hd{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
+.bk .lab,.cons .lab{font-family:var(--display);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cups{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--muted)}
+.cups b{font-family:var(--mono);font-weight:500;color:var(--ink);font-size:12.5px}
+.cups .k{font-family:var(--display);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.rounds{display:grid;grid-template-columns:var(--cols);gap:12px 26px}
+.rd{display:grid;grid-template-rows:auto 1fr;gap:10px;min-width:0}
+.rd .rt{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:4px;color:var(--muted)}
+.rd .rt span{font-weight:600;font-size:13px}
+.rd.cur .rt{color:var(--ink);border-bottom:2px solid var(--ink)}
+.rd .its{display:grid;grid-template-rows:repeat(var(--n),minmax(0,1fr));gap:12px;align-items:center;min-width:0}
+.mini{border:1px solid var(--line);background:var(--panel);display:grid;min-width:0;align-self:center}
+a.mini{color:inherit;text-decoration:none} a.mini:hover{border-color:var(--fav)}
+.mini .tm{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:7px 10px;font-size:14px}
+.mini .tm + .tm{border-top:1px solid var(--line)}
+.mini .sd{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:14px}
+.mini .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini .nm small{display:inline;font-family:var(--mono);font-weight:400;font-size:11.5px;color:var(--muted)}  /* inline: the page-wide .nm small rule stacks it */
+.mini .r{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mini .r b{color:var(--ink);font-weight:500}
+.mini .tm.won .nm,.mini .tm.won .r b{color:var(--win)}
+.mini .tm.out .nm{color:var(--muted);font-weight:500} .mini .tm.out .r b{color:var(--muted)}
+.mini .tm.tbd .nm{font-weight:500;color:var(--ink);white-space:normal;line-height:1.35}  /* candidates wrap rather than cut off */
+.mini .ft{font-family:var(--mono);font-size:11px;color:var(--muted);padding:3px 10px;border-top:1px solid var(--line);background:var(--grid)}
+.mini .gh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px 2px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.mini .gh + .tm{border-top:0}
+.mini.fin{background:#f6fbf7;border-color:#cfe6d6}
+.strip .seed{font-family:var(--mono);font-size:12.5px;font-weight:500;margin-right:7px;opacity:.7}
+.cons .note{font-size:12.5px;color:var(--muted)}
+.cons .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+@media (min-width:1001px){
+  .rd + .rd .its > *{position:relative}
+  .rd + .rd .its > *::before{content:"";position:absolute;right:100%;top:50%;width:26px;border-top:1px solid var(--line)}  /* a short rule back toward the round before */
+}
+@media (max-width:1000px){
+  .rounds{grid-template-columns:1fr}
+  .rd.cur{order:-1}
+  .rd .its{grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:680px){ .rd .its{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -181,6 +226,8 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
     <div><p class="eyebrow">Harry Koch Memorial Cup</p><h1>Live Fantasy Odds</h1></div>
     <div class="meta" id="meta"></div>
   </header>
+  <section class="bk" id="bracket" aria-label="Playoff bracket"></section>
+  <section class="cons" id="cons" aria-label="Consolation and placement games"></section>
   <div class="band" id="band">
     <section class="shot" id="shot" aria-label="Punishment watch"></section>
     <section class="stand" id="stand" aria-label="Projected standings"></section>
@@ -276,6 +323,9 @@ async function renderView(){
     const up = {week: nxt.week, samples: [{ts: nxt.ts, week: nxt.week, matchups: nxt.matchups}], windows: nxt.windows,
                 base: hist.base && hist.base.through === hist.week - 1 ? advance(hist.base, lastS.matchups) : null,  // this week's results carried into the week ahead
                 segments: (hist.segments||[]).map(g => ({...g, start: mv(g.start), end: mv(g.end)})), ticks: (hist.ticks||[]).map(k => ({at: mv(k.at)}))};
+    // Into the playoffs: the seeds carry over, and this week's finals join the results the bracket is drawn from.
+    const po = hist.week >= PLAYOFF_START_WEEK ? playoffsOf(hist) : null;
+    if (po) up.playoffs = {seeds: po.seeds, results: {...po.results, [hist.week]: Object.fromEntries(lastS.matchups.map(m => [m.id, [m.leftScore, m.rightScore]]))}};
     renderOnce(up, 'upcoming', topWeek); return;
   }
   renderOnce(hist, 'live', topWeek);
@@ -425,6 +475,115 @@ function simulate(base, matchups, week, out){
   }
   return res;
 }
+// ---- Playoff weeks (15 to 17): the championship bracket drawn as rounds, the games being played as full cards, the rest small.
+// Seeds come from the sampler (playoffs.seeds, the final regular-season standings) or, for the first playoff week, straight from the
+// standings it was played from. results holds the final scores of the playoff weeks already played.
+function playoffsOf(hist){
+  const p = hist.playoffs, seeds = p && p.seeds ? p.seeds.map(Number)
+    : hist.base && hist.base.through === PLAYOFF_START_WEEK - 1 ? ranked(hist.base).map(t => t.id) : null;
+  return seeds && seeds.length >= PLAYOFF_SPOTS ? {seeds, results: (p && p.results) || {}} : null;
+}
+// No reseeding: 1 meets the 4/5 winner and 2 the 3/6 winner. a and b name a seed (s) or the node whose winner fills the slot (from).
+const NODES = [
+  {k: 'QA', r: 0, a: {s: 4}, b: {s: 5}}, {k: 'QB', r: 0, a: {s: 3}, b: {s: 6}},
+  {k: 'SA', r: 1, a: {s: 1}, b: {from: 'QA'}}, {k: 'SB', r: 1, a: {s: 2}, b: {from: 'QB'}},
+  {k: 'F', r: 2, a: {from: 'SA'}, b: {from: 'SB'}}];
+const ROUNDS = ['Quarterfinals', 'Semifinals', 'Koch Cup final'];
+const sameGame = (id, a, b) => { const [x, y] = String(id).split('v').map(Number); return (x === a && y === b) || (x === b && y === a); };
+const begunOf = m => !!(m.leftScore || m.rightScore || [...(m.leftActive||[]), ...(m.rightActive||[]), ...(m.shotgun||[])].some(p => p.state === 'live' || p.state === 'final'));
+// The bracket as it stands: each node's two teams (null while a feeder game is open), its matchup this week, scores from a's side,
+// and the winner once it is final. A tied playoff game goes to the better regular-season record against the opponent; that is
+// not in the data, so the higher seed stands in.
+function resolveBracket(po, week, matchups){
+  const seedOf = {}; po.seeds.forEach((id, i) => seedOf[id] = i + 1);
+  const N = {};
+  for (const n of NODES) {
+    const wk = PLAYOFF_START_WEEK + n.r, team = sl => sl.s ? po.seeds[sl.s - 1] : N[sl.from].winner;
+    const a = team(n.a), b = team(n.b); let m = null, scores = null, state = 'future', winner = null;
+    if (a != null && b != null) {
+      if (wk < week) { const res = po.results[wk] || {}, id = Object.keys(res).find(id => sameGame(id, a, b));
+        if (id) { const [ls, rs] = res[id]; scores = +id.split('v')[0] === a ? [ls, rs] : [rs, ls]; state = 'final'; } }
+      else if (wk === week) { m = matchups.find(x => sameGame(x.id, a, b)) || null;
+        if (m) { scores = sideIds(m)[0] === a ? [m.leftScore, m.rightScore] : [m.rightScore, m.leftScore]; state = decidedOf(m) ? 'final' : 'cur'; } }
+      if (state === 'final') winner = scores[0] > scores[1] ? a : scores[1] > scores[0] ? b : (seedOf[a] < seedOf[b] ? a : b);
+    }
+    N[n.k] = {...n, wk, a, b, m, scores, state, winner};
+  }
+  return {N, seedOf};
+}
+// Cup odds: the rest of the bracket played out SIMS times. A game in progress follows Yahoo's live odds; a game nobody has played a
+// snap of, and every later round, draws each team's score around its strength from the outlook file, the same way the regular-season
+// odds did (strength pulled halfway to the league average, a per-run shock, a weekly spread). reach[k][team] counts wins of node k.
+function cupOdds(B, po, out, week){
+  if (!out || !out.teams || po.seeds.some(id => out.teams[id] == null)) return null;
+  const ids = Object.keys(out.teams), vals = ids.map(id => out.teams[id]), avg = vals.reduce((x, y) => x + y, 0) / ids.length;
+  const carry = out.carry == null ? .5 : out.carry, sd = out.sd || 22.5, shockSd = out.shock == null ? 5 : out.shock;
+  const mu = {}; ids.forEach(id => mu[id] = avg + carry * (out.teams[id] - avg));
+  let a32 = (week * 104729 + 7) >>> 0, spare = null;
+  const rnd = () => { a32 = a32 + 0x6D2B79F5 | 0; let t = Math.imul(a32 ^ a32 >>> 15, 1 | a32); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const gauss = () => { if (spare != null) { const s = spare; spare = null; return s; } let u, v, s; do { u = rnd() * 2 - 1; v = rnd() * 2 - 1; s = u * u + v * v; } while (s >= 1 || s === 0); const f = Math.sqrt(-2 * Math.log(s) / s); spare = v * f; return u * f; };
+  const reach = {}; NODES.forEach(n => reach[n.k] = {});
+  for (let s = 0; s < SIMS; s++) {
+    const sh = {}, W = {}, str = id => mu[id] + (sh[id] ?? (sh[id] = gauss() * shockSd));
+    for (const n of NODES) {
+      const x = B.N[n.k], a = n.a.s ? po.seeds[n.a.s - 1] : W[n.a.from], b = n.b.s ? po.seeds[n.b.s - 1] : W[n.b.from];
+      let w;
+      if (x.a === a && x.b === b && x.state === 'final') w = x.winner;
+      else if (x.a === a && x.b === b && x.state === 'cur' && begunOf(x.m) && x.m.leftPct != null) { const pa = sideIds(x.m)[0] === a ? x.m.leftPct : 100 - x.m.leftPct; w = rnd() * 100 < pa ? a : b; }
+      else w = str(a) + gauss() * sd > str(b) + gauss() * sd ? a : b;
+      W[n.k] = w; reach[n.k][w] = (reach[n.k][w] || 0) + 1;
+    }
+  }
+  for (const k in reach) for (const t in reach[k]) reach[k][t] = reach[k][t] / SIMS * 100;
+  return reach;
+}
+function renderPlayoffs(po, hist, last, mode, cardHtml, esc){
+  const week = hist.week, cr = week - PLAYOFF_START_WEEK, B = resolveBracket(po, week, last.matchups), {N, seedOf} = B;
+  const reach = cupOdds(B, po, outlook, week), cup = reach && reach.F;
+  const pc = v => v == null ? '' : v >= 99.5 && v < 100 ? '>99' : v > 0 && v < .5 ? '<1' : String(Math.round(v));
+  const nm = id => MANAGERS[id] || 'Team ' + id;
+  const cupTag = id => cup && cup[id] != null ? `Cup ${pc(cup[id])}%` : cup ? 'out' : '';
+  const open = m => { const [a, b] = sideIds(m); return `/odds/open/?week=${week}&mid1=${a}&mid2=${b}`; };
+  // A team line in a small box. A slot waiting on a game still in play lists who could fill it, with each one's odds of getting there.
+  const line = (n, side) => {
+    const id = side ? n.b : n.a, from = (side ? n.b : n.a) == null ? (side ? NODES.find(x => x.k === n.k).b.from : NODES.find(x => x.k === n.k).a.from) : null;
+    if (from) {
+      // Everyone who can still win the feeder, most likely first: the simulation's count when there is one, else the teams already in it.
+      const p = reach && reach[from], f = N[from];
+      const cands = p ? Object.keys(p).map(Number).filter(c => p[c] >= .5).sort((x, y) => p[y] - p[x]) : [f.a, f.b].filter(x => x != null);
+      return `<div class="tm tbd"><span class="sd">${cands.map(c => seedOf[c]).sort((x, y) => x - y).join('/') || '?'}</span><span class="nm">${cands.length ? cands.map(c => `${esc(nm(c))}${p ? ` <small>${pc(p[c])}%</small>` : ''}`).join(' · ') : 'TBD'}</span><span class="r"></span></div>`; }
+    const sc = n.scores ? n.scores[side] : null, won = n.state === 'final' && n.winner === id, lost = n.state === 'final' && n.winner !== id;
+    const bye = n.r === 1 && (side ? NODES.find(x => x.k === n.k).b : NODES.find(x => x.k === n.k).a).s;  // the 1 and 2 seeds sat out round one
+    const right = n.state === 'final' ? `<b>${sc.toFixed(2)}</b>` : `${bye && cr < 1 ? 'bye · ' : ''}${esc(cupTag(id))}`;
+    return `<div class="tm${won ? ' won' : lost ? ' out' : ''}"><span class="sd">${seedOf[id]}</span><span class="nm">${esc(nm(id))}</span><span class="r">${right}</span></div>`;
+  };
+  const when = n => n.state === 'final' ? `Final · Week ${n.wk}` : n.state === 'cur' ? `Week ${n.wk} · in play` : `Week ${n.wk}`;
+  const feeds = n => { const d = NODES.find(x => x.k === n.k);  // what an open slot is waiting on
+    return ['a', 'b'].filter(k => d[k].from && n[k] == null).map(k => { const f = N[d[k].from];
+      return f.r ? 'semifinal' : `${seedOf[f.a]} v ${seedOf[f.b]}`; }).reduce((t, x, i, all) => i ? (x === all[0] ? 'both semifinal winners' : t + ' and ' + x) : 'winner of ' + x, ''); };
+  const mini = n => `<div class="mini${n.state === 'final' ? ' fin' : ''}">${line(n, 0)}${line(n, 1)}<div class="ft">${when(n)}${feeds(n) ? ' · ' + feeds(n) : ''}</div></div>`;
+  const item = n => n.wk === week && n.m ? cardHtml(n.m, seedOf) : mini(n);
+  const cols = ROUNDS.map((_, r) => r === cr ? '1.6fr' : r === 2 ? '.8fr' : '1fr').join(' ');
+  const rounds = ROUNDS.map((t, r) => { const its = NODES.filter(n => n.r === r).map(n => N[n.k]);
+    return `<div class="rd${r === cr ? ' cur' : ''}"><div class="rt">${t} <span>· Week ${PLAYOFF_START_WEEK + r}</span></div><div class="its" style="--n:${its.length}">${its.map(item).join('')}</div></div>`; }).join('');
+  const alive = po.seeds.slice(0, PLAYOFF_SPOTS).filter(id => cup && cup[id] > 0).sort((x, y) => cup[y] - cup[x]);
+  const cups = cup ? `<div class="cups"><span class="k">Cup odds</span>${alive.map(id => `<span>${esc(nm(id))} <b>${pc(cup[id])}%</b></span>`).join('')}</div>` : '';
+  document.getElementById('bracket').innerHTML = `<div class="hd"><span class="lab">Koch Cup bracket</span>${cups}</div><div class="rounds" style="--cols:${cols}">${rounds}</div>`;
+  // Every other game this week, small: placement games between eliminated playoff teams, and the consolation bracket (7 to 12), whose
+  // winner gets the buy-in back and whose losers play on toward the last-place punishment. Round one's byes are listed too.
+  const used = new Set(NODES.map(n => N[n.k].m).filter(Boolean).map(m => m.id));
+  const others = last.matchups.filter(m => !used.has(m.id));
+  const playing = new Set(last.matchups.flatMap(sideIds));
+  const consByes = cr === 0 ? po.seeds.slice(PLAYOFF_SPOTS).filter(id => !playing.has(id)) : [];
+  const label = m => { const [a, b] = sideIds(m); return seedOf[a] <= PLAYOFF_SPOTS && seedOf[b] <= PLAYOFF_SPOTS ? (cr === 1 ? '5th place game' : cr === 2 ? '3rd place game' : 'Placement') : 'Consolation'; };
+  const tl = (m, side) => { const id = sideIds(m)[side], pct = side ? 100 - m.leftPct : m.leftPct, sc = side ? m.rightScore : m.leftScore, pj = side ? m.rightProj : m.leftProj;
+    const d = decidedOf(m), won = d && (side ? m.rightScore > m.leftScore : m.leftScore > m.rightScore);
+    return `<div class="tm${d ? (won ? ' won' : ' out') : ''}"><span class="sd">${seedOf[id] || ''}</span><span class="nm">${esc(nm(id))}</span><span class="r">${mode === 'upcoming' ? `${pj.toFixed(1)} proj` : `<b>${sc.toFixed(2)}</b> · ${pj.toFixed(1)}`}${d ? '' : ` · <b>${pct}%</b>`}</span></div>`; };
+  const game = m => `<a class="mini${decidedOf(m) ? ' fin' : ''}" href="${open(m)}" target="_blank" rel="noopener"><div class="gh"><span class="chip${decidedOf(m) ? ' lock' : ''}">${decidedOf(m) ? '✅ Decided' : mode === 'upcoming' ? 'Upcoming' : 'Live'}</span><span>${label(m)}</span></div>${tl(m, 0)}${tl(m, 1)}</a>`;
+  const byeBox = id => `<div class="mini bye"><div class="gh"><span class="chip">Bye</span><span>Consolation</span></div><div class="tm"><span class="sd">${seedOf[id]}</span><span class="nm">${esc(nm(id))}</span><span class="r">safe from last place</span></div></div>`;
+  const sorted = others.slice().sort((x, y) => Math.min(...sideIds(x).map(i => seedOf[i] || 99)) - Math.min(...sideIds(y).map(i => seedOf[i] || 99)));
+  document.getElementById('cons').innerHTML = others.length || consByes.length ? `<div class="hd"><span class="lab">${cr === 0 ? 'Consolation bracket' : 'Other games'}</span><span class="note">Consolation winner gets the buy-in back; the losers play on toward last place.</span></div><div class="games">${sorted.map(game).join('')}${consByes.map(byeBox).join('')}</div>` : '';
+}
 const DAYS = {Tue:0,Wed:1,Thu:2,Fri:3,Sat:4,Sun:5,Mon:6};  // a fantasy week runs Tuesday to Monday, so a Wednesday game (Thanksgiving Eve) comes before Thursday's
 const dayOf = a => ((a.game||'').match(/^(Thu|Fri|Sat|Sun|Mon|Tue|Wed)/)||[])[1];
 // The next game day across a whole slate, so 'still to come' lists only the players in the next games (Thursday's starters, say).
@@ -546,7 +705,8 @@ function render(hist, mode, curWeek){
   const dstr = (a,b) => { if(a==null||b==null) return ''; const d=b-a; const s=(d>0?'+':'')+d; return `<span class="delta ${d>0?'up':d<0?'down':''}">${s===''?'':s}</span>`; };
   const upDay = nextDay(last.matchups);
   const anyLive = last.matchups.some(m => [...(m.leftActive||[]), ...(m.rightActive||[])].some(a => a.state==='live'));
-  document.getElementById('grid').innerHTML = cards.map(({m}) => {
+  // One matchup card. In a playoff week seedOf maps team id to seed, shown before each name.
+  const cardHtml = (m, seedOf) => {
     const lp = m.leftPct, rp = 100-lp; const leftFav = lp>=rp;
     // Current favorite always on top; the chart is drawn from the top team's point of view, so a crossover shows where they took the lead.
     const flip = lp < 50;
@@ -562,20 +722,27 @@ function render(hist, mode, curWeek){
     // While anyone in the league is on the field, only live players show; staging the next game day's starters is for the quiet stretches between windows.
     const pick = act => { const a = act||[]; const live = a.filter(x=>x.state==='live'); if (live.length || anyLive) return live.slice().sort((x,y) => Math.abs((y.live ?? y.proj) - y.proj) - Math.abs((x.live ?? x.proj) - x.proj)).slice(0, 3); return a.filter(x=>x.state==='pending' && (!upDay || dayOf(x)===upDay)).slice(0, 3); };  // live: the three furthest from their pregame projection (the ones moving the odds); staged: the three biggest projections
     const keys = (act,rem) => `<b>${rem} left</b>` + pick(act).map(a=>`<span>${esc(a.pos||a.slot)} ${esc(a.player)}${ptsTag(a)}</span>`).join('');
-    const strip=(first,name,rec,pct,score,proj,rem,fav,cls,act)=>`<div class="strip ${cls} ${fav?'isfav':'isdog'}"><div class="pct">${pct}<small>%</small></div><div class="mid"><div class="nm" title="${esc(name)}">${esc(first||name)}<span class="rec">${esc(rec)}</span></div><div class="sub"><span><b>${score.toFixed(2)}</b> now</span> <span>· ${proj.toFixed(2)} proj</span></div></div><div class="key">${keys(act,rem)}</div></div>`;
-    const leadName = shortName(m, lm>=0?0:1); const [ida, idb] = sideIds(m);
+    const [ida, idb] = sideIds(m), sd = side => seedOf && seedOf[side ? idb : ida] ? `<span class="seed">${seedOf[side ? idb : ida]}</span>` : '';
+    const strip=(first,name,rec,pct,score,proj,rem,fav,cls,act,side)=>`<div class="strip ${cls} ${fav?'isfav':'isdog'}"><div class="pct">${pct}<small>%</small></div><div class="mid"><div class="nm" title="${esc(name)}">${sd(side)}${esc(first||name)}<span class="rec">${esc(rec)}</span></div><div class="sub"><span><b>${score.toFixed(2)}</b> now</span> <span>· ${proj.toFixed(2)} proj</span></div></div><div class="key">${keys(act,rem)}</div></div>`;
+    const leadName = shortName(m, lm>=0?0:1);
     const cm = m.leftScore-m.rightScore; const nowName = shortName(m, cm>=0?0:1);
     return `<a class="card${decided?' done':''}" href="/odds/open/?week=${hist.week}&mid1=${ida}&mid2=${idb}" target="_blank" rel="noopener">
       <div class="rowtop">${decided?'<span class="chip lock">✅ Decided</span>':mode==='upcoming'?'<span class="chip">Upcoming</span>':'<span class="chip">Live</span>'}<span>proj margin <b>${Math.abs(lm).toFixed(2)}</b> · ${esc(leadName)}</span></div>
-      ${flip ? strip(firstName(m,1),m.right,m.rightRec,rp,m.rightScore,m.rightProj,m.rightRem,true,'top',m.rightActive) : strip(firstName(m,0),m.left,m.leftRec,lp,m.leftScore,m.leftProj,m.leftRem,true,'top',m.leftActive)}
+      ${flip ? strip(firstName(m,1),m.right,m.rightRec,rp,m.rightScore,m.rightProj,m.rightRem,true,'top',m.rightActive,1) : strip(firstName(m,0),m.left,m.leftRec,lp,m.leftScore,m.leftProj,m.leftRem,true,'top',m.leftActive,0)}
       <div class="chart" data-id="${m.id}" data-top="${esc(flip ? shortName(m,1) : shortName(m,0))}">${spark(vals, m.id)}</div>
-      ${flip ? strip(firstName(m,0),m.left,m.leftRec,lp,m.leftScore,m.leftProj,m.leftRem,false,'bot',m.leftActive) : strip(firstName(m,1),m.right,m.rightRec,rp,m.rightScore,m.rightProj,m.rightRem,false,'bot',m.rightActive)}
+      ${flip ? strip(firstName(m,0),m.left,m.leftRec,lp,m.leftScore,m.leftProj,m.leftRem,false,'bot',m.leftActive,0) : strip(firstName(m,1),m.right,m.rightRec,rp,m.rightScore,m.rightProj,m.rightRem,false,'bot',m.rightActive,1)}
     </a>`;
-  }).join('');
+  };
+  const po = hist.week >= PLAYOFF_START_WEEK ? playoffsOf(hist) : null;
+  if (po) { document.getElementById('grid').innerHTML = ''; renderPlayoffs(po, hist, last, mode, cardHtml, esc); }
+  else {
+    document.getElementById('bracket').innerHTML = ''; document.getElementById('cons').innerHTML = '';
+    document.getElementById('grid').innerHTML = cards.map(({m}) => cardHtml(m)).join('');
+  }
   // Projected standings: only for the latest week (not when looking back at an earlier one), and only when its file carries the
   // standings it was played from.
   const st = document.getElementById('stand');
-  if (hist.week !== curWeek || !hist.base || hist.base.through !== hist.week - 1) st.innerHTML = '';
+  if (hist.week !== curWeek || hist.week >= PLAYOFF_START_WEEK || !hist.base || hist.base.through !== hist.week - 1) st.innerHTML = '';  // playoff games do not count toward the standings
   else {
     const was = {}; ranked(hist.base).forEach((t, i) => was[t.id] = i + 1);
     const now = ranked(advance(hist.base, last.matchups));
@@ -601,7 +768,7 @@ function render(hist, mode, curWeek){
   }
   document.getElementById('band').classList.toggle('solo', !st.innerHTML);
 }
-const grid = document.getElementById('grid');
+const grid = document.querySelector('.wrap');  // the chart hover and touch handlers cover the bracket's cards as well as the grid's
 let hoverRaf = null;
 // Hover over a chart: a guide line follows the cursor and the readout interpolates between samples.
 function showHover(c, clientX){
