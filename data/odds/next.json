@@ -2,7 +2,7 @@
  "v": 4,
  "week": 15,
  "tz": "ET",
- "ts": "2026-12-15T23:06:07+00:00",
+ "ts": "2026-12-15T23:26:08+00:00",
  "matchups": [
   {
    "id": "3v11",
@@ -449,7 +449,7 @@
    "leftScore": 0.0,
    "leftProj": 123.77,
    "rightScore": 0.0,
-   "rightProj": 114.72,
+   "rightProj": 115.27,
    "bracket": "cons",
    "leftPct": 57,
    "leftRem": 9,
@@ -646,15 +646,15 @@
      "game": "Sun 1:00 pm vs Cle"
     },
     {
-     "player": "Falcons",
+     "player": "Ravens",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 6.28,
+     "rem": 6.83,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.28,
-     "live": 6.28,
-     "game": "Sun 1:00 pm @ Was"
+     "proj": 6.83,
+     "live": 6.83,
+     "game": "Sun 1:00 pm @ Pit"
     }
    ]
   },
