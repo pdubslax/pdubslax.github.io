@@ -155,6 +155,7 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
 .meta .crumbs b{color:var(--ink)}
 .meta .crumbs .wk{color:var(--muted);margin-right:2px}
 .meta .crumbs a:hover{text-decoration:underline}
+.meta .crumbs .po{color:var(--alt);font-weight:700}
 /* A narrow card (the tight end of the two- and three-column grids) has no room for the key-player column beside the name and scores,
    so it drops below them as a wrapping row, as on phones. Two lines stay reserved so strips and charts still line up across a row. */
 @container (max-width:370px){
@@ -620,7 +621,8 @@ function render(hist, mode, curWeek){
   const topWeek = Math.max(hist.week, curWeek);  // curWeek is the highest week with a board (the week ahead once previewed)
   const weeks = []; for (let w = FIRST_WEEK; w <= topWeek; w++) weeks.push(w);
   // Breadcrumb: every week number, the one on screen in bold; identical in every mode (no 'current' or 'back' link).
-  const crumbs = weeks.map(w => w === hist.week ? `<b>${w}</b>` : `<a href="#week${w}" data-week="${w}">${w}</a>`).join(' · ');
+  const crumbs = weeks.map(w => { const po = w >= PLAYOFF_START_WEEK ? ' class="po" title="Playoffs"' : '';  // playoff weeks in the bracket's gold
+    return w === hist.week ? `<b${po}>${w}</b>` : `<a href="#week${w}" data-week="${w}"${po}>${w}</a>`; }).join(' · ');
   const status = mode === 'past' ? 'final' : mode === 'upcoming' ? `projections as of <b>${esc(fmtT(last.ts))}</b>` : `<span class="live"><i></i>${fresh ? 'last check' : 'last sample'} <b>${esc(fmtT(last.ts))}</b> (${ago(last.ts)})</span>`;
   document.getElementById('meta').innerHTML = `<span class="crumbs"><span class="wk">Week</span> ${crumbs}</span><span>${status}</span>`;
   // blowout ribbon: projected margin, biggest first
