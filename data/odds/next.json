@@ -2,7 +2,7 @@
  "v": 4,
  "week": 15,
  "tz": "ET",
- "ts": "2026-12-15T20:26:07+00:00",
+ "ts": "2026-12-15T20:46:07+00:00",
  "matchups": [
   {
    "id": "3v11",
@@ -11,9 +11,9 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 134.3,
+   "leftProj": 134.31,
    "rightScore": 0.0,
-   "rightProj": 134.34,
+   "rightProj": 134.37,
    "bracket": "champ",
    "leftPct": 50,
    "leftRem": 9,
@@ -35,11 +35,11 @@
      "player": "P. Mahomes",
      "pos": "QB",
      "slot": "QB",
-     "rem": 22.11,
+     "rem": 22.12,
      "state": "pending",
      "pts": 0.0,
-     "proj": 22.11,
-     "live": 22.11,
+     "proj": 22.12,
+     "live": 22.12,
      "game": "Mon 8:15 pm vs NE"
     },
     {
@@ -147,11 +147,11 @@
      "player": "T. Pollard",
      "pos": "RB",
      "slot": "RB",
-     "rem": 18.41,
+     "rem": 18.44,
      "state": "pending",
      "pts": 0.0,
-     "proj": 18.41,
-     "live": 18.41,
+     "proj": 18.44,
+     "live": 18.44,
      "game": "Sun 1:00 pm vs Ind"
     },
     {
@@ -229,7 +229,7 @@
    "right": "MELONHEADS (daniel)",
    "rightRec": "8-6",
    "leftScore": 0.0,
-   "leftProj": 123.26,
+   "leftProj": 123.23,
    "rightScore": 0.0,
    "rightProj": 121.18,
    "bracket": "champ",
@@ -319,11 +319,11 @@
      "player": "T. Warren",
      "pos": "TE",
      "slot": "TE",
-     "rem": 10.31,
+     "rem": 10.28,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.31,
-     "live": 10.31,
+     "proj": 10.28,
+     "live": 10.28,
      "game": "Sun 1:00 pm @ Ten"
     },
     {
@@ -447,9 +447,9 @@
    "right": "BDSM AI Stealth Founder",
    "rightRec": "3-11",
    "leftScore": 0.0,
-   "leftProj": 123.39,
+   "leftProj": 123.25,
    "rightScore": 0.0,
-   "rightProj": 115.24,
+   "rightProj": 115.11,
    "bracket": "cons",
    "leftPct": 57,
    "leftRem": 9,
@@ -482,11 +482,11 @@
      "player": "M. Golden",
      "pos": "WR",
      "slot": "WR",
-     "rem": 17.5,
+     "rem": 17.36,
      "state": "pending",
      "pts": 0.0,
-     "proj": 17.5,
-     "live": 17.5,
+     "proj": 17.36,
+     "live": 17.36,
      "game": "Sun 1:00 pm vs Mia"
     },
     {
@@ -572,11 +572,11 @@
      "player": "C. Watson",
      "pos": "WR",
      "slot": "WR",
-     "rem": 17.88,
+     "rem": 17.75,
      "state": "pending",
      "pts": 0.0,
-     "proj": 17.88,
-     "live": 17.88,
+     "proj": 17.75,
+     "live": 17.75,
      "game": "Sun 1:00 pm vs Mia"
     },
     {
@@ -665,9 +665,9 @@
    "right": "RosterMogged",
    "rightRec": "6-8",
    "leftScore": 0.0,
-   "leftProj": 120.29,
+   "leftProj": 120.45,
    "rightScore": 0.0,
-   "rightProj": 126.52,
+   "rightProj": 126.51,
    "bracket": "cons",
    "leftPct": 45,
    "leftRem": 9,
@@ -689,11 +689,11 @@
      "player": "J. Jacobs",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 17.2,
+     "rem": 17.36,
      "state": "pending",
      "pts": 0.0,
-     "proj": 17.2,
-     "live": 17.2,
+     "proj": 17.36,
+     "live": 17.36,
      "game": "Sun 1:00 pm vs Mia"
     },
     {
@@ -790,11 +790,11 @@
      "player": "K. Walker III",
      "pos": "RB",
      "slot": "RB",
-     "rem": 22.4,
+     "rem": 22.39,
      "state": "pending",
      "pts": 0.0,
-     "proj": 22.4,
-     "live": 22.4,
+     "proj": 22.39,
+     "live": 22.39,
      "game": "Mon 8:15 pm vs NE"
     },
     {
@@ -886,17 +886,17 @@
   {
    "rank": 2,
    "score": 0.0,
-   "proj": 124.96
+   "proj": 124.93
   },
   {
    "rank": 8,
    "score": 0.0,
-   "proj": 111.25
+   "proj": 111.21
   },
   {
    "rank": 7,
    "score": 0.0,
-   "proj": 133.42
+   "proj": 133.32
   }
  ],
  "windows": [
