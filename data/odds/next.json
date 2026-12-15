@@ -2,7 +2,7 @@
  "v": 3,
  "week": 15,
  "tz": "ET",
- "ts": "2026-12-15T10:37:59+00:00",
+ "ts": "2026-12-15T10:58:00+00:00",
  "matchups": [
   {
    "id": "3v11",
@@ -752,7 +752,7 @@
      "game": "Sat 5:00 pm @ Phi"
     },
     {
-     "player": "Jacksonville",
+     "player": "Jaguars",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.44,
@@ -831,7 +831,7 @@
      "game": "Thu 8:15 pm vs SF"
     },
     {
-     "player": "K. City",
+     "player": "Chiefs",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.82,
