@@ -102,6 +102,8 @@ def advance_base(base, matchups):
             teams[a if ls > rs else b]["w"] += 1; teams[b if ls > rs else a]["l"] += 1
     return {"through": base["through"] + 1, "teams": teams}
 
+BYES = {}  # week -> [{rank, score, proj}] for teams on a playoff bye, filled by scoreboard()
+
 def scoreboard(week=None):
     week = week or current_week()
     raw = get(f"{BASE}?matchup_week={week}&module=matchups&lhst=matchups")
@@ -127,6 +129,9 @@ def scoreboard(week=None):
     cons_at = seg.find("Consolation Bracket")
     starts = [k.start() for k in re.finditer("View Matchup ", seg)]
     brackets = [("cons" if 0 <= cons_at < s else "champ") if "Championship Bracket" in seg else None for s in starts]
+    # The bye teams' projections too (rank is the final regular-season rank, so the seed): the page's playoff odds lean on this
+    # week's projections, and a team on a bye has none anywhere else.
+    BYES[week] = [dict(rank=int(r), score=float(c), proj=float(pj)) for r, c, pj in re.findall(rf"\d+-\d+-\d+ \| (\d+)(?:st|nd|rd|th) {num} {num} vs Bye", seg)]
     for (a, b), chunk, bracket in zip(pairs, chunks, brackets):
         m = re.match(rx, chunk)
         if not m:
@@ -342,7 +347,7 @@ def refresh_outlook(out_dir, week, max_age_min=30):
 # knows these times need no correcting.
 YAHOO_TZ, TZ_LABEL = "America/New_York", "ET"
 
-PREVIEW_V = 3  # bump to force a refresh of next.json after a format change
+PREVIEW_V = 4  # bump to force a refresh of next.json after a format change
 
 async def preview_next(out_dir, nweek, max_age_min=15):
     """Snapshot next week's matchups (odds, projections, starters) so the page can stage the upcoming slate. Refreshed at most every max_age_min.
@@ -374,7 +379,7 @@ async def preview_next(out_dir, nweek, max_age_min=15):
                 row["shotgun"] = shotgun_entries(rows_, row["left"], row["right"])
                 row["leftActive"] = active_starters(rows_, "L"); row["rightActive"] = active_starters(rows_, "R")
         await browser.close()
-    json.dump(dict(v=PREVIEW_V, week=nweek, tz=TZ_LABEL, ts=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), matchups=rows, windows=nfl_windows(nweek)), open(path, "w"), ensure_ascii=False, indent=1)
+    json.dump(dict(v=PREVIEW_V, week=nweek, tz=TZ_LABEL, ts=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), matchups=rows, byes=BYES.get(nweek, []), windows=nfl_windows(nweek)), open(path, "w"), ensure_ascii=False, indent=1)
     print(f"next week {nweek}: {len(rows)} matchups previewed")
 
 def healed_pct(m):
@@ -441,6 +446,7 @@ async def main(out_dir):
     path = os.path.join(out_dir, f"week{week}.json")
     hist = json.load(open(path)) if os.path.exists(path) else {"week": week, "samples": []}
     hist.update(meta); hist["tz"] = TZ_LABEL
+    if BYES.get(week): hist["byes"] = BYES[week]
     # Standings entering the week. Refreshed every pass while the feed is exactly one week behind (stat corrections land midweek);
     # left alone once the feed has moved on, so a finished week keeps the base it was played from.
     try:

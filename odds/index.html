@@ -16,7 +16,7 @@ permalink: /odds/
 <style>
 /* Layout: scoreboard wall. One header strip, a punishment panel (blowout race + shotgun watch), then a grid of matchup tiles that stack on phones. */
 :root{
-  --bg:#ffffff; --panel:#ffffff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb;
+  --bg:#ffffff; --panel:#ffffff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --wire:#9ca3af;
   --fav:#1d4ed8; --fav-soft:#e8eefc; --dog:#6b7280; --dog-soft:#f3f4f6; --up:#1d4ed8; --down:#9ca3af; --grid:#f3f4f7;
   --risk:#b45309; --risk-soft:#fff3e0; --lock:#b91c1c; --lock-soft:#fdecec; --win:#15803d; --win-soft:#e6f4ea; --alt:#b7791f; --alt-soft:#fdf0c2;
   --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -207,9 +207,16 @@ a.mini{color:inherit;text-decoration:none} a.mini:hover{border-color:var(--fav)}
 .strip .seed{font-family:var(--mono);font-size:12.5px;font-weight:500;margin-right:7px;opacity:.7}
 .bk .note,.cons .note{font-size:12.5px;color:var(--muted);margin-top:-4px}
 .cons .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.rd .its > .slot{display:grid;align-items:center;align-self:stretch;min-width:0;position:relative}
+/* Bracket lines (side-by-side layout only): every game runs a rule half the column gap to the right, and every later game one half the
+   gap back from the left. Where two games feed one (semifinals into the final) the rules turn and meet at the midpoint between them.
+   A slot fills its whole row, so its middle is the row's middle whatever the box inside it measures. */
 @media (min-width:1001px){
-  .rd + .rd .its > *{position:relative}
-  .rd + .rd .its > *::before{content:"";position:absolute;right:100%;top:50%;width:26px;border-top:1px solid var(--line)}  /* a short rule back toward the round before */
+  .rd .slot::before,.rd .slot::after{content:"";position:absolute;width:13px;border:0 solid var(--wire)}
+  .rd + .rd .slot::before{right:100%;top:50%;border-top-width:1px}
+  .rd.straight .slot::after{left:100%;top:50%;border-top-width:1px}
+  .rd.join .slot:nth-child(odd)::after{left:100%;top:50%;height:calc(50% + 6px);border-top-width:1px;border-right-width:1px}
+  .rd.join .slot:nth-child(even)::after{left:100%;bottom:50%;height:calc(50% + 6px);border-bottom-width:1px;border-right-width:1px}
 }
 @media (max-width:1000px){
   .rounds{grid-template-columns:1fr}
@@ -321,7 +328,7 @@ async function renderView(){
   }
   if (hasNext) {
     const shift = 7*86400000, mv = s => new Date(new Date(s).getTime() + shift).toISOString();
-    const up = {week: nxt.week, samples: [{ts: nxt.ts, week: nxt.week, matchups: nxt.matchups}], windows: nxt.windows,
+    const up = {week: nxt.week, byes: nxt.byes, samples: [{ts: nxt.ts, week: nxt.week, matchups: nxt.matchups}], windows: nxt.windows,
                 base: hist.base && hist.base.through === hist.week - 1 ? advance(hist.base, lastS.matchups) : null,  // this week's results carried into the week ahead
                 segments: (hist.segments||[]).map(g => ({...g, start: mv(g.start), end: mv(g.end)})), ticks: (hist.ticks||[]).map(k => ({at: mv(k.at)}))};
     // Into the playoffs: the seeds carry over, and this week's finals join the results the bracket is drawn from.
@@ -518,14 +525,16 @@ function resolveBracket(po, week, matchups, nodes){
   }
   return {N, seedOf};
 }
-// Title odds: the rest of a bracket played out SIMS times. A game in progress follows Yahoo's live odds; a game nobody has played a
-// snap of, and every later round, draws each team's score around its strength from the outlook file, the same way the regular-season
-// odds did (strength pulled halfway to the league average, a per-run shock, a weekly spread). reach[k][team] counts wins of node k.
-function cupOdds(B, po, out, week, nodes){
+// Title odds: the rest of a bracket played out SIMS times. This week's games follow Yahoo's odds (pregame or live). Every later round
+// draws each team's score around its strength (pulled halfway to the league average, a per-run shock, a weekly spread), where
+// strength is half its season scoring from the outlook file and half Yahoo's projection for it this week (wkProj, byes included), so
+// a lineup that got better or worse late counts. Checked against FantasyPros' champion odds before Week 15: season scoring alone
+// had Patrick 19% to their 10% and Skylar 11% to their 17%; the blend lands within 2 points of every team.
+function cupOdds(B, po, out, week, nodes, wkProj){
   if (!out || !out.teams || po.seeds.some(id => out.teams[id] == null)) return null;
   const ids = Object.keys(out.teams), vals = ids.map(id => out.teams[id]), avg = vals.reduce((x, y) => x + y, 0) / ids.length;
   const carry = out.carry == null ? .5 : out.carry, sd = out.sd || 22.5, shockSd = out.shock == null ? 5 : out.shock;
-  const mu = {}; ids.forEach(id => mu[id] = avg + carry * (out.teams[id] - avg));
+  const mu = {}; ids.forEach(id => { const pj = wkProj && wkProj[id]; mu[id] = avg + carry * ((pj ? (out.teams[id] + pj) / 2 : out.teams[id]) - avg); });
   let a32 = (week * 104729 + 7) >>> 0, spare = null;
   const rnd = () => { a32 = a32 + 0x6D2B79F5 | 0; let t = Math.imul(a32 ^ a32 >>> 15, 1 | a32); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const gauss = () => { if (spare != null) { const s = spare; spare = null; return s; } let u, v, s; do { u = rnd() * 2 - 1; v = rnd() * 2 - 1; s = u * u + v * v; } while (s >= 1 || s === 0); const f = Math.sqrt(-2 * Math.log(s) / s); spare = v * f; return u * f; };
@@ -536,7 +545,7 @@ function cupOdds(B, po, out, week, nodes){
       const x = B.N[n.k], a = n.a.s ? po.seeds[n.a.s - 1] : W[n.a.from], b = n.b.s ? po.seeds[n.b.s - 1] : W[n.b.from];
       let w;
       if (x.a === a && x.b === b && x.state === 'final') w = x.winner;
-      else if (x.a === a && x.b === b && x.state === 'cur' && begunOf(x.m) && x.m.leftPct != null) { const pa = sideIds(x.m)[0] === a ? x.m.leftPct : 100 - x.m.leftPct; w = rnd() * 100 < pa ? a : b; }
+      else if (x.a === a && x.b === b && x.state === 'cur' && x.m.leftPct != null) { const pa = sideIds(x.m)[0] === a ? x.m.leftPct : 100 - x.m.leftPct; w = rnd() * 100 < pa ? a : b; }
       else w = str(a) + gauss() * sd > str(b) + gauss() * sd ? a : b;
       W[n.k] = w; reach[n.k][w] = (reach[n.k][w] || 0) + 1;
     }
@@ -549,9 +558,11 @@ function renderPlayoffs(po, hist, last, mode, cardHtml, esc){
   const pc = v => v == null ? '' : v >= 99.5 && v < 100 ? '>99' : v > 0 && v < .5 ? '<1' : String(Math.round(v));
   const nm = id => MANAGERS[id] || 'Team ' + id;
   let seedOf = {};
+  const wkProj = {}; for (const m of last.matchups) { const [a, b] = sideIds(m); wkProj[a] = m.leftProj; wkProj[b] = m.rightProj; }
+  for (const y of hist.byes || []) if (po.seeds[y.rank - 1] != null) wkProj[po.seeds[y.rank - 1]] = y.proj;
   for (const D of BRACKETS) {
     const B = resolveBracket(po, week, last.matchups, D.nodes), {N} = B; seedOf = B.seedOf;
-    const reach = cupOdds(B, po, outlook, week, D.nodes), cup = reach && reach[D.nodes[D.nodes.length - 1].k];
+    const reach = cupOdds(B, po, outlook, week, D.nodes, wkProj), cup = reach && reach[D.nodes[D.nodes.length - 1].k];
     const tag = id => cup && cup[id] != null ? `${D.tag} ${pc(cup[id])}%` : cup ? 'out' : '';
     const def = k => D.nodes.find(x => x.k === k);
     // The seeds that can still fill a slot: its seed, the team that won its feeder, or everyone still alive in the feeder.
@@ -570,8 +581,10 @@ function renderPlayoffs(po, hist, last, mode, cardHtml, esc){
     const mini = n => `<div class="mini${n.state === 'final' ? ' fin' : ''}">${line(n, 0)}${line(n, 1)}<div class="ft">${when(n)}</div></div>`;
     const item = n => n.wk === week && n.m ? cardHtml(n.m, seedOf) : mini(n);
     const cols = D.rounds.map((_, r) => r === cr ? '1.6fr' : r === 2 ? '.8fr' : '1fr').join(' ');
+    const per = r => D.nodes.filter(n => n.r === r).length;  // a round feeding one with fewer games joins its pairs; otherwise lines run straight across
     const rounds = D.rounds.map((t, r) => { const its = D.nodes.filter(n => n.r === r).map(n => N[n.k]);
-      return `<div class="rd${r === cr ? ' cur' : ''}"><div class="rt">${t} <span>· Week ${PLAYOFF_START_WEEK + r}</span></div><div class="its" style="--n:${its.length}">${its.map(item).join('')}</div></div>`; }).join('');
+      const link = r === D.rounds.length - 1 ? '' : per(r + 1) < per(r) ? ' join' : ' straight';
+      return `<div class="rd${r === cr ? ' cur' : ''}${link}"><div class="rt">${t} <span>· Week ${PLAYOFF_START_WEEK + r}</span></div><div class="its" style="--n:${its.length}">${its.map(n => `<div class="slot">${item(n)}</div>`).join('')}</div></div>`; }).join('');
     const alive = po.seeds.slice(D.top, D.top + PLAYOFF_SPOTS).filter(id => cup && cup[id] > 0).sort((x, y) => cup[y] - cup[x]);
     const cups = cup ? `<div class="cups"><span class="k">${D.odds}</span>${alive.map(id => `<span>${esc(nm(id))} <b>${pc(cup[id])}%</b></span>`).join('')}</div>` : '';
     D.nodes.forEach(n => N[n.k].m && used.add(N[n.k].m.id));
