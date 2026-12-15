@@ -2,7 +2,7 @@
  "v": 4,
  "week": 15,
  "tz": "ET",
- "ts": "2026-12-15T16:05:21+00:00",
+ "ts": "2026-12-15T16:25:21+00:00",
  "matchups": [
   {
    "id": "3v11",
@@ -316,7 +316,7 @@
      "game": "Sun 1:00 pm @ Ten"
     },
     {
-     "player": "Seahawks",
+     "player": "Seattle",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 10.81,
@@ -428,7 +428,7 @@
      "game": "Sat 8:20 pm vs Chi"
     },
     {
-     "player": "Bills",
+     "player": "Buffalo",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.43,
@@ -523,7 +523,7 @@
      "game": "Sun 1:00 pm @ TB"
     },
     {
-     "player": "Browns",
+     "player": "Cleveland",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.66,
@@ -646,7 +646,7 @@
      "game": "Sun 1:00 pm vs Cle"
     },
     {
-     "player": "Falcons",
+     "player": "Atlanta",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.36,
