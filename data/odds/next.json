@@ -1,8 +1,8 @@
 {
- "v": 3,
+ "v": 4,
  "week": 15,
  "tz": "ET",
- "ts": "2026-12-15T14:18:53+00:00",
+ "ts": "2026-12-15T14:25:21+00:00",
  "matchups": [
   {
    "id": "3v11",
@@ -11,11 +11,11 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 127.18,
+   "leftProj": 132.61,
    "rightScore": 0.0,
    "rightProj": 138.17,
    "bracket": "champ",
-   "leftPct": 42,
+   "leftPct": 46,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -65,6 +65,17 @@
      "game": "Thu 8:15 pm @ LAC"
     },
     {
+     "player": "T. McBride",
+     "pos": "TE",
+     "slot": "TE",
+     "rem": 14.63,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 14.63,
+     "live": 14.63,
+     "game": "Sun 4:05 pm vs NYJ"
+    },
+    {
      "player": "Packers",
      "pos": "DEF",
      "slot": "DEF",
@@ -96,17 +107,6 @@
      "proj": 10.3,
      "live": 10.3,
      "game": "Sun 8:20 pm vs Det"
-    },
-    {
-     "player": "H. Fannin Jr.",
-     "pos": "TE",
-     "slot": "TE",
-     "rem": 9.2,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 9.2,
-     "live": 9.2,
-     "game": "Sun 1:00 pm @ NYG"
     },
     {
      "player": "RJ Harvey",
@@ -875,6 +875,28 @@
      "game": "Sun 1:00 pm @ Was"
     }
    ]
+  }
+ ],
+ "byes": [
+  {
+   "rank": 1,
+   "score": 0.0,
+   "proj": 132.76
+  },
+  {
+   "rank": 2,
+   "score": 0.0,
+   "proj": 127.97
+  },
+  {
+   "rank": 8,
+   "score": 0.0,
+   "proj": 115.43
+  },
+  {
+   "rank": 7,
+   "score": 0.0,
+   "proj": 136.3
   }
  ],
  "windows": [
