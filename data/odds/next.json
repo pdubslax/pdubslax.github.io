@@ -2,7 +2,7 @@
  "v": 4,
  "week": 15,
  "tz": "ET",
- "ts": "2026-12-15T17:25:21+00:00",
+ "ts": "2026-12-15T17:45:21+00:00",
  "matchups": [
   {
    "id": "3v11",
@@ -229,7 +229,7 @@
    "right": "MELONHEADS (daniel)",
    "rightRec": "8-6",
    "leftScore": 0.0,
-   "leftProj": 128.03,
+   "leftProj": 128.05,
    "rightScore": 0.0,
    "rightProj": 121.45,
    "bracket": "champ",
@@ -264,11 +264,11 @@
      "player": "A. Jeanty",
      "pos": "RB",
      "slot": "RB",
-     "rem": 14.29,
+     "rem": 14.31,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.29,
-     "live": 14.29,
+     "proj": 14.31,
+     "live": 14.31,
      "game": "Sun 4:25 pm vs Den"
     },
     {
@@ -886,7 +886,7 @@
   {
    "rank": 2,
    "score": 0.0,
-   "proj": 127.52
+   "proj": 127.53
   },
   {
    "rank": 8,
