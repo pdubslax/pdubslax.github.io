@@ -100,6 +100,7 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
 .shot .who small{font-weight:400;color:var(--muted);font-size:12.5px}
 .shot .pts{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
 .chip.risk{background:var(--risk-soft);color:var(--risk)} .chip.beer{background:var(--lock-soft);color:var(--lock)}
+.shot[hidden]{display:none}
 .shot .none{color:var(--muted);font-size:14px}
 .shot em.down{font-style:normal;color:var(--lock);font-family:var(--mono);font-size:12px}
 /* Top band. Wide screens: punishment watch on the left half, projected standings on the right, above the matchup cards. Narrower
@@ -642,7 +643,9 @@ function render(hist, mode, curWeek){
   shots.sort((a,b)=>a.pts-b.pts);
   const locked = shots.filter(x=>x.locked), risk = shots.filter(x=>!x.locked);
   const col = (title, chipCls, items, empty) => `<div class="col"><span class="lab"><span class="chip ${chipCls}">${title}</span></span>${items.length ? `<ul>${items.map(line).join('')}</ul>` : `<div class="none">${empty}</div>`}</div>`;
-  document.getElementById('shot').innerHTML = `<div class="hd"><span class="lab">Punishment watch</span></div><div class="cols">` +
+  // The punishment is settled by the regular season, so playoff weeks drop the watch.
+  const shotEl = document.getElementById('shot'); shotEl.hidden = hist.week >= PLAYOFF_START_WEEK;
+  shotEl.innerHTML = `<div class="hd"><span class="lab">Punishment watch</span></div><div class="cols">` +
     `<div class="col blow"><span class="lab"><span class="chip">Biggest blowout</span></span>${blowHtml}</div>` +
     col('🍺🔫 shotgun confirmed', 'beer', locked, 'None yet.') + col('shotgun at risk', 'risk', risk, 'Nobody at zero past halftime.') + `</div>`;
   // A single sample that jumps 30+ points away from both neighbours while they agree within 5 is a misread, not a swing; replace it with the neighbours' value.
