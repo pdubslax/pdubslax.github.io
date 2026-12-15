@@ -2,7 +2,7 @@
  "v": 4,
  "week": 15,
  "tz": "ET",
- "ts": "2026-12-15T14:25:21+00:00",
+ "ts": "2026-12-15T14:45:21+00:00",
  "matchups": [
   {
    "id": "3v11",
@@ -13,7 +13,7 @@
    "leftScore": 0.0,
    "leftProj": 132.61,
    "rightScore": 0.0,
-   "rightProj": 138.17,
+   "rightProj": 138.18,
    "bracket": "champ",
    "leftPct": 46,
    "leftRem": 9,
@@ -191,11 +191,11 @@
      "player": "N. Collins",
      "pos": "WR",
      "slot": "WR",
-     "rem": 14.03,
+     "rem": 14.04,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.03,
-     "live": 14.03,
+     "proj": 14.04,
+     "live": 14.04,
      "game": "Sun 1:00 pm vs Jax"
     },
     {
@@ -229,7 +229,7 @@
    "right": "MELONHEADS (daniel)",
    "rightRec": "8-6",
    "leftScore": 0.0,
-   "leftProj": 129.09,
+   "leftProj": 129.07,
    "rightScore": 0.0,
    "rightProj": 111.78,
    "bracket": "champ",
@@ -242,11 +242,11 @@
      "player": "C.J. Stroud",
      "pos": "QB",
      "slot": "QB",
-     "rem": 21.62,
+     "rem": 21.65,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.62,
-     "live": 21.62,
+     "proj": 21.65,
+     "live": 21.65,
      "game": "Sun 1:00 pm vs Jax"
     },
     {
@@ -275,11 +275,11 @@
      "player": "P. Washington",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.87,
+     "rem": 13.85,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.87,
-     "live": 13.87,
+     "proj": 13.85,
+     "live": 13.85,
      "game": "Sun 1:00 pm @ Hou"
     },
     {
@@ -316,7 +316,7 @@
      "game": "Sun 1:00 pm @ Ten"
     },
     {
-     "player": "Seahawks",
+     "player": "Seattle",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 11.07,
@@ -330,11 +330,11 @@
      "player": "C. Little",
      "pos": "K",
      "slot": "K",
-     "rem": 10.06,
+     "rem": 10.03,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.06,
-     "live": 10.06,
+     "proj": 10.03,
+     "live": 10.03,
      "game": "Sun 1:00 pm @ Hou"
     }
    ],
@@ -428,7 +428,7 @@
      "game": "Sun 8:20 pm vs Det"
     },
     {
-     "player": "Raiders",
+     "player": "L. Vegas",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 4.54,
@@ -447,7 +447,7 @@
    "right": "BDSM AI Stealth Founder",
    "rightRec": "3-11",
    "leftScore": 0.0,
-   "leftProj": 124.4,
+   "leftProj": 124.39,
    "rightScore": 0.0,
    "rightProj": 119.84,
    "bracket": "cons",
@@ -460,11 +460,11 @@
      "player": "J. Smith-Njigba",
      "pos": "WR",
      "slot": "WR",
-     "rem": 21.56,
+     "rem": 21.55,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.56,
-     "live": 21.56,
+     "proj": 21.55,
+     "live": 21.55,
      "game": "Sat 5:00 pm @ Phi"
     },
     {
@@ -665,7 +665,7 @@
    "right": "RosterMogged",
    "rightRec": "6-8",
    "leftScore": 0.0,
-   "leftProj": 117.97,
+   "leftProj": 117.95,
    "rightScore": 0.0,
    "rightProj": 124.3,
    "bracket": "cons",
@@ -755,22 +755,22 @@
      "player": "AJ Barner",
      "pos": "TE",
      "slot": "TE",
-     "rem": 5.8,
+     "rem": 5.79,
      "state": "pending",
      "pts": 0.0,
-     "proj": 5.8,
-     "live": 5.8,
+     "proj": 5.79,
+     "live": 5.79,
      "game": "Sat 5:00 pm @ Phi"
     },
     {
      "player": "Jaguars",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 5.31,
+     "rem": 5.3,
      "state": "pending",
      "pts": 0.0,
-     "proj": 5.31,
-     "live": 5.31,
+     "proj": 5.3,
+     "live": 5.3,
      "game": "Sun 1:00 pm @ Hou"
     }
    ],
@@ -881,7 +881,7 @@
   {
    "rank": 1,
    "score": 0.0,
-   "proj": 132.76
+   "proj": 132.79
   },
   {
    "rank": 2,
@@ -891,7 +891,7 @@
   {
    "rank": 8,
    "score": 0.0,
-   "proj": 115.43
+   "proj": 115.36
   },
   {
    "rank": 7,
