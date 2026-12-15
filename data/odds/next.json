@@ -2,7 +2,7 @@
  "v": 4,
  "week": 15,
  "tz": "ET",
- "ts": "2026-12-15T22:06:08+00:00",
+ "ts": "2026-12-15T22:26:08+00:00",
  "matchups": [
   {
    "id": "3v11",
@@ -294,7 +294,7 @@
      "game": "Sun 1:00 pm @ Hou"
     },
     {
-     "player": "Seahawks",
+     "player": "Seattle",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 11.1,
@@ -428,7 +428,7 @@
      "game": "Sat 8:20 pm vs Chi"
     },
     {
-     "player": "Bills",
+     "player": "Buffalo",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.66,
@@ -763,7 +763,7 @@
      "game": "Sat 5:00 pm @ Phi"
     },
     {
-     "player": "Jaguars",
+     "player": "Jacksonville",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.54,
@@ -842,7 +842,7 @@
      "game": "Mon 8:15 pm vs NE"
     },
     {
-     "player": "Chiefs",
+     "player": "K. City",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 10.09,
