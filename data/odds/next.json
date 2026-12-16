@@ -2,7 +2,7 @@
  "v": 4,
  "week": 15,
  "tz": "ET",
- "ts": "2026-12-16T03:06:54+00:00",
+ "ts": "2026-12-16T03:26:53+00:00",
  "matchups": [
   {
    "id": "3v11",
@@ -294,7 +294,7 @@
      "game": "Sun 1:00 pm @ Hou"
     },
     {
-     "player": "Seattle",
+     "player": "Seahawks",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 11.12,
@@ -428,7 +428,7 @@
      "game": "Sat 8:20 pm vs Chi"
     },
     {
-     "player": "Buffalo",
+     "player": "Bills",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.67,
