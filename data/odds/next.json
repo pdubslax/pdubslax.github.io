@@ -2,7 +2,7 @@
  "v": 4,
  "week": 15,
  "tz": "ET",
- "ts": "2026-12-16T04:26:53+00:00",
+ "ts": "2026-12-16T04:46:53+00:00",
  "matchups": [
   {
    "id": "3v11",
@@ -13,7 +13,7 @@
    "leftScore": 0.0,
    "leftProj": 132.99,
    "rightScore": 0.0,
-   "rightProj": 136.11,
+   "rightProj": 136.12,
    "bracket": "champ",
    "leftPct": 48,
    "leftRem": 9,
@@ -169,11 +169,11 @@
      "player": "Z. Flowers",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 15.09,
+     "rem": 15.1,
      "state": "pending",
      "pts": 0.0,
-     "proj": 15.09,
-     "live": 15.09,
+     "proj": 15.1,
+     "live": 15.1,
      "game": "Sun 1:00 pm @ Pit"
     },
     {
@@ -294,7 +294,7 @@
      "game": "Sun 1:00 pm @ Hou"
     },
     {
-     "player": "Seahawks",
+     "player": "Seattle",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 11.13,
@@ -428,7 +428,7 @@
      "game": "Sat 8:20 pm vs Chi"
     },
     {
-     "player": "Bills",
+     "player": "Buffalo",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.69,
@@ -447,9 +447,9 @@
    "right": "BDSM AI Stealth Founder",
    "rightRec": "3-11",
    "leftScore": 0.0,
-   "leftProj": 123.46,
+   "leftProj": 123.45,
    "rightScore": 0.0,
-   "rightProj": 115.29,
+   "rightProj": 115.26,
    "bracket": "cons",
    "leftPct": 57,
    "leftRem": 9,
@@ -482,11 +482,11 @@
      "player": "M. Golden",
      "pos": "WR",
      "slot": "WR",
-     "rem": 17.0,
+     "rem": 16.99,
      "state": "pending",
      "pts": 0.0,
-     "proj": 17.0,
-     "live": 17.0,
+     "proj": 16.99,
+     "live": 16.99,
      "game": "Sun 1:00 pm vs Mia"
     },
     {
@@ -572,11 +572,11 @@
      "player": "C. Watson",
      "pos": "WR",
      "slot": "WR",
-     "rem": 17.19,
+     "rem": 17.18,
      "state": "pending",
      "pts": 0.0,
-     "proj": 17.19,
-     "live": 17.19,
+     "proj": 17.18,
+     "live": 17.18,
      "game": "Sun 1:00 pm vs Mia"
     },
     {
@@ -594,22 +594,22 @@
      "player": "D. Henry",
      "pos": "RB",
      "slot": "RB",
-     "rem": 14.19,
+     "rem": 14.18,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.19,
-     "live": 14.19,
+     "proj": 14.18,
+     "live": 14.18,
      "game": "Sun 1:00 pm @ Pit"
     },
     {
      "player": "I. Likely",
      "pos": "TE",
      "slot": "TE",
-     "rem": 11.53,
+     "rem": 11.52,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.53,
-     "live": 11.53,
+     "proj": 11.52,
+     "live": 11.52,
      "game": "Sun 1:00 pm vs Cle"
     },
     {
@@ -665,11 +665,11 @@
    "right": "RosterMogged",
    "rightRec": "6-8",
    "leftScore": 0.0,
-   "leftProj": 121.09,
+   "leftProj": 127.08,
    "rightScore": 0.0,
    "rightProj": 128.06,
    "bracket": "cons",
-   "leftPct": 44,
+   "leftPct": 49,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -688,23 +688,23 @@
     {
      "player": "J. Jacobs",
      "pos": "RB",
-     "slot": "W/R/T",
-     "rem": 17.93,
+     "slot": "RB",
+     "rem": 17.94,
      "state": "pending",
      "pts": 0.0,
-     "proj": 17.93,
-     "live": 17.93,
+     "proj": 17.94,
+     "live": 17.94,
      "game": "Sun 1:00 pm vs Mia"
     },
     {
      "player": "T. Higgins",
      "pos": "WR",
      "slot": "WR",
-     "rem": 16.5,
+     "rem": 16.51,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.5,
-     "live": 16.5,
+     "proj": 16.51,
+     "live": 16.51,
      "game": "Sun 1:00 pm @ Car"
     },
     {
@@ -730,15 +730,15 @@
      "game": "Sun 1:00 pm @ TB"
     },
     {
-     "player": "S. Barkley",
-     "pos": "RB",
-     "slot": "RB",
-     "rem": 10.24,
+     "player": "M. Nabers",
+     "pos": "WR",
+     "slot": "W/R/T",
+     "rem": 12.39,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.24,
-     "live": 10.24,
-     "game": "Sat 5:00 pm vs Sea"
+     "proj": 12.39,
+     "live": 12.39,
+     "game": "Sun 1:00 pm vs Cle"
     },
     {
      "player": "C. McLaughlin",
@@ -752,6 +752,17 @@
      "game": "Sun 1:00 pm vs NO"
     },
     {
+     "player": "Buccaneers",
+     "pos": "DEF",
+     "slot": "DEF",
+     "rem": 9.33,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 9.33,
+     "live": 9.33,
+     "game": "Sun 1:00 pm vs NO"
+    },
+    {
      "player": "AJ Barner",
      "pos": "TE",
      "slot": "TE",
@@ -761,17 +772,6 @@
      "proj": 6.36,
      "live": 6.36,
      "game": "Sat 5:00 pm @ Phi"
-    },
-    {
-     "player": "Jaguars",
-     "pos": "DEF",
-     "slot": "DEF",
-     "rem": 5.51,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 5.51,
-     "live": 5.51,
-     "game": "Sun 1:00 pm @ Hou"
     }
    ],
    "rightActive": [
@@ -881,7 +881,7 @@
   {
    "rank": 1,
    "score": 0.0,
-   "proj": 131.55
+   "proj": 131.56
   },
   {
    "rank": 2,
@@ -891,12 +891,12 @@
   {
    "rank": 8,
    "score": 0.0,
-   "proj": 111.36
+   "proj": 111.35
   },
   {
    "rank": 7,
    "score": 0.0,
-   "proj": 133.51
+   "proj": 133.5
   }
  ],
  "windows": [
