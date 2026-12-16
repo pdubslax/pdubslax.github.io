@@ -2,7 +2,7 @@
  "v": 4,
  "week": 15,
  "tz": "ET",
- "ts": "2026-12-16T06:48:00+00:00",
+ "ts": "2026-12-16T07:07:58+00:00",
  "matchups": [
   {
    "id": "3v11",
@@ -11,9 +11,9 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 133.07,
+   "leftProj": 133.04,
    "rightScore": 0.0,
-   "rightProj": 136.05,
+   "rightProj": 136.11,
    "bracket": "champ",
    "leftPct": 48,
    "leftRem": 9,
@@ -57,11 +57,11 @@
      "player": "M. Evans",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 14.18,
+     "rem": 14.15,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.18,
-     "live": 14.18,
+     "proj": 14.15,
+     "live": 14.15,
      "game": "Thu 8:15 pm @ LAC"
     },
     {
@@ -180,11 +180,11 @@
      "player": "N. Collins",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.84,
+     "rem": 13.89,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.84,
-     "live": 13.84,
+     "proj": 13.89,
+     "live": 13.89,
      "game": "Sun 1:00 pm vs Jax"
     },
     {
@@ -213,11 +213,11 @@
      "player": "49ers",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 8.72,
+     "rem": 8.73,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.72,
-     "live": 8.72,
+     "proj": 8.73,
+     "live": 8.73,
      "game": "Thu 8:15 pm @ LAC"
     }
    ]
@@ -229,9 +229,9 @@
    "right": "MELONHEADS (daniel)",
    "rightRec": "8-6",
    "leftScore": 0.0,
-   "leftProj": 122.66,
+   "leftProj": 122.8,
    "rightScore": 0.0,
-   "rightProj": 121.5,
+   "rightProj": 121.49,
    "bracket": "champ",
    "leftPct": 51,
    "leftRem": 9,
@@ -242,11 +242,11 @@
      "player": "C.J. Stroud",
      "pos": "QB",
      "slot": "QB",
-     "rem": 21.25,
+     "rem": 21.31,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.25,
-     "live": 21.25,
+     "proj": 21.31,
+     "live": 21.31,
      "game": "Sun 1:00 pm vs Jax"
     },
     {
@@ -275,44 +275,44 @@
      "player": "A. Jeanty",
      "pos": "RB",
      "slot": "RB",
-     "rem": 14.32,
+     "rem": 14.33,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.32,
-     "live": 14.32,
+     "proj": 14.33,
+     "live": 14.33,
      "game": "Sun 4:25 pm vs Den"
     },
     {
      "player": "P. Washington",
      "pos": "WR",
      "slot": "WR",
-     "rem": 12.63,
+     "rem": 12.7,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.63,
-     "live": 12.63,
+     "proj": 12.7,
+     "live": 12.7,
      "game": "Sun 1:00 pm @ Hou"
     },
     {
      "player": "Seahawks",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 11.11,
+     "rem": 11.13,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.11,
-     "live": 11.11,
+     "proj": 11.13,
+     "live": 11.13,
      "game": "Sat 5:00 pm @ Phi"
     },
     {
      "player": "P. Bryant",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 10.52,
+     "rem": 10.5,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.52,
-     "live": 10.52,
+     "proj": 10.5,
+     "live": 10.5,
      "game": "Sun 4:25 pm @ LV"
     },
     {
@@ -376,22 +376,22 @@
      "player": "G. Kittle",
      "pos": "TE",
      "slot": "TE",
-     "rem": 13.37,
+     "rem": 13.34,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.37,
-     "live": 13.37,
+     "proj": 13.34,
+     "live": 13.34,
      "game": "Thu 8:15 pm @ LAC"
     },
     {
      "player": "D. Smith",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 12.59,
+     "rem": 12.61,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.59,
-     "live": 12.59,
+     "proj": 12.61,
+     "live": 12.61,
      "game": "Sat 5:00 pm vs Sea"
     },
     {
@@ -447,11 +447,11 @@
    "right": "BDSM AI Stealth Founder",
    "rightRec": "3-11",
    "leftScore": 0.0,
-   "leftProj": 123.45,
+   "leftProj": 123.34,
    "rightScore": 0.0,
-   "rightProj": 115.35,
+   "rightProj": 115.41,
    "bracket": "cons",
-   "leftPct": 57,
+   "leftPct": 56,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -460,11 +460,11 @@
      "player": "J. Smith-Njigba",
      "pos": "WR",
      "slot": "WR",
-     "rem": 22.07,
+     "rem": 22.01,
      "state": "pending",
      "pts": 0.0,
-     "proj": 22.07,
-     "live": 22.07,
+     "proj": 22.01,
+     "live": 22.01,
      "game": "Sat 5:00 pm @ Phi"
     },
     {
@@ -482,11 +482,11 @@
      "player": "M. Golden",
      "pos": "WR",
      "slot": "WR",
-     "rem": 16.91,
+     "rem": 16.86,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.91,
-     "live": 16.91,
+     "proj": 16.86,
+     "live": 16.86,
      "game": "Sun 1:00 pm vs Mia"
     },
     {
@@ -572,11 +572,11 @@
      "player": "C. Watson",
      "pos": "WR",
      "slot": "WR",
-     "rem": 17.12,
+     "rem": 17.17,
      "state": "pending",
      "pts": 0.0,
-     "proj": 17.12,
-     "live": 17.12,
+     "proj": 17.17,
+     "live": 17.17,
      "game": "Sun 1:00 pm vs Mia"
     },
     {
@@ -616,11 +616,11 @@
      "player": "J. Waddle",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 10.73,
+     "rem": 10.74,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.73,
-     "live": 10.73,
+     "proj": 10.74,
+     "live": 10.74,
      "game": "Sun 4:25 pm @ LV"
     },
     {
@@ -665,9 +665,9 @@
    "right": "RosterMogged",
    "rightRec": "6-8",
    "leftScore": 0.0,
-   "leftProj": 126.99,
+   "leftProj": 127.08,
    "rightScore": 0.0,
-   "rightProj": 128.44,
+   "rightProj": 128.39,
    "bracket": "cons",
    "leftPct": 49,
    "leftRem": 9,
@@ -689,11 +689,11 @@
      "player": "J. Jacobs",
      "pos": "RB",
      "slot": "RB",
-     "rem": 17.95,
+     "rem": 17.92,
      "state": "pending",
      "pts": 0.0,
-     "proj": 17.95,
-     "live": 17.95,
+     "proj": 17.92,
+     "live": 17.92,
      "game": "Sun 1:00 pm vs Mia"
     },
     {
@@ -711,11 +711,11 @@
      "player": "J. Coleman",
      "pos": "RB",
      "slot": "RB",
-     "rem": 15.0,
+     "rem": 15.11,
      "state": "pending",
      "pts": 0.0,
-     "proj": 15.0,
-     "live": 15.0,
+     "proj": 15.11,
+     "live": 15.11,
      "game": "Sun 4:25 pm @ LV"
     },
     {
@@ -766,11 +766,11 @@
      "player": "AJ Barner",
      "pos": "TE",
      "slot": "TE",
-     "rem": 6.35,
+     "rem": 6.36,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.35,
-     "live": 6.35,
+     "proj": 6.36,
+     "live": 6.36,
      "game": "Sat 5:00 pm @ Phi"
     }
    ],
@@ -779,11 +779,11 @@
      "player": "B. Purdy",
      "pos": "QB",
      "slot": "QB",
-     "rem": 26.13,
+     "rem": 26.12,
      "state": "pending",
      "pts": 0.0,
-     "proj": 26.13,
-     "live": 26.13,
+     "proj": 26.12,
+     "live": 26.12,
      "game": "Thu 8:15 pm @ LAC"
     },
     {
@@ -801,22 +801,22 @@
      "player": "Z. Charbonnet",
      "pos": "RB",
      "slot": "RB",
-     "rem": 16.59,
+     "rem": 16.56,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.59,
-     "live": 16.59,
+     "proj": 16.56,
+     "live": 16.56,
      "game": "Sat 5:00 pm @ Phi"
     },
     {
      "player": "O. Hampton",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 13.19,
+     "rem": 13.18,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.19,
-     "live": 13.19,
+     "proj": 13.18,
+     "live": 13.18,
      "game": "Thu 8:15 pm vs SF"
     },
     {
@@ -886,17 +886,17 @@
   {
    "rank": 2,
    "score": 0.0,
-   "proj": 125.65
+   "proj": 125.66
   },
   {
    "rank": 8,
    "score": 0.0,
-   "proj": 111.37
+   "proj": 111.46
   },
   {
    "rank": 7,
    "score": 0.0,
-   "proj": 133.47
+   "proj": 133.46
   }
  ],
  "windows": [
