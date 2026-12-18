@@ -650,10 +650,11 @@ function render(hist, mode, curWeek){
   const ago = ts => { const m = Math.round((Date.now()-new Date(ts))/60000); return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'; };
   const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const topWeek = Math.max(hist.week, curWeek);  // curWeek is the highest week with a board (the week ahead once previewed)
-  const weeks = []; for (let w = FIRST_WEEK; w <= topWeek; w++) weeks.push(w);
-  // Breadcrumb: every week number, the one on screen in bold; identical in every mode (no 'current' or 'back' link).
-  const crumbs = weeks.map(w => { const po = w >= PLAYOFF_START_WEEK ? ' class="po" title="Playoffs"' : '';  // playoff weeks in the bracket's gold
-    return w === hist.week ? `<b${po}>${w}</b>` : `<a href="#week${w}" data-week="${w}"${po}>${w}</a>`; }).join('<i>·</i>');
+  const weeks = []; for (let w = FIRST_WEEK; w <= Math.min(topWeek, PLAYOFF_START_WEEK - 1); w++) weeks.push(w);
+  // Breadcrumb: every regular-season week number, then one "Playoffs" entry in the bracket's gold for Weeks 15 to 17 (the bracket view
+  // carries every round, so the playoff weeks share it); the one on screen in bold. "Playoffs" opens the automatic view, the latest week.
+  const poCrumb = topWeek >= PLAYOFF_START_WEEK ? [hist.week >= PLAYOFF_START_WEEK ? '<b class="po">Playoffs</b>' : '<a href="./" data-week="auto" class="po">Playoffs</a>'] : [];
+  const crumbs = [...weeks.map(w => w === hist.week ? `<b>${w}</b>` : `<a href="#week${w}" data-week="${w}">${w}</a>`), ...poCrumb].join('<i>·</i>');
   const status = mode === 'past' ? 'final' : mode === 'upcoming' ? `projections as of <b>${esc(fmtT(last.ts))}</b>` : `<span class="live"><i></i>${fresh ? 'last check' : 'last sample'} <b>${esc(fmtT(last.ts))}</b> (${ago(last.ts)})</span>`;
   document.getElementById('meta').innerHTML = `<span class="crumbs"><span class="wk">Week</span> ${crumbs}</span><span>${status}</span>`;
   // blowout ribbon: projected margin, biggest first
