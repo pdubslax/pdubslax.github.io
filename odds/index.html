@@ -12,151 +12,173 @@ permalink: /odds/
 <link rel="icon" type="image/png" sizes="32x32" href="/odds/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="/odds/apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&display=swap">
 <style>
-/* Layout: scoreboard wall. One header strip, a punishment panel (blowout race + shotgun watch), then a grid of matchup tiles that stack on phones. */
+/* Look: an editorial scoreboard. A giant tight masthead over a heavy rule, sections that sit on the page under black rules instead of in
+   boxes, one grotesque (Arimo) throughout with tabular figures. The matchup charts carry the drama: each side of 50% fills toward its
+   team in a fading gradient, the line glows, the biggest momentum swings are pinned with their size, and a live game's latest point pulses. */
 :root{
-  --bg:#ffffff; --panel:#ffffff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --wire:#9ca3af;
-  --fav:#1d4ed8; --fav-soft:#e8eefc; --dog:#6b7280; --dog-soft:#f3f4f6; --up:#1d4ed8; --down:#9ca3af; --grid:#f3f4f7;
-  --risk:#b45309; --risk-soft:#fff3e0; --lock:#b91c1c; --lock-soft:#fdecec; --win:#15803d; --win-soft:#e6f4ea; --alt:#b7791f; --alt-soft:#fdf0c2;
-  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  color-scheme: light;
+  --bg:#ffffff; --panel:#ffffff; --ink:#111111; --strong:#333333; --muted:#767676; --faint:#a0a0a0;
+  --line:#e8e8e8; --card:#cccccc; --box:#dddddd; --wire:#aaaaaa; --surface:#f6f6f6; --grid:#f3f3f3;
+  --fav:#245787; --fav-soft:#e3ebf5; --alt:#a67c23; --alt-soft:#f5ecd8; --up:#245787; --down:#a0a0a0;
+  --risk:#b45309; --risk-soft:#fff3e0; --lock:#b91c1c; --lock-soft:#fdecec; --win:#1f7a45; --win-soft:#e3f2e8;
+  --font:"Arimo","Helvetica Neue",Arial,system-ui,sans-serif; --display:var(--font); --body:var(--font); --mono:var(--font);
+  color-scheme:light;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1320px;margin:0 auto;display:grid;gap:16px}
-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px;border-bottom:2px solid var(--ink);padding-bottom:10px}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,52px);line-height:.95;margin:0;letter-spacing:.01em;text-wrap:balance}
-.eyebrow{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
-.meta{font-family:var(--mono);font-size:12.5px;color:var(--muted);display:grid;gap:2px;text-align:right}
-.meta b{color:var(--ink);font-weight:500}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;padding-block:12px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto;display:grid;gap:26px}
+
+/* Header: the league and the week list in the top corners, the masthead under them, then the heavy rule. */
+header{display:grid;gap:2px}
+header::after{content:"";height:3px;background:var(--ink);transform-origin:left}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:6px 20px}
+.eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:0;line-height:16px}
+h1{font-weight:700;font-size:clamp(44px,8.6vw,94px);line-height:1;letter-spacing:-.055em;margin:4px 0 8px -.03em;text-wrap:balance}
+.meta{font-size:11.5px;color:var(--muted);display:grid;gap:5px;justify-items:end;text-align:right;line-height:16px}
+.meta b{color:var(--ink);font-weight:700}
+.meta .crumbs{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:0 2px}
+.meta .crumbs .wk{color:var(--faint);margin-right:5px}
+.meta .crumbs i{font-style:normal;color:var(--card);margin:0 3px}
+.meta .crumbs a,.meta .crumbs b{position:relative;padding:4px 2px;margin:-4px 0;color:var(--strong);text-decoration:none}
+.meta .crumbs a::after,.meta .crumbs b::after{content:"";position:absolute;left:2px;right:2px;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .16s ease}
+.meta .crumbs a:hover::after,.meta .crumbs b::after{transform:scaleX(1)}
+.meta .crumbs b{color:var(--ink);font-weight:700}
+.meta .crumbs .po{color:var(--alt);font-weight:700}
 .live{display:inline-flex;align-items:center;gap:6px}
-.live i{width:8px;height:8px;border-radius:50%;background:var(--fav);display:inline-block;animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-@media (prefers-reduced-motion: reduce){.live i{animation:none}}
-.tile .lab{font-family:var(--display);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.tile .big{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
-.tile .who{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-a.card{color:inherit;text-decoration:none;cursor:pointer}
-a.card:hover{border-color:var(--fav)}
-.nm small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card{background:var(--panel);border:1px solid var(--line);padding:12px 16px 10px;display:grid;gap:6px;min-width:0;grid-template-rows:auto auto 1fr auto;container-type:inline-size}  /* cards in a row share a height: only the chart row absorbs the difference, so headers and pcts stay level */
-.rowtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:22px}
-.rowtop .chip{flex:none} .rowtop span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}  /* one line always, so every card's strip starts at the same height */
-.rowtop b{color:var(--ink);font-weight:500}
-.card.done .rowtop b{color:var(--win)}
-.strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;column-gap:14px}  /* top-aligned so the pct sits at the same height on every card, whatever the player list's length */
-.strip .pct,.strip .mid{margin-top:3px}
-.strip .mid{min-width:0;display:grid;gap:1px}
-.strip .key{font-size:12px;color:var(--muted);text-align:right;line-height:1.4;padding-left:4px;min-height:5.6em}  /* room for the count line plus three players, so strips and charts line up across cards */
-.strip .key b{display:block;font-family:var(--mono);font-weight:500;color:var(--ink);font-size:12px}
-.strip .key em{font-style:normal;font-family:var(--mono);font-size:11.5px;margin-left:6px;color:var(--muted)}
-.strip .key em.up{color:var(--win)} .strip .key em.down{color:var(--lock)}
-.strip .key span{display:block;white-space:nowrap}
-.card.done .key em.up{color:var(--win)}
-.strip .pct{min-width:64px}
-.strip .nm{font-weight:600;font-size:15px;line-height:1.2;overflow-wrap:anywhere}
-.strip .rec{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--muted);margin-left:6px}
-.strip .pct{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
-.strip .pct small{font-size:16px;font-weight:600}
-.strip .sub{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:2px}
-.strip .sub span{white-space:nowrap}  /* "now" and "proj" each stay whole; a squeezed line breaks between them, never into the player column */
-.strip .sub b{color:var(--ink);font-weight:500}
-.strip.top .pct,.strip.top .nm{color:var(--fav)} .strip.bot .pct,.strip.bot .nm{color:var(--alt)}
-.strip.bot{border-top:1px solid var(--line);padding-top:8px}
-.strip.top{padding-bottom:2px}
-.chart{position:relative;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}  /* sideways drags scrub the chart, vertical ones still scroll the page */
-.chart svg{width:100%;height:96px;display:block;max-width:100%}
-.chart svg *{pointer-events:none}
-.chart .tip{position:absolute;top:4px;left:6px;font-family:var(--mono);font-size:11px;color:var(--ink);background:var(--panel);padding:1px 5px;border:1px solid var(--line);border-radius:3px;pointer-events:none;display:none;font-variant-numeric:tabular-nums;white-space:nowrap}
-.chart .guide{display:none}
-.cap{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
-.delta{font-weight:500}
-.delta.up{color:var(--up)} .delta.down{color:var(--down)}
-.chip{display:inline-block;font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:3px;background:var(--fav-soft);color:var(--fav)}
-.chip.lock{background:var(--win-soft);color:var(--win)}
-.card.done{--fav:var(--win);--fav-soft:#cfe9d6;--alt:var(--win);--alt-soft:#cfe9d6;--grid:#e3f3e7;--dog-soft:#e3ebe5;--line:#bfe0c8;background:#f1faf3;border-color:#bfe0c8}
-.card.done .chip.lock{background:#d6efdc}
-.card.done .rowtop{color:var(--win)}
-footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
-.empty{background:var(--panel);border:1px dashed var(--line);padding:28px;text-align:center;color:var(--muted)}
-.shot{background:var(--panel);border:1px solid var(--line);padding:12px 16px;display:grid;gap:8px;min-width:0}
-.shot .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
-.shot .lab{font-family:var(--display);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.shot .note{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--fav);display:inline-block;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+
+/* Sections sit on the page: a header row over a black rule, no box. */
+.shot,.stand,.bk,.cons{display:grid;gap:12px;min-width:0}
+.shot .hd,.stand .hd,.bk .hd,.cons .hd{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:7px}
+.lab{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.note{font-size:12.5px;color:var(--muted)}
+.bk .note,.cons .note{margin-top:-4px}
+.empty{border:1px dashed var(--card);padding:28px;text-align:center;color:var(--muted)}
+footer{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+
+.chip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:12px;padding:3px 6px 2px;background:var(--fav);color:#fff;white-space:nowrap}
+.chip.soon{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chip.lock{background:var(--win);color:#fff}
+.chip.risk{background:var(--risk-soft);color:var(--risk)} .chip.beer{background:var(--lock-soft);color:var(--lock)}
+
+/* Punishment watch (regular season): biggest blowouts, shotguns confirmed and at risk. */
+.shot[hidden]{display:none}
 .shot .cols{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px 28px}
-.shot .blow li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:10px}
-.shot .blow .big{font-family:var(--display);font-weight:700;font-size:26px;line-height:1;font-variant-numeric:tabular-nums;min-width:64px}
-.shot .blow li:first-child .big{font-size:34px}
-.shot .blow .who{font-size:13.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.shot .blow li:first-child .who{color:var(--ink);font-weight:600;font-size:14px}
-.shot .col{min-width:0;display:grid;gap:6px;align-content:start}
+.shot .col{min-width:0;display:grid;gap:8px;align-content:start}
 .shot .col .lab{display:flex;align-items:center;gap:8px}
 .shot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-@media (max-width:680px){.shot .cols{grid-template-columns:1fr}}
 .shot li{font-size:14px;border-top:1px solid var(--line);padding-top:6px;min-width:0}
-.shot .who{font-weight:600;overflow-wrap:anywhere}
+.shot .blow li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:12px}
+.shot .blow .big{font-weight:700;font-size:26px;line-height:1;letter-spacing:-.03em;min-width:72px}
+.shot .blow li:first-child .big{font-size:38px;letter-spacing:-.045em}
+.shot .blow .who{font-size:13.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot .blow li:first-child .who{color:var(--ink);font-weight:700;font-size:14px}
+.shot .who{font-weight:700;overflow-wrap:anywhere}
 .shot .who small{font-weight:400;color:var(--muted);font-size:12.5px}
-.shot .pts{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
-.chip.risk{background:var(--risk-soft);color:var(--risk)} .chip.beer{background:var(--lock-soft);color:var(--lock)}
-.shot[hidden]{display:none}
 .shot .none{color:var(--muted);font-size:14px}
-.shot em.down{font-style:normal;color:var(--lock);font-family:var(--mono);font-size:12px}
+.shot em.down{font-style:normal;color:var(--lock);font-size:12px}
+@media (max-width:680px){.shot .cols{grid-template-columns:1fr}}
 /* Top band. Wide screens: punishment watch on the left half, projected standings on the right, above the matchup cards. Narrower
    screens stack the same order: punishment watch, standings, then the cards. A view without standings (.solo) is just the watch. */
 .band{display:contents}
 @media (min-width:1001px){
-  .band:not(.solo){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .band:not(.solo){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
   .band:not(.solo) .shot{align-content:start}
   .band:not(.solo) .shot .cols{grid-template-columns:1fr;gap:16px}
   .band:not(.solo) .stand{max-width:none;align-content:start}
 }
+
 /* Projected standings: one list of twelve, capped in width so the eye does not have to cross the whole page from name to points. */
-.stand{background:var(--panel);border:1px solid var(--line);padding:10px 16px;display:grid;gap:6px;min-width:0;max-width:600px;container-type:inline-size}
+.stand{max-width:600px;container-type:inline-size;align-content:start}
 .stand:empty{display:none}
-.stand .hd{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
-.stand .lab{font-family:var(--display);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.stand table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
-.stand th{font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 0 3px;white-space:nowrap}
-.stand td{border-top:1px solid var(--line);padding:3px 0;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}  /* compact rows: twelve teams should not push the cards far down the page */
-.stand .rk{width:24px;font-family:var(--mono);color:var(--muted)}
-.stand .mv{width:30px;font-family:var(--mono);font-size:11px}
+.stand table{width:100%;border-collapse:collapse;table-layout:fixed}
+.stand th{font-weight:700;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 0 5px;white-space:nowrap}
+.stand td{border-top:1px solid var(--line);padding:4px 0;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}  /* compact rows: twelve teams should not push the cards far down the page */
+.stand .rk{width:24px;color:var(--muted)}
+.stand .mv{width:30px;font-size:11px}
 .stand .mv.up{color:var(--win)} .stand .mv.down{color:var(--lock)}
-.stand td.nm{font-weight:600;padding-right:6px}  /* the names take whatever width the fixed columns leave */
-.stand .rec{width:56px;font-family:var(--mono)} .stand td.rec{font-weight:500}
-.stand .res{width:54px;font-family:var(--mono);font-size:12px}
+.stand td.nm{font-weight:700;color:var(--strong);padding-right:6px}  /* the names take whatever width the fixed columns leave */
+.stand .rec{width:56px} .stand td.rec{font-weight:600;color:var(--muted)}
+.stand .res{width:54px;font-size:12px} .stand td.res{font-weight:700}
 .stand td.res.W{color:var(--win)} .stand td.res.L{color:var(--lock)}
-.stand td.res .p{margin-left:4px;font-size:11px;opacity:.75}  /* win odds while the matchup is live: same color as the result, a step quieter */
-.stand .num{width:60px;text-align:right;font-family:var(--mono)} .stand td.num{font-size:12px} .stand th.num{padding-right:4px}
+.stand td.res .p{margin-left:4px;font-size:11px;font-weight:400;opacity:.8}  /* win odds while the matchup is live: same color as the result, a step quieter */
+.stand .num{width:60px;text-align:right} .stand td.num{font-size:12.5px} .stand th.num{padding-right:4px}
 /* Playoff, bye and title odds from the simulation: plain percentages, with the sure things and the dead ends set apart. */
-.stand .od{width:50px;text-align:right;font-family:var(--mono)} .stand td.od{font-size:12px} .stand th.od.po{width:74px}
+.stand .od{width:50px;text-align:right} .stand td.od{font-size:12.5px} .stand th.od.po{width:74px}
 .stand td.od i{font-style:normal;font-size:10.5px;color:var(--muted);margin-left:1px}
-.stand td.od.z{color:var(--muted);opacity:.55} .stand td.od.in{color:var(--win);font-weight:600} .stand td.od.in i{color:inherit}
+.stand td.od.z{color:var(--muted);opacity:.55} .stand td.od.in{color:var(--win);font-weight:700} .stand td.od.in i{color:inherit}
 /* Every number carries the same padding so the digits stay aligned; only the best and worst in a column get the tint. */
-.stand td.num span{padding:1px 4px;border-radius:3px}
+.stand td.num span{padding:1px 4px}
 .stand td.num .hi{background:var(--win-soft);color:var(--win)} .stand td.num .lo{background:var(--lock-soft);color:var(--lock)}
 /* Cutoff lines: the first row below the bye spots and the first below the playoff spots carry a dark rule in place of the hairline. */
 .stand tr.cut td{border-top-color:var(--ink)}
-/* A panel too narrow for every column drops points against, the percent signs and the long header first; a phone also drops the move
-   arrows, so the names keep their room. */
 @container (max-width:560px){
   .stand .pa,.stand td.od i,.stand th .lg{display:none}
-  .stand th{letter-spacing:.04em} .stand .od,.stand th.od.po{width:38px}
+  .stand th{letter-spacing:.03em} .stand .od,.stand th.od.po{width:38px}
 }
 @media (max-width:680px){
   .stand .rk{width:20px} .stand .mv{width:22px} .stand .rec{width:38px} .stand .res{width:46px} .stand .num{width:44px} .stand td.num{font-size:12px}
-  .stand th{letter-spacing:.04em} .stand th .lg{display:none}
+  .stand th{letter-spacing:.03em} .stand th .lg{display:none}
 }
 @container (max-width:360px){
   .stand .mv{display:none} .stand .od,.stand th.od.po{width:30px} .stand th.od:last-child{width:39px}
   .stand .rec{width:32px} .stand .num{width:38px} .stand td.nm{padding-right:2px}
 }
-.meta .crumbs a{color:var(--fav);text-decoration:none;font-weight:500}
-.meta .crumbs b{color:var(--ink)}
-.meta .crumbs .wk{color:var(--muted);margin-right:2px}
-.meta .crumbs a:hover{text-decoration:underline}
-.meta .crumbs .po{color:var(--alt);font-weight:700}
+
+/* Matchup cards: favorite on top (blue, bold), underdog below (ochre, light), the chart between them. */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--card);padding:12px 12px 10px;display:grid;gap:8px;min-width:0;grid-template-rows:auto auto 1fr auto;container-type:inline-size;transition:border-color .15s ease}  /* cards in a row share a height: only the chart row absorbs the difference, so headers and pcts stay level */
+a.card{color:inherit;text-decoration:none;cursor:pointer}
+a.card:hover{border-color:var(--ink)}
+.rowtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);min-height:18px}
+.rowtop .chip{flex:none} .rowtop span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}  /* one line always, so every card's strip starts at the same height */
+.rowtop b{color:var(--ink);font-weight:700}
+.strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;column-gap:12px}  /* top-aligned so the pct sits at the same height on every card, whatever the player list's length */
+.strip .pct{display:flex;align-items:flex-start;min-width:78px;font-weight:700;font-size:45px;line-height:.86;letter-spacing:-.05em}
+.strip .pct small{font-size:12px;font-weight:700;letter-spacing:0;margin:3px 0 0 2px}
+.strip.top .pct{color:var(--fav)} .strip.bot .pct{color:var(--alt);font-weight:400}
+.strip .mid{min-width:0;display:grid;gap:3px;padding-top:1px}
+.strip .nm{font-weight:700;font-size:15px;line-height:1.2;color:var(--strong);overflow-wrap:anywhere}
+.strip .seed{font-size:12px;font-weight:400;color:var(--muted);margin-right:6px}
+.strip .rec{font-weight:600;font-size:12px;color:var(--muted);margin-left:6px}
+.strip .sub{font-size:12px;font-weight:600;color:var(--strong)}
+.strip .sub span{white-space:nowrap}  /* "now" and "proj" each stay whole; a squeezed line breaks between them, never into the player column */
+.strip .sub em{font-style:normal;font-weight:400;color:var(--muted)}
+.strip .key{font-size:11px;line-height:14px;color:var(--muted);text-align:right;padding-left:4px;min-height:5.2em}  /* room for the count line plus three players, so strips and charts line up across cards */
+.strip .key b{display:block;font-weight:700;color:var(--ink)}
+.strip .key em{font-style:normal;margin-left:5px;font-weight:600;color:var(--muted)}
+.strip .key em.up{color:var(--win)} .strip .key em.down{color:var(--lock)}
+.strip .key span{display:block;white-space:nowrap}
+.strip.bot{border-top:1px solid var(--line);padding-top:8px}
+.nm small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card.done{--line:#d5eadb;background:#f7fbf8;border-color:#b9dcc4}  /* decided: the chart keeps its two colors (it is the story of the game); the frame and the winner go green */
+.card.done .rowtop{color:var(--win)} .card.done .rowtop b{color:var(--win)} .card.done .strip.top .pct{color:var(--win)}
+
+/* The chart. Above it a tug-of-war bar splits the current odds; under it the line runs through the week's game windows. */
+.chart{position:relative;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}  /* sideways drags scrub the chart, vertical ones still scroll the page */
+.tug{position:relative;height:5px;display:flex;background:var(--alt);margin:0 0 6px}
+.tug i{display:block;height:100%;background:var(--fav);transition:width .3s cubic-bezier(.22,1,.36,1)}
+.tug::after{content:"";position:absolute;left:50%;top:-1px;bottom:-1px;width:2px;background:var(--panel);transform:translateX(-50%)}
+.plot{position:relative}
+.plot svg{width:100%;height:118px;display:block;max-width:100%;overflow:visible}
+.plot svg *,.plot > span,.plot .tip{pointer-events:none}
+/* Pins (the week's biggest swings), the latest point and the hover dot are drawn over the stretched SVG so they stay round. */
+.plot .pin,.plot .now,.plot .hdot{position:absolute;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);background:var(--panel);border:2px solid var(--c)}
+.plot .pin.end{border-color:transparent;background:none}
+.plot .pin b{position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);font-size:10.5px;font-weight:700;line-height:12px;padding:2px 4px 1px;color:var(--c);background:var(--cs);box-shadow:inset 0 0 0 1px var(--c);white-space:nowrap}
+.plot .pin.lo b{bottom:auto;top:calc(100% + 5px)}
+.plot .now{background:var(--c);border-color:var(--panel);box-shadow:0 0 0 1px var(--c);width:10px;height:10px}
+.plot .now.pulse::before{content:"";position:absolute;inset:-1px;border-radius:50%;background:var(--c);animation:ring 2s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.4);opacity:0}}
+.plot .hdot{display:none;width:11px;height:11px;border-width:2.5px;z-index:2}
+.plot .ax{position:absolute;bottom:3px;transform:translateX(-50%);font-size:9.5px;letter-spacing:.06em;color:var(--faint);line-height:1;white-space:nowrap}
+.plot .tip{position:absolute;top:0;left:0;z-index:3;font-size:11.5px;font-weight:600;color:#fff;background:var(--ink);padding:3px 7px;display:none;white-space:nowrap;transform:translateX(-50%)}
+.plot .tip b{font-weight:700}
+.chart .guide{display:none}
+.delta{font-weight:600}
+.delta.up{color:var(--up)} .delta.down{color:var(--down)}
 /* A narrow card (the tight end of the two- and three-column grids) has no room for the key-player column beside the name and scores,
    so it drops below them as a wrapping row, as on phones. Two lines stay reserved so strips and charts still line up across a row. */
 @container (max-width:370px){
@@ -166,59 +188,57 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
 }
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:680px){
-  .grid{grid-template-columns:1fr}.meta{text-align:left}
+  .grid{grid-template-columns:1fr}
+  .meta{justify-items:start;text-align:left} .meta .crumbs{justify-content:flex-start}
+  .strip .pct{font-size:38px;min-width:66px}
   /* Phones: the key-player column drops below the name and stats as a wrapping row instead of fighting them for width. */
   .strip{grid-template-columns:auto minmax(0,1fr);row-gap:4px}
   .strip .key{grid-column:1/-1;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding-left:0;min-height:0}
   .strip .key b{display:inline;margin-right:4px}
-  .strip .key span{white-space:nowrap}
   .strip .sub{white-space:normal}
 }
+
 /* Playoff weeks. The bracket: three rounds side by side, the round being played widest with its games as full cards, the others as
    small boxes (results, byes, slots waiting on a winner). Each round splits its height evenly between its games, so a semifinal sits
    level with the two games feeding it and the final with the semifinals. Narrower screens stack the rounds, the live one first. */
 .bk:empty,.cons:empty,.grid:empty{display:none}
-.bk,.cons{background:var(--panel);border:1px solid var(--line);padding:12px 16px 14px;display:grid;gap:10px;min-width:0}
-.bk .hd,.cons .hd{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
-.bk .lab,.cons .lab{font-family:var(--display);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.cups{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--muted)}
-.cups b{font-family:var(--mono);font-weight:500;color:var(--ink);font-size:12.5px}
-.cups .k{font-family:var(--display);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-.rounds{display:grid;grid-template-columns:var(--cols);gap:12px 26px}
-.rd{display:grid;grid-template-rows:auto 1fr;gap:10px;min-width:0}
-.rd .rt{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:4px;color:var(--muted)}
-.rd .rt span{font-weight:600;font-size:13px}
-.rd.cur .rt{color:var(--ink);border-bottom:2px solid var(--ink)}
-.rd .its{display:grid;grid-template-rows:repeat(var(--n),minmax(0,1fr));gap:12px;align-items:center;min-width:0}
-.mini{border:1px solid var(--line);background:var(--panel);display:grid;min-width:0;align-self:center}
-a.mini{color:inherit;text-decoration:none} a.mini:hover{border-color:var(--fav)}
-.mini .tm{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:7px 10px;font-size:14px}
-.mini .tm + .tm{border-top:1px solid var(--line)}
-.mini .sd{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:14px}
-.mini .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mini .nm small{display:inline;font-family:var(--mono);font-weight:400;font-size:11.5px;color:var(--muted)}  /* inline: the page-wide .nm small rule stacks it */
-.mini .r{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.mini .r b{color:var(--ink);font-weight:500}
+.cups{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11.5px;color:var(--muted)}
+.cups b{font-weight:700;color:var(--ink)}
+.cups .k{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.rounds{display:grid;grid-template-columns:var(--cols);gap:12px 28px}
+.rd{display:grid;grid-template-rows:auto 1fr;gap:14px;min-width:0}
+.rd .rt{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--strong);border-bottom:1px solid var(--ink);padding-bottom:6px;min-height:28px;display:flex;align-items:flex-end;gap:6px}
+.rd .rt span{font-weight:400;color:var(--muted)}
+.rd.cur .rt{font-size:15px;letter-spacing:.01em;color:var(--ink);border-bottom-width:2px}
+.rd .its{display:grid;grid-template-rows:repeat(var(--n),minmax(0,1fr));gap:16px;align-items:center;min-width:0}
+.mini{border:1px solid var(--box);background:var(--panel);display:grid;min-width:0;align-self:center}
+a.mini{color:inherit;text-decoration:none;transition:border-color .15s ease} a.mini:hover{border-color:var(--ink)}
+.mini .tm{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:10px 12px;font-size:15px}
+.mini .tm + .tm{border-top:1px solid var(--box)}
+.mini .sd{font-size:12px;color:var(--muted);min-width:12px}
+.mini .nm{font-weight:700;color:var(--strong);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini .nm small{display:inline;font-weight:400;font-size:11.5px;color:var(--muted)}  /* inline: the page-wide .nm small rule stacks it */
+.mini .r{font-size:11.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.mini .r b{color:var(--ink);font-weight:700}
 .mini .tm.won .nm,.mini .tm.won .r b{color:var(--win)}
-.mini .tm.out .nm{color:var(--muted);font-weight:500} .mini .tm.out .r b{color:var(--muted)}
-.mini .tm.tbd .nm{font-weight:500;color:var(--ink);white-space:normal;line-height:1.35}  /* candidates wrap rather than cut off */
-.mini .ft{font-family:var(--mono);font-size:11px;color:var(--muted);padding:3px 10px;border-top:1px solid var(--line);background:var(--grid)}
-.mini .gh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px 2px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.mini .tm.out .nm{color:var(--muted);font-weight:400} .mini .tm.out .r b{color:var(--muted)}
+.mini .tm.tbd{background:var(--surface);padding:8px 12px;font-size:12px}
+.mini .tm.tbd .nm{font-weight:400;color:var(--ink);white-space:normal;line-height:1.35}
+.mini .ft{font-size:10.5px;color:var(--muted);padding:6px 12px;border-top:1px solid var(--line);background:var(--surface)}
+.mini .gh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px 2px;font-size:11.5px;color:var(--muted)}
 .mini .gh + .tm{border-top:0}
-.mini.fin{background:#f6fbf7;border-color:#cfe6d6}
-.strip .seed{font-family:var(--mono);font-size:12.5px;font-weight:500;margin-right:7px;opacity:.7}
-.bk .note,.cons .note{font-size:12.5px;color:var(--muted);margin-top:-4px}
-.cons .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mini.fin{background:#f5fbf7;border-color:#cfe6d6}
+.cons .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .rd .its > .slot{display:grid;align-items:center;align-self:stretch;min-width:0;position:relative}
 /* Bracket lines (side-by-side layout only): every game runs a rule half the column gap to the right, and every later game one half the
    gap back from the left. Where two games feed one (semifinals into the final) the rules turn and meet at the midpoint between them.
    A slot fills its whole row, so its middle is the row's middle whatever the box inside it measures. */
 @media (min-width:1001px){
-  .rd .slot::before,.rd .slot::after{content:"";position:absolute;width:13px;border:0 solid var(--wire)}
+  .rd .slot::before,.rd .slot::after{content:"";position:absolute;width:14px;border:0 solid var(--wire)}
   .rd + .rd .slot::before{right:100%;top:50%;border-top-width:1px}
   .rd.straight .slot::after{left:100%;top:50%;border-top-width:1px}
-  .rd.join .slot:nth-child(odd)::after{left:100%;top:50%;height:calc(50% + 6px);border-top-width:1px;border-right-width:1px}
-  .rd.join .slot:nth-child(even)::after{left:100%;bottom:50%;height:calc(50% + 6px);border-bottom-width:1px;border-right-width:1px}
+  .rd.join .slot:nth-child(odd)::after{left:100%;top:50%;height:calc(50% + 8px);border-top-width:1px;border-right-width:1px}
+  .rd.join .slot:nth-child(even)::after{left:100%;bottom:50%;height:calc(50% + 8px);border-bottom-width:1px;border-right-width:1px}
 }
 @media (max-width:1000px){
   .rounds{grid-template-columns:1fr}
@@ -226,14 +246,30 @@ a.mini{color:inherit;text-decoration:none} a.mini:hover{border-color:var(--fav)}
   .rd .its{grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:680px){ .rd .its{grid-template-columns:1fr} }
+
+/* First paint only: the rule draws, the masthead rises, the cards fade up and each chart line draws itself, then its pins land.
+   Later refreshes swap the data in place with no motion. */
+body.intro header::after{animation:rule .6s cubic-bezier(.22,1,.36,1) both}
+body.intro h1{animation:rise .7s cubic-bezier(.22,1,.36,1) .12s both}
+body.intro .card,body.intro .mini{animation:fade .35s ease .2s both}
+body.intro .plot .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s ease-in-out .35s forwards}
+body.intro .plot .pin,body.intro .plot .now{animation:fade .25s ease 1.25s both}
+@keyframes rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  body.intro .plot .ln{stroke-dasharray:none;stroke-dashoffset:0}
+}
 </style>
 </head>
-<body>
+<body class="intro">
 
 <div class="wrap">
   <header>
-    <div><p class="eyebrow">Harry Koch Memorial Cup</p><h1>Live Fantasy Odds</h1></div>
-    <div class="meta" id="meta"></div>
+    <div class="top"><p class="eyebrow">Harry Koch Memorial Cup</p><div class="meta" id="meta"></div></div>
+    <h1>Live Fantasy Odds</h1>
   </header>
   <div class="band" id="band">
     <section class="shot" id="shot" aria-label="Punishment watch"></section>
@@ -565,7 +601,7 @@ function renderPlayoffs(po, hist, last, mode, cardHtml, esc){
   for (const D of BRACKETS) {
     const B = resolveBracket(po, week, last.matchups, D.nodes), {N} = B; seedOf = B.seedOf;
     const reach = cupOdds(B, po, outlook, week, D.nodes, wkProj), cup = reach && reach[D.nodes[D.nodes.length - 1].k];
-    const tag = id => cup && cup[id] != null ? `${D.tag} ${pc(cup[id])}%` : cup ? 'out' : '';
+    const tag = id => cup && cup[id] != null ? `${D.tag} <b>${pc(cup[id])}%</b>` : cup ? 'out' : '';
     const def = k => D.nodes.find(x => x.k === k);
     // The seeds that can still fill a slot: its seed, the team that won its feeder, or everyone still alive in the feeder.
     const seedsIn = (sl, id) => id != null ? [seedOf[id]] : sl.s ? [sl.s] : [...seedsIn(def(sl.from).a, N[sl.from].a), ...seedsIn(def(sl.from).b, N[sl.from].b)].sort((x, y) => x - y);
@@ -576,7 +612,7 @@ function renderPlayoffs(po, hist, last, mode, cardHtml, esc){
       if (id == null) return `<div class="tm tbd"><span class="sd"></span><span class="nm">Winner of ${gameName(sl.from)}</span><span class="r"></span></div>`;
       const sc = n.scores ? n.scores[side] : null, won = n.state === 'final' && n.winner === id, lost = n.state === 'final' && n.winner !== id;
       const bye = n.r === 1 && sl.s;  // the top two seeds of each bracket sat out round one
-      const right = n.state === 'final' ? `<b>${sc.toFixed(2)}</b>` : `${bye && cr < 1 ? 'bye · ' : ''}${esc(tag(id))}`;
+      const right = n.state === 'final' ? `<b>${sc.toFixed(2)}</b>` : `${bye && cr < 1 ? 'bye · ' : ''}${tag(id)}`;
       return `<div class="tm${won ? ' won' : lost ? ' out' : ''}"><span class="sd">${seedOf[id]}</span><span class="nm">${esc(nm(id))}</span><span class="r">${right}</span></div>`;
     };
     const when = n => n.state === 'final' ? `Final · Week ${n.wk}` : n.state === 'cur' ? `Week ${n.wk} · in play` : `Week ${n.wk}`;
@@ -588,7 +624,7 @@ function renderPlayoffs(po, hist, last, mode, cardHtml, esc){
       const link = r === D.rounds.length - 1 ? '' : per(r + 1) < per(r) ? ' join' : ' straight';
       return `<div class="rd${r === cr ? ' cur' : ''}${link}"><div class="rt">${t} <span>· Week ${PLAYOFF_START_WEEK + r}</span></div><div class="its" style="--n:${its.length}">${its.map(n => `<div class="slot">${item(n)}</div>`).join('')}</div></div>`; }).join('');
     const alive = po.seeds.slice(D.top, D.top + PLAYOFF_SPOTS).filter(id => cup && cup[id] > 0).sort((x, y) => cup[y] - cup[x]);
-    const cups = cup ? `<div class="cups"><span class="k">${D.odds}</span>${alive.map(id => `<span>${esc(nm(id))} <b>${pc(cup[id])}%</b></span>`).join('')}</div>` : '';
+    const cups = cup ? `<div class="cups"><span class="k">${D.odds}</span>${alive.map(id => `<span><b>${esc(nm(id))}</b> ${pc(cup[id])}%</span>`).join('')}</div>` : '';
     D.nodes.forEach(n => N[n.k].m && used.add(N[n.k].m.id));
     document.getElementById(D.el).innerHTML = `<div class="hd"><span class="lab">${D.title}</span>${cups}</div>${D.note ? `<div class="note">${D.note}</div>` : ''}<div class="rounds" style="--cols:${cols}">${rounds}</div>`;
   }
@@ -600,7 +636,7 @@ function renderPlayoffs(po, hist, last, mode, cardHtml, esc){
   const tl = (m, side) => { const id = sideIds(m)[side], pct = side ? 100 - m.leftPct : m.leftPct, sc = side ? m.rightScore : m.leftScore, pj = side ? m.rightProj : m.leftProj;
     const d = decidedOf(m), won = d && (side ? m.rightScore > m.leftScore : m.leftScore > m.rightScore);
     return `<div class="tm${d ? (won ? ' won' : ' out') : ''}"><span class="sd">${seedOf[id] || ''}</span><span class="nm">${esc(nm(id))}</span><span class="r">${mode === 'upcoming' ? `${pj.toFixed(1)} proj` : `<b>${sc.toFixed(2)}</b> · ${pj.toFixed(1)}`}${d ? '' : ` · <b>${pct}%</b>`}</span></div>`; };
-  const game = m => `<a class="mini${decidedOf(m) ? ' fin' : ''}" href="${open(m)}" target="_blank" rel="noopener"><div class="gh"><span class="chip${decidedOf(m) ? ' lock' : ''}">${decidedOf(m) ? '✅ Decided' : mode === 'upcoming' ? 'Upcoming' : 'Live'}</span><span>${label(m)}</span></div>${tl(m, 0)}${tl(m, 1)}</a>`;
+  const game = m => `<a class="mini${decidedOf(m) ? ' fin' : ''}" href="${open(m)}" target="_blank" rel="noopener"><div class="gh"><span class="chip${decidedOf(m) ? ' lock' : mode === 'upcoming' ? ' soon' : ''}">${decidedOf(m) ? 'Decided' : mode === 'upcoming' ? 'Upcoming' : 'Live'}</span><span>${label(m)}</span></div>${tl(m, 0)}${tl(m, 1)}</a>`;
   const sorted = others.slice().sort((x, y) => Math.min(...sideIds(x).map(i => seedOf[i] || 99)) - Math.min(...sideIds(y).map(i => seedOf[i] || 99)));
   document.getElementById('cons').innerHTML = others.length ? `<div class="hd"><span class="lab">Other games</span></div><div class="games">${sorted.map(game).join('')}</div>` : '';
 }
@@ -623,7 +659,7 @@ function render(hist, mode, curWeek){
   const weeks = []; for (let w = FIRST_WEEK; w <= topWeek; w++) weeks.push(w);
   // Breadcrumb: every week number, the one on screen in bold; identical in every mode (no 'current' or 'back' link).
   const crumbs = weeks.map(w => { const po = w >= PLAYOFF_START_WEEK ? ' class="po" title="Playoffs"' : '';  // playoff weeks in the bracket's gold
-    return w === hist.week ? `<b${po}>${w}</b>` : `<a href="#week${w}" data-week="${w}"${po}>${w}</a>`; }).join(' · ');
+    return w === hist.week ? `<b${po}>${w}</b>` : `<a href="#week${w}" data-week="${w}"${po}>${w}</a>`; }).join('<i>·</i>');
   const status = mode === 'past' ? 'final' : mode === 'upcoming' ? `projections as of <b>${esc(fmtT(last.ts))}</b>` : `<span class="live"><i></i>${fresh ? 'last check' : 'last sample'} <b>${esc(fmtT(last.ts))}</b> (${ago(last.ts)})</span>`;
   document.getElementById('meta').innerHTML = `<span class="crumbs"><span class="wk">Week</span> ${crumbs}</span><span>${status}</span>`;
   // blowout ribbon: projected margin, biggest first
@@ -692,13 +728,16 @@ function render(hist, mode, curWeek){
   SEG.reduce((off,g)=>{ g.x0 = off; g.x1 = off + g.w*usable; return g.x1 + GAP; }, 0);
   const frac = t => { for (let i = 0; i < SEG.length; i++){ const g = SEG[i]; if (t < g.a) return i === 0 ? g.x0 : SEG[i-1].x1; if (t <= g.b) return g.x0 + (g.x1-g.x0)*(t-g.a)/(g.b-g.a); } return SEG[SEG.length-1].x1; };
   const tsList = S.map(s => new Date(s.ts).getTime());
-  function spark(vals, id){
-    const W=320,H=110,pl=6,pr=6,pt=8,pb=20; const x=t=> pl+(W-pl-pr)*frac(t); const y=v=> pt+(H-pt-pb)*(1-v/100);
+  // The chart, from the top team's side: above 50% fills toward it in blue, below toward the underdog in ochre, each fading into the
+  // midline. The line glows a little. The week's biggest swings (up to three legs of 15 points or more) get a pin with their size, in
+  // the color of the team they favored. A live game's latest point pulses.
+  function spark(vals, id, topPct, pulse){
+    const W=320,H=118,pl=4,pr=4,pt=12,pb=20; const x=t=> pl+(W-pl-pr)*frac(t); const y=v=> pt+(H-pt-pb)*(1-v/100);
     // Smooth: centered rolling average over 5 samples, endpoint pinned to the latest real value, drawn as a monotone curve.
     const pts = []; vals.forEach((v,i)=>{ if(v==null) return; const q = {t:tsList[i], v, px:x(tsList[i])}; if (pts.length && Math.abs(pts[pts.length-1].px - q.px) < 0.01) pts[pts.length-1] = q; else pts.push(q); });  // only samples clamped to the same band edge merge
     const sm = pts.map((p,i)=>{ if(i===pts.length-1) return p.v; const lo=Math.max(0,i-2), hi=Math.min(pts.length-1,i+2); let s=0,c=0; for(let k=lo;k<=hi;k++){ s+=pts[k].v; c++; } return s/c; });
     const P = pts.map((p,i)=>({x:x(p.t), y:y(sm[i])}));
-    if (id) HOVER[id] = {W, xs: pts.map(p=>x(p.t)), ts: pts.map(p=>p.t), vals: pts.map(p=>p.v)};
+    if (id) HOVER[id] = {W, H, pt, pb, xs: pts.map(p=>x(p.t)), ts: pts.map(p=>p.t), vals: pts.map(p=>p.v)};
     let d='';
     if (P.length){ d = 'M'+P[0].x.toFixed(1)+' '+P[0].y.toFixed(1);
       const n=P.length, m=[], dx=[], dy=[];
@@ -708,22 +747,45 @@ function render(hist, mode, curWeek){
       for(let i=0;i<n;i++){ if(i===0) m[i]=dy[0]||0; else if(i===n-1) m[i]=dy[n-2]||0; else { const s0=dy[i-1], s1=dy[i], p=(s0*dx[i]+s1*dx[i-1])/((dx[i-1]+dx[i])||1e-6); m[i]=(Math.sign(s0)+Math.sign(s1))*Math.min(Math.abs(s0),Math.abs(s1),0.5*Math.abs(p))||0; } }
       for(let i=0;i<n-1;i++){ const h3=dx[i]/3; d += ` C${(P[i].x+h3).toFixed(1)} ${(P[i].y+m[i]*h3).toFixed(1)} ${(P[i+1].x-h3).toFixed(1)} ${(P[i+1].y-m[i+1]*h3).toFixed(1)} ${P[i+1].x.toFixed(1)} ${P[i+1].y.toFixed(1)}`; }
     }
-    const n=vals.length, lastV=vals[n-1], lastX=x(tsList[n-1]);
-    const bands = SEG.map((g,i)=>{ const x0=pl+(W-pl-pr)*g.x0, x1=pl+(W-pl-pr)*g.x1; const fits = s => s && s.length * 5.7 <= x1 - x0 + 1, name = fits(g.label) ? g.label : fits(g.short) ? g.short : '';  // 5.7 = one character of the 9.5px mono label
-      const lbl = name ? `<text x="${((x0+x1)/2).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="var(--muted)">${name}</text>` : ''; const div = i ? `<line x1="${(x0-1.9).toFixed(1)}" x2="${(x0-1.9).toFixed(1)}" y1="${pt}" y2="${H-pb}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3" opacity=".5"/>` : ''; return `<rect x="${x0.toFixed(1)}" y="${pt}" width="${(x1-x0).toFixed(1)}" height="${H-pt-pb}" fill="var(--grid)" opacity="${i%2?0.55:0.25}"/>${div}${lbl}`; }).join('');
-    const ticks = '';
-    const area = n>1 ? d+` L${lastX.toFixed(1)} ${y(50)} L${x(tsList[0]).toFixed(1)} ${y(50)} Z` : '';
+    // Swings: the smoothed line cut into legs at its turning points, a turn counting once the line has come back 8 points from its peak
+    // or trough (smaller wiggles stay inside the leg).
+    const legs = [], T = 8;
+    if (sm.length > 2) { let s = 0, e = 0, dir = 0, lo = 0, hi = 0;
+      for (let i = 1; i < sm.length; i++) { const v = sm[i];
+        if (!dir) { if (v < sm[lo]) lo = i; if (v > sm[hi]) hi = i; if (sm[hi] - sm[lo] >= T) { dir = hi > lo ? 1 : -1; s = Math.min(lo, hi); e = Math.max(lo, hi); } continue; }
+        if ((v - sm[e]) * dir >= 0) { e = i; continue; }
+        if (Math.abs(v - sm[e]) >= T) { legs.push({s, e, d: sm[e] - sm[s]}); s = e; e = i; dir = -dir; }
+      }
+      if (dir) legs.push({s, e, d: sm[e] - sm[s]});
+    }
+    const big = legs.filter(l => Math.abs(l.d) >= 15).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 3);
+    const n=vals.length, lastV=vals[n-1], lastX=x(tsList[n-1]), y50=y(50);
+    const bands = SEG.map((g,i)=>{ const x0=pl+(W-pl-pr)*g.x0;  // 5.7 below = one character of the 9.5px window label, in chart units
+      const div = i ? `<line x1="${(x0-1.9).toFixed(1)}" x2="${(x0-1.9).toFixed(1)}" y1="${pt}" y2="${H-pb}" stroke="var(--box)" stroke-width="1" stroke-dasharray="2 3"/>` : ''; return div; }).join('');
+    // Window names go under the plot as text, not in the SVG, so a wide card does not stretch them.
+    const axis = SEG.map(g => { const x0=pl+(W-pl-pr)*g.x0, x1=pl+(W-pl-pr)*g.x1; const fits = s => s && s.length * 5.7 <= x1 - x0 + 1, name = fits(g.label) ? g.label : fits(g.short) ? g.short : '';
+      return name ? `<span class="ax" style="left:${((x0+x1)/2/W*100).toFixed(2)}%">${name}</span>` : ''; }).join('');
+    const area = P.length>1 ? d+` L${lastX.toFixed(1)} ${y50} L${x(tsList[0]).toFixed(1)} ${y50} Z` : '';
     const cid = 'c' + Math.random().toString(36).slice(2,8);
-    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Win probability across the week">
-      ${bands}${ticks}
-      <line x1="${pl}" x2="${W-pr}" y1="${y(50)}" y2="${y(50)}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>
-      ${area?`<clipPath id="${cid}a"><rect x="0" y="0" width="${W}" height="${y(50)}"/></clipPath><clipPath id="${cid}b"><rect x="0" y="${y(50)}" width="${W}" height="${H-y(50)}"/></clipPath>
-      <path d="${area}" fill="var(--fav-soft)" clip-path="url(#${cid}a)"/><path d="${area}" fill="var(--alt-soft)" clip-path="url(#${cid}b)"/>
-      <path d="${d}" fill="none" stroke="var(--fav)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#${cid}a)"/>
-      <path d="${d}" fill="none" stroke="var(--alt)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#${cid}b)"/>`:`<path d="${d}" fill="none" stroke="var(--fav)" stroke-width="2"/>`}
-      <circle cx="${lastX.toFixed(1)}" cy="${y(lastV)}" r="3.5" fill="${lastV>=50?'var(--fav)':'var(--alt)'}"/>
-      <line class="guide" x1="0" x2="0" y1="${pt}" y2="${H-pb}" stroke="var(--ink)" stroke-width="1" opacity=".5"/>
-    </svg><div class="tip"></div>`;
+    const ln = (c, clip) => `<path class="ln" pathLength="1" d="${d}" fill="none" stroke="var(--${c})" stroke-width="4.5" stroke-linecap="round" opacity=".3" filter="url(#${cid}g)"${clip}/><path class="ln" pathLength="1" d="${d}" fill="none" stroke="var(--${c})" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"${clip}/>`;
+    const svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Win probability across the week">
+      <defs><linearGradient id="${cid}f" gradientUnits="userSpaceOnUse" x1="0" y1="${pt}" x2="0" y2="${y50}"><stop offset="0" stop-color="var(--fav)" stop-opacity=".34"/><stop offset="1" stop-color="var(--fav)" stop-opacity=".02"/></linearGradient>
+        <linearGradient id="${cid}u" gradientUnits="userSpaceOnUse" x1="0" y1="${y50}" x2="0" y2="${H-pb}"><stop offset="0" stop-color="var(--alt)" stop-opacity=".02"/><stop offset="1" stop-color="var(--alt)" stop-opacity=".38"/></linearGradient>
+        <filter id="${cid}g" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="2.2"/></filter>
+        <clipPath id="${cid}a"><rect x="0" y="-10" width="${W}" height="${y50+10}"/></clipPath><clipPath id="${cid}b"><rect x="0" y="${y50}" width="${W}" height="${H-y50+10}"/></clipPath></defs>
+      ${bands}
+      <line x1="${pl}" x2="${W-pr}" y1="${y50}" y2="${y50}" stroke="var(--faint)" stroke-width="1" stroke-dasharray="4 4" opacity=".8"/>
+      ${area ? `<path d="${area}" fill="url(#${cid}f)" clip-path="url(#${cid}a)"/><path d="${area}" fill="url(#${cid}u)" clip-path="url(#${cid}b)"/>${ln('fav', ` clip-path="url(#${cid}a)"`)}${ln('alt', ` clip-path="url(#${cid}b)"`)}` : ''}
+      <line class="guide" x1="0" x2="0" y1="${pt}" y2="${H-pb}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3" opacity=".45"/>
+    </svg>`;
+    const at = (px, py) => `left:${(px/W*100).toFixed(2)}%;top:${(py/H*100).toFixed(2)}%`;
+    const tone = up => `--c:var(--${up ? 'fav' : 'alt'});--cs:var(--${up ? 'fav' : 'alt'}-soft)`;
+    // A pin's tag sits on the side the swing came from (above a rise, below a fall), unless that runs off the chart.
+    const pins = big.map(l => { const p = P[l.e], up = l.d > 0, below = up ? p.y - pt < 24 : H - pb - p.y >= 24;
+      return `<span class="pin${below ? ' lo' : ''}${l.e === P.length - 1 ? ' end' : ''}" style="${at(p.x, p.y)};${tone(up)}"><b>+${Math.round(Math.abs(l.d))}</b></span>`; }).join('');
+    const now = lastV != null ? `<span class="now${pulse ? ' pulse' : ''}" style="${at(lastX, y(lastV))};${tone(lastV >= 50)}"></span>` : '';
+    const tp = Math.max(0, Math.min(100, topPct == null ? 50 : topPct));
+    return `<div class="tug" aria-hidden="true"><i style="width:${tp}%"></i></div><div class="plot">${svg}${axis}${pins}${now}<span class="hdot"></span><div class="tip"></div></div>`;
   }
   const dstr = (a,b) => { if(a==null||b==null) return ''; const d=b-a; const s=(d>0?'+':'')+d; return `<span class="delta ${d>0?'up':d<0?'down':''}">${s===''?'':s}</span>`; };
   const upDay = nextDay(last.matchups);
@@ -746,13 +808,13 @@ function render(hist, mode, curWeek){
     const pick = act => { const a = act||[]; const live = a.filter(x=>x.state==='live'); if (live.length || anyLive) return live.slice().sort((x,y) => Math.abs((y.live ?? y.proj) - y.proj) - Math.abs((x.live ?? x.proj) - x.proj)).slice(0, 3); return a.filter(x=>x.state==='pending' && (!upDay || dayOf(x)===upDay)).slice(0, 3); };  // live: the three furthest from their pregame projection (the ones moving the odds); staged: the three biggest projections
     const keys = (act,rem) => `<b>${rem} left</b>` + pick(act).map(a=>`<span>${esc(a.pos||a.slot)} ${esc(a.player)}${ptsTag(a)}</span>`).join('');
     const [ida, idb] = sideIds(m), sd = side => seedOf && seedOf[side ? idb : ida] ? `<span class="seed">${seedOf[side ? idb : ida]}</span>` : '';
-    const strip=(first,name,rec,pct,score,proj,rem,fav,cls,act,side)=>`<div class="strip ${cls} ${fav?'isfav':'isdog'}"><div class="pct">${pct}<small>%</small></div><div class="mid"><div class="nm" title="${esc(name)}">${sd(side)}${esc(first||name)}<span class="rec">${esc(rec)}</span></div><div class="sub"><span><b>${score.toFixed(2)}</b> now</span> <span>· ${proj.toFixed(2)} proj</span></div></div><div class="key">${keys(act,rem)}</div></div>`;
+    const strip=(first,name,rec,pct,score,proj,rem,fav,cls,act,side)=>`<div class="strip ${cls} ${fav?'isfav':'isdog'}"><div class="pct">${pct}<small>%</small></div><div class="mid"><div class="nm" title="${esc(name)}">${sd(side)}${esc(first||name)}<span class="rec">${esc(rec)}</span></div><div class="sub"><span>${score.toFixed(2)} <em>now ·</em></span> <span>${proj.toFixed(2)} <em>proj</em></span></div></div><div class="key">${keys(act,rem)}</div></div>`;
     const leadName = shortName(m, lm>=0?0:1);
     const cm = m.leftScore-m.rightScore; const nowName = shortName(m, cm>=0?0:1);
     return `<a class="card${decided?' done':''}" href="/odds/open/?week=${hist.week}&mid1=${ida}&mid2=${idb}" target="_blank" rel="noopener">
-      <div class="rowtop">${decided?'<span class="chip lock">✅ Decided</span>':mode==='upcoming'?'<span class="chip">Upcoming</span>':'<span class="chip">Live</span>'}<span>proj margin <b>${Math.abs(lm).toFixed(2)}</b> · ${esc(leadName)}</span></div>
+      <div class="rowtop">${decided?'<span class="chip lock">Decided</span>':mode==='upcoming'?'<span class="chip soon">Upcoming</span>':'<span class="chip">Live</span>'}<span>proj margin <b>${Math.abs(lm).toFixed(2)}</b> · ${esc(leadName)}</span></div>
       ${flip ? strip(firstName(m,1),m.right,m.rightRec,rp,m.rightScore,m.rightProj,m.rightRem,true,'top',m.rightActive,1) : strip(firstName(m,0),m.left,m.leftRec,lp,m.leftScore,m.leftProj,m.leftRem,true,'top',m.leftActive,0)}
-      <div class="chart" data-id="${m.id}" data-top="${esc(flip ? shortName(m,1) : shortName(m,0))}">${spark(vals, m.id)}</div>
+      <div class="chart" data-id="${m.id}" data-top="${esc(flip ? shortName(m,1) : shortName(m,0))}" data-bot="${esc(flip ? shortName(m,0) : shortName(m,1))}">${spark(vals, m.id, flip ? rp : lp, mode === 'live' && !decided)}</div>
       ${flip ? strip(firstName(m,0),m.left,m.leftRec,lp,m.leftScore,m.leftProj,m.leftRem,false,'bot',m.leftActive,0) : strip(firstName(m,1),m.right,m.rightRec,rp,m.rightScore,m.rightProj,m.rightRem,false,'bot',m.rightActive,1)}
     </a>`;
   };
@@ -790,6 +852,7 @@ function render(hist, mode, curWeek){
     st.innerHTML = `<div class="hd"><span class="lab">${weekDone ? 'Standings' : 'Projected standings'} after Week ${hist.week}</span></div>` + table;
   }
   document.getElementById('band').classList.toggle('solo', !st.innerHTML);
+  if (!render.shown) { render.shown = true; setTimeout(() => document.body.classList.remove('intro'), 1800); }  // the first-paint motion plays once
 }
 const grid = document.querySelector('.wrap');  // the chart hover and touch handlers cover the bracket's cards as well as the grid's
 let hoverRaf = null;
@@ -803,11 +866,17 @@ function showHover(c, clientX){
   const v = d.vals[i-1] + (d.vals[i] - d.vals[i-1]) * f;
   const t = new Date(d.ts[i-1] + (d.ts[i] - d.ts[i-1]) * f);
   const g = svg.querySelector('.guide'); g.setAttribute('x1', xv.toFixed(1)); g.setAttribute('x2', xv.toFixed(1)); g.style.display = 'block';
+  // A dot on the line, and a readout naming whoever led at that moment, above the dot in the lower half and below it in the upper.
+  const px = xv / d.W * r.width, py = (d.pt + (d.H - d.pt - d.pb) * (1 - v / 100)) / d.H * r.height, up = v >= 50;
+  const dot = c.querySelector('.hdot'); dot.style.left = px + 'px'; dot.style.top = py + 'px'; dot.style.setProperty('--c', up ? 'var(--fav)' : 'var(--alt)'); dot.style.display = 'block';
   const tip = c.querySelector('.tip');
-  tip.textContent = `${t.toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})} · ${c.dataset.top} ${Math.round(v)}%`;
+  tip.innerHTML = `${t.toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})} · <b>${(up ? c.dataset.top : c.dataset.bot).replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]))} ${Math.round(up ? v : 100 - v)}%</b>`;
   tip.style.display = 'block';
+  const half = tip.offsetWidth / 2;
+  tip.style.left = Math.min(Math.max(px, half), r.width - half) + 'px';
+  tip.style.top = (py > r.height / 2 ? py - tip.offsetHeight - 10 : py + 10) + 'px';
 }
-function hideHover(c){ const g = c.querySelector('.guide'), t = c.querySelector('.tip'); if (g) g.style.display = 'none'; if (t) t.style.display = 'none'; }
+function hideHover(c){ for (const k of ['.guide', '.tip', '.hdot']) { const el = c.querySelector(k); if (el) el.style.display = 'none'; } }
 grid.addEventListener('pointermove', e => {
   const c = e.target.closest('.chart'); if (!c) return;
   const x = e.clientX; if (hoverRaf) cancelAnimationFrame(hoverRaf);
