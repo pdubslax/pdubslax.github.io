@@ -16,7 +16,7 @@ permalink: /odds/
 <style>
 /* Look: an editorial scoreboard. A giant tight masthead over a heavy rule, sections that sit on the page under black rules instead of in
    boxes, one grotesque (Arimo) throughout with tabular figures. The matchup charts carry the drama: each side of 50% fills toward its
-   team in a fading gradient, the line glows, the biggest momentum swings are pinned with their size, and a live game's latest point pulses. */
+   team in a fading gradient, the line glows, and a live game's latest point pulses. */
 :root{
   --bg:#ffffff; --panel:#ffffff; --ink:#111111; --strong:#333333; --muted:#767676; --faint:#a0a0a0;
   --line:#e8e8e8; --card:#cccccc; --box:#dddddd; --wire:#aaaaaa; --surface:#f6f6f6; --grid:#f3f3f3;
@@ -161,11 +161,8 @@ a.card:hover{border-color:var(--ink)}
 .plot{position:relative}
 .plot svg{width:100%;height:118px;display:block;max-width:100%;overflow:visible}
 .plot svg *,.plot > span,.plot .tip{pointer-events:none}
-/* Pins (the week's biggest swings), the latest point and the hover dot are drawn over the stretched SVG so they stay round. */
-.plot .pin,.plot .now,.plot .hdot{position:absolute;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);background:var(--panel);border:2px solid var(--c)}
-.plot .pin.end{border-color:transparent;background:none}
-.plot .pin b{position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);font-size:10.5px;font-weight:700;line-height:12px;padding:2px 4px 1px;color:var(--c);background:var(--cs);box-shadow:inset 0 0 0 1px var(--c);white-space:nowrap}
-.plot .pin.lo b{bottom:auto;top:calc(100% + 5px)}
+/* The latest point and the hover dot are drawn over the stretched SVG so they stay round. */
+.plot .now,.plot .hdot{position:absolute;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);background:var(--panel);border:2px solid var(--c)}
 .plot .now{background:var(--c);border-color:var(--panel);box-shadow:0 0 0 1px var(--c);width:10px;height:10px}
 .plot .now.pulse::before{content:"";position:absolute;inset:-1px;border-radius:50%;background:var(--c);animation:ring 2s ease-out infinite}
 @keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.4);opacity:0}}
@@ -244,13 +241,13 @@ a.mini{color:inherit;text-decoration:none;transition:border-color .15s ease} a.m
 }
 @media (max-width:680px){ .rd .its{grid-template-columns:1fr} }
 
-/* First paint only: the rule draws, the masthead rises, the cards fade up and each chart line draws itself, then its pins land.
+/* First paint only: the rule draws, the masthead rises, the cards fade up and each chart line draws itself, then its latest point lands.
    Later refreshes swap the data in place with no motion. */
 body.intro header::after{animation:rule .6s cubic-bezier(.22,1,.36,1) both}
 body.intro h1{animation:rise .7s cubic-bezier(.22,1,.36,1) .12s both}
 body.intro .card,body.intro .mini{animation:fade .35s ease .2s both}
 body.intro .plot .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s ease-in-out .35s forwards}
-body.intro .plot .pin,body.intro .plot .now{animation:fade .25s ease 1.25s both}
+body.intro .plot .now{animation:fade .25s ease 1.25s both}
 @keyframes rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -726,8 +723,7 @@ function render(hist, mode, curWeek){
   const frac = t => { for (let i = 0; i < SEG.length; i++){ const g = SEG[i]; if (t < g.a) return i === 0 ? g.x0 : SEG[i-1].x1; if (t <= g.b) return g.x0 + (g.x1-g.x0)*(t-g.a)/(g.b-g.a); } return SEG[SEG.length-1].x1; };
   const tsList = S.map(s => new Date(s.ts).getTime());
   // The chart, from the top team's side: above 50% fills toward it in green, below toward the underdog in red, each fading into the
-  // midline. The line glows a little. The week's biggest swings (up to three legs of 15 points or more) get a pin with their size, in
-  // the color of the team they favored. A live game's latest point pulses.
+  // midline. The line glows a little. A live game's latest point pulses.
   function spark(vals, id, pulse){
     const W=320,H=118,pl=4,pr=4,pt=12,pb=20; const x=t=> pl+(W-pl-pr)*frac(t); const y=v=> pt+(H-pt-pb)*(1-v/100);
     // Smooth: centered rolling average over 5 samples, endpoint pinned to the latest real value, drawn as a monotone curve.
@@ -744,18 +740,6 @@ function render(hist, mode, curWeek){
       for(let i=0;i<n;i++){ if(i===0) m[i]=dy[0]||0; else if(i===n-1) m[i]=dy[n-2]||0; else { const s0=dy[i-1], s1=dy[i], p=(s0*dx[i]+s1*dx[i-1])/((dx[i-1]+dx[i])||1e-6); m[i]=(Math.sign(s0)+Math.sign(s1))*Math.min(Math.abs(s0),Math.abs(s1),0.5*Math.abs(p))||0; } }
       for(let i=0;i<n-1;i++){ const h3=dx[i]/3; d += ` C${(P[i].x+h3).toFixed(1)} ${(P[i].y+m[i]*h3).toFixed(1)} ${(P[i+1].x-h3).toFixed(1)} ${(P[i+1].y-m[i+1]*h3).toFixed(1)} ${P[i+1].x.toFixed(1)} ${P[i+1].y.toFixed(1)}`; }
     }
-    // Swings: the smoothed line cut into legs at its turning points, a turn counting once the line has come back 8 points from its peak
-    // or trough (smaller wiggles stay inside the leg).
-    const legs = [], T = 8;
-    if (sm.length > 2) { let s = 0, e = 0, dir = 0, lo = 0, hi = 0;
-      for (let i = 1; i < sm.length; i++) { const v = sm[i];
-        if (!dir) { if (v < sm[lo]) lo = i; if (v > sm[hi]) hi = i; if (sm[hi] - sm[lo] >= T) { dir = hi > lo ? 1 : -1; s = Math.min(lo, hi); e = Math.max(lo, hi); } continue; }
-        if ((v - sm[e]) * dir >= 0) { e = i; continue; }
-        if (Math.abs(v - sm[e]) >= T) { legs.push({s, e, d: sm[e] - sm[s]}); s = e; e = i; dir = -dir; }
-      }
-      if (dir) legs.push({s, e, d: sm[e] - sm[s]});
-    }
-    const big = legs.filter(l => Math.abs(l.d) >= 15).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 3);
     const n=vals.length, lastV=vals[n-1], lastX=x(tsList[n-1]), y50=y(50);
     const bands = SEG.map((g,i)=>{ const x0=pl+(W-pl-pr)*g.x0;  // 5.7 below = one character of the 9.5px window label, in chart units
       const div = i ? `<line x1="${(x0-1.9).toFixed(1)}" x2="${(x0-1.9).toFixed(1)}" y1="${pt}" y2="${H-pb}" stroke="var(--box)" stroke-width="1" stroke-dasharray="2 3"/>` : ''; return div; }).join('');
@@ -777,11 +761,8 @@ function render(hist, mode, curWeek){
     </svg>`;
     const at = (px, py) => `left:${(px/W*100).toFixed(2)}%;top:${(py/H*100).toFixed(2)}%`;
     const tone = up => `--c:var(--${up ? 'fav' : 'alt'});--cs:var(--${up ? 'fav' : 'alt'}-soft)`;
-    // A pin's tag sits on the side the swing came from (above a rise, below a fall), unless that runs off the chart.
-    const pins = big.map(l => { const p = P[l.e], up = l.d > 0, below = up ? p.y - pt < 24 : H - pb - p.y >= 24;
-      return `<span class="pin${below ? ' lo' : ''}${l.e === P.length - 1 ? ' end' : ''}" style="${at(p.x, p.y)};${tone(up)}"><b>+${Math.round(Math.abs(l.d))}</b></span>`; }).join('');
     const now = lastV != null ? `<span class="now${pulse ? ' pulse' : ''}" style="${at(lastX, y(lastV))};${tone(lastV >= 50)}"></span>` : '';
-    return `<div class="plot">${svg}${axis}${pins}${now}<span class="hdot"></span><div class="tip"></div></div>`;
+    return `<div class="plot">${svg}${axis}${now}<span class="hdot"></span><div class="tip"></div></div>`;
   }
   const dstr = (a,b) => { if(a==null||b==null) return ''; const d=b-a; const s=(d>0?'+':'')+d; return `<span class="delta ${d>0?'up':d<0?'down':''}">${s===''?'':s}</span>`; };
   const upDay = nextDay(last.matchups);
