@@ -20,7 +20,7 @@ permalink: /odds/
 :root{
   --bg:#ffffff; --panel:#ffffff; --ink:#111111; --strong:#333333; --muted:#767676; --faint:#a0a0a0;
   --line:#e8e8e8; --card:#cccccc; --box:#dddddd; --wire:#aaaaaa; --surface:#f6f6f6; --grid:#f3f3f3;
-  --fav:#245787; --fav-soft:#e3ebf5; --alt:#a67c23; --alt-soft:#f5ecd8; --up:#245787; --down:#a0a0a0;
+  --fav:#1f9d55; --fav-soft:#e1f3e8; --alt:#e0453a; --alt-soft:#fbe5e3; --gold:#a67c23; --up:#1f9d55; --down:#a0a0a0;
   --risk:#b45309; --risk-soft:#fff3e0; --lock:#b91c1c; --lock-soft:#fdecec; --win:#1f7a45; --win-soft:#e3f2e8;
   --font:"Arimo","Helvetica Neue",Arial,system-ui,sans-serif; --display:var(--font); --body:var(--font); --mono:var(--font);
   color-scheme:light;
@@ -44,7 +44,7 @@ h1{font-weight:700;font-size:clamp(44px,8.6vw,94px);line-height:1;letter-spacing
 .meta .crumbs a::after,.meta .crumbs b::after{content:"";position:absolute;left:2px;right:2px;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .16s ease}
 .meta .crumbs a:hover::after,.meta .crumbs b::after{transform:scaleX(1)}
 .meta .crumbs b{color:var(--ink);font-weight:700}
-.meta .crumbs .po{color:var(--alt);font-weight:700}
+.meta .crumbs .po{color:var(--gold);font-weight:700}
 .live{display:inline-flex;align-items:center;gap:6px}
 .live i{width:6px;height:6px;border-radius:50%;background:var(--fav);display:inline-block;animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
@@ -58,7 +58,7 @@ h1{font-weight:700;font-size:clamp(44px,8.6vw,94px);line-height:1;letter-spacing
 .empty{border:1px dashed var(--card);padding:28px;text-align:center;color:var(--muted)}
 footer{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
 
-.chip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:12px;padding:3px 6px 2px;background:var(--fav);color:#fff;white-space:nowrap}
+.chip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:12px;padding:3px 6px 2px;background:var(--ink);color:#fff;white-space:nowrap}
 .chip.soon{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .chip.lock{background:var(--win);color:#fff}
 .chip.risk{background:var(--risk-soft);color:var(--risk)} .chip.beer{background:var(--lock-soft);color:var(--lock)}
@@ -127,7 +127,7 @@ footer{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padd
   .stand .rec{width:32px} .stand .num{width:38px} .stand td.nm{padding-right:2px}
 }
 
-/* Matchup cards: favorite on top (blue, bold), underdog below (ochre, light), the chart between them. */
+/* Matchup cards: the team ahead in the odds on top (green, bold), the other below (red, light), the chart between them. */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .card{background:var(--panel);border:1px solid var(--card);padding:12px 12px 10px;display:grid;gap:8px;min-width:0;grid-template-rows:auto auto 1fr auto;container-type:inline-size;transition:border-color .15s ease}  /* cards in a row share a height: only the chart row absorbs the difference, so headers and pcts stay level */
 a.card{color:inherit;text-decoration:none;cursor:pointer}
@@ -156,11 +156,8 @@ a.card:hover{border-color:var(--ink)}
 .card.done{--line:#d5eadb;background:#f7fbf8;border-color:#b9dcc4}  /* decided: the chart keeps its two colors (it is the story of the game); the frame and the winner go green */
 .card.done .rowtop{color:var(--win)} .card.done .rowtop b{color:var(--win)} .card.done .strip.top .pct{color:var(--win)}
 
-/* The chart. Above it a tug-of-war bar splits the current odds; under it the line runs through the week's game windows. */
+/* The chart: the line runs through the week's game windows. */
 .chart{position:relative;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}  /* sideways drags scrub the chart, vertical ones still scroll the page */
-.tug{position:relative;height:5px;display:flex;background:var(--alt);margin:0 0 6px}
-.tug i{display:block;height:100%;background:var(--fav);transition:width .3s cubic-bezier(.22,1,.36,1)}
-.tug::after{content:"";position:absolute;left:50%;top:-1px;bottom:-1px;width:2px;background:var(--panel);transform:translateX(-50%)}
 .plot{position:relative}
 .plot svg{width:100%;height:118px;display:block;max-width:100%;overflow:visible}
 .plot svg *,.plot > span,.plot .tip{pointer-events:none}
@@ -728,10 +725,10 @@ function render(hist, mode, curWeek){
   SEG.reduce((off,g)=>{ g.x0 = off; g.x1 = off + g.w*usable; return g.x1 + GAP; }, 0);
   const frac = t => { for (let i = 0; i < SEG.length; i++){ const g = SEG[i]; if (t < g.a) return i === 0 ? g.x0 : SEG[i-1].x1; if (t <= g.b) return g.x0 + (g.x1-g.x0)*(t-g.a)/(g.b-g.a); } return SEG[SEG.length-1].x1; };
   const tsList = S.map(s => new Date(s.ts).getTime());
-  // The chart, from the top team's side: above 50% fills toward it in blue, below toward the underdog in ochre, each fading into the
+  // The chart, from the top team's side: above 50% fills toward it in green, below toward the underdog in red, each fading into the
   // midline. The line glows a little. The week's biggest swings (up to three legs of 15 points or more) get a pin with their size, in
   // the color of the team they favored. A live game's latest point pulses.
-  function spark(vals, id, topPct, pulse){
+  function spark(vals, id, pulse){
     const W=320,H=118,pl=4,pr=4,pt=12,pb=20; const x=t=> pl+(W-pl-pr)*frac(t); const y=v=> pt+(H-pt-pb)*(1-v/100);
     // Smooth: centered rolling average over 5 samples, endpoint pinned to the latest real value, drawn as a monotone curve.
     const pts = []; vals.forEach((v,i)=>{ if(v==null) return; const q = {t:tsList[i], v, px:x(tsList[i])}; if (pts.length && Math.abs(pts[pts.length-1].px - q.px) < 0.01) pts[pts.length-1] = q; else pts.push(q); });  // only samples clamped to the same band edge merge
@@ -784,8 +781,7 @@ function render(hist, mode, curWeek){
     const pins = big.map(l => { const p = P[l.e], up = l.d > 0, below = up ? p.y - pt < 24 : H - pb - p.y >= 24;
       return `<span class="pin${below ? ' lo' : ''}${l.e === P.length - 1 ? ' end' : ''}" style="${at(p.x, p.y)};${tone(up)}"><b>+${Math.round(Math.abs(l.d))}</b></span>`; }).join('');
     const now = lastV != null ? `<span class="now${pulse ? ' pulse' : ''}" style="${at(lastX, y(lastV))};${tone(lastV >= 50)}"></span>` : '';
-    const tp = Math.max(0, Math.min(100, topPct == null ? 50 : topPct));
-    return `<div class="tug" aria-hidden="true"><i style="width:${tp}%"></i></div><div class="plot">${svg}${axis}${pins}${now}<span class="hdot"></span><div class="tip"></div></div>`;
+    return `<div class="plot">${svg}${axis}${pins}${now}<span class="hdot"></span><div class="tip"></div></div>`;
   }
   const dstr = (a,b) => { if(a==null||b==null) return ''; const d=b-a; const s=(d>0?'+':'')+d; return `<span class="delta ${d>0?'up':d<0?'down':''}">${s===''?'':s}</span>`; };
   const upDay = nextDay(last.matchups);
@@ -814,7 +810,7 @@ function render(hist, mode, curWeek){
     return `<a class="card${decided?' done':''}" href="/odds/open/?week=${hist.week}&mid1=${ida}&mid2=${idb}" target="_blank" rel="noopener">
       <div class="rowtop">${decided?'<span class="chip lock">Decided</span>':mode==='upcoming'?'<span class="chip soon">Upcoming</span>':'<span class="chip">Live</span>'}<span>proj margin <b>${Math.abs(lm).toFixed(2)}</b> · ${esc(leadName)}</span></div>
       ${flip ? strip(firstName(m,1),m.right,m.rightRec,rp,m.rightScore,m.rightProj,m.rightRem,true,'top',m.rightActive,1) : strip(firstName(m,0),m.left,m.leftRec,lp,m.leftScore,m.leftProj,m.leftRem,true,'top',m.leftActive,0)}
-      <div class="chart" data-id="${m.id}" data-top="${esc(flip ? shortName(m,1) : shortName(m,0))}" data-bot="${esc(flip ? shortName(m,0) : shortName(m,1))}">${spark(vals, m.id, flip ? rp : lp, mode === 'live' && !decided)}</div>
+      <div class="chart" data-id="${m.id}" data-top="${esc(flip ? shortName(m,1) : shortName(m,0))}" data-bot="${esc(flip ? shortName(m,0) : shortName(m,1))}">${spark(vals, m.id, mode === 'live' && !decided)}</div>
       ${flip ? strip(firstName(m,0),m.left,m.leftRec,lp,m.leftScore,m.leftProj,m.leftRem,false,'bot',m.leftActive,0) : strip(firstName(m,1),m.right,m.rightRec,rp,m.rightScore,m.rightProj,m.rightRem,false,'bot',m.rightActive,1)}
     </a>`;
   };
