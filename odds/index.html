@@ -160,7 +160,18 @@ a.card:hover{border-color:var(--ink)}
 .chart{position:relative;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}  /* sideways drags scrub the chart, vertical ones still scroll the page */
 .plot{position:relative}
 .plot svg{width:100%;height:84px;display:block;max-width:100%;overflow:visible}
-.plot svg *,.plot > span,.plot .tip{pointer-events:none}
+.plot svg,.plot svg *,.plot > span,.plot .tip{pointer-events:none}
+.plot svg{position:relative;z-index:1}
+.plot .now{z-index:2}
+/* Each team's starters as faint headshots in the window their game is in: the top team's along the top, the other's along the bottom.
+   Behind the line. A finished game's players fade further. Hovering one names him. */
+.plot .faces{position:absolute;display:flex;transform:translateX(-50%);z-index:0}
+.plot .faces.t{top:1px} .plot .faces.b{bottom:14px}
+.plot .fc{width:20px;height:20px;border-radius:50%;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1.5px var(--panel);opacity:.55;flex:none;pointer-events:auto;display:grid;place-items:center;font-size:7px;font-weight:700;color:var(--muted);font-style:normal}
+.plot .fc + .fc{margin-left:-5px}
+.plot .fc img{width:100%;height:100%;object-fit:cover;display:block}
+.plot .fc.dn{opacity:.28;filter:grayscale(1)}
+.plot .fc:hover{opacity:1;filter:none;position:relative;z-index:4}
 /* The latest point and the hover dot are drawn over the stretched SVG so they stay round. */
 .plot .now,.plot .hdot{position:absolute;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);background:var(--panel);border:2px solid var(--c)}
 .plot .now{background:var(--c);border-color:var(--panel);box-shadow:0 0 0 1px var(--c);width:10px;height:10px}
@@ -360,7 +371,7 @@ async function renderView(){
   }
   if (hasNext) {
     const shift = 7*86400000, mv = s => new Date(new Date(s).getTime() + shift).toISOString();
-    const up = {week: nxt.week, byes: nxt.byes, samples: [{ts: nxt.ts, week: nxt.week, matchups: nxt.matchups}], windows: nxt.windows,
+    const up = {week: nxt.week, byes: nxt.byes, samples: [{ts: nxt.ts, week: nxt.week, matchups: nxt.matchups}], windows: nxt.windows, lineups: nxt.lineups,
                 base: hist.base && hist.base.through === hist.week - 1 ? advance(hist.base, lastS.matchups) : null,  // this week's results carried into the week ahead
                 segments: (hist.segments||[]).map(g => ({...g, start: mv(g.start), end: mv(g.end)})), ticks: (hist.ticks||[]).map(k => ({at: mv(k.at)}))};
     // Into the playoffs: the seeds carry over, and this week's finals join the results the bracket is drawn from.
@@ -725,7 +736,20 @@ function render(hist, mode, curWeek){
   const tsList = S.map(s => new Date(s.ts).getTime());
   // The chart, from the top team's side: above 50% fills toward it in green, below toward the underdog in red, each fading into the
   // midline. The line glows a little. A live game's latest point pulses.
-  function spark(vals, id, pulse){
+  // A starter's headshot (or his defense's logo) from ESPN's image resizer, a few KB each.
+  const faceSrc = p => !p.h ? '' : p.h.startsWith('d/') ? `https://a.espncdn.com/combiner/i?img=/i/teamlogos/nfl/500/${p.h.slice(2)}.png&w=40&h=40`
+    : `https://a.espncdn.com/combiner/i?img=/i/headshots/nfl/players/full/${p.h}.png&w=56&h=56&scale=crop&cquality=60&location=origin`;
+  // One side's starters grouped by the game window they play in, a cluster centered in each window.
+  const faceRow = (list, cls, W, pl, pr) => {
+    const by = new Map();
+    for (const p of list || []) { if (!p.kick) continue; const t = new Date(p.kick).getTime() + 60000;
+      let i = SEG.findIndex(g => t >= g.a && t <= g.b); const key = i >= 0 ? i : 'x' + frac(t).toFixed(3);
+      if (!by.has(key)) by.set(key, {x: i >= 0 ? (SEG[i].x0 + SEG[i].x1) / 2 : frac(t), ps: []}); by.get(key).ps.push(p); }
+    return [...by.values()].map(g => `<div class="faces ${cls}" style="left:${((pl + (W-pl-pr) * g.x) / W * 100).toFixed(2)}%">${g.ps.map(p => {
+      const ini = p.n.replace(/[^A-Z]/g, '').slice(0, 2), src = faceSrc(p);
+      return `<i class="fc${p.st === 'final' ? ' dn' : ''}" data-tip="${esc(p.n)} · ${esc(p.pos)} · ${esc(p.t || '')}">${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ''}${src ? '' : esc(ini)}</i>`; }).join('')}</div>`).join('');
+  };
+  function spark(vals, id, pulse, faces){
     const W=320,H=84,pl=4,pr=4,pt=8,pb=16; const x=t=> pl+(W-pl-pr)*frac(t); const y=v=> pt+(H-pt-pb)*(1-v/100);
     // Smooth: centered rolling average over 5 samples, endpoint pinned to the latest real value, drawn as a monotone curve.
     const pts = []; vals.forEach((v,i)=>{ if(v==null) return; const q = {t:tsList[i], v, px:x(tsList[i])}; if (pts.length && Math.abs(pts[pts.length-1].px - q.px) < 0.01) pts[pts.length-1] = q; else pts.push(q); });  // only samples clamped to the same band edge merge
@@ -763,12 +787,15 @@ function render(hist, mode, curWeek){
     const at = (px, py) => `left:${(px/W*100).toFixed(2)}%;top:${(py/H*100).toFixed(2)}%`;
     const tone = up => `--c:var(--${up ? 'fav' : 'alt'});--cs:var(--${up ? 'fav' : 'alt'}-soft)`;
     const now = lastV != null ? `<span class="now${pulse ? ' pulse' : ''}" style="${at(lastX, y(lastV))};${tone(lastV >= 50)}"></span>` : '';
-    return `<div class="plot">${svg}${axis}${now}<span class="hdot"></span><div class="tip"></div></div>`;
+    const fh = faces ? faceRow(faces.top, 't', W, pl, pr) + faceRow(faces.bot, 'b', W, pl, pr) : '';
+    return `<div class="plot">${fh}${svg}${axis}${now}<span class="hdot"></span><div class="tip"></div></div>`;
   }
   const dstr = (a,b) => { if(a==null||b==null) return ''; const d=b-a; const s=(d>0?'+':'')+d; return `<span class="delta ${d>0?'up':d<0?'down':''}">${s===''?'':s}</span>`; };
   const upDay = nextDay(last.matchups);
   const anyLive = last.matchups.some(m => [...(m.leftActive||[]), ...(m.rightActive||[])].some(a => a.state==='live'));
   // One matchup card. In a playoff week seedOf maps team id to seed, shown before each name.
+  // The starters for the chart's headshots, top team first. Only the week being played or staged: older weeks have none recorded.
+  const lineupOf = (m, flip) => { const L = mode !== 'past' && hist.lineups && hist.lineups[m.id]; return L ? {top: flip ? L.R : L.L, bot: flip ? L.L : L.R} : null; };
   const cardHtml = (m, seedOf) => {
     const lp = m.leftPct, rp = 100-lp; const leftFav = lp>=rp;
     // Current favorite always on top; the chart is drawn from the top team's point of view, so a crossover shows where they took the lead.
@@ -792,7 +819,7 @@ function render(hist, mode, curWeek){
     return `<a class="card${decided?' done':''}" href="/odds/open/?week=${hist.week}&mid1=${ida}&mid2=${idb}" target="_blank" rel="noopener">
       <div class="rowtop">${decided?'<span class="chip lock">Decided</span>':mode==='upcoming'?'<span class="chip soon">Upcoming</span>':'<span class="chip">Live</span>'}<span>proj margin <b>${Math.abs(lm).toFixed(2)}</b> · ${esc(leadName)}</span></div>
       ${flip ? strip(firstName(m,1),m.right,m.rightRec,rp,m.rightScore,m.rightProj,m.rightRem,true,'top',m.rightActive,1) : strip(firstName(m,0),m.left,m.leftRec,lp,m.leftScore,m.leftProj,m.leftRem,true,'top',m.leftActive,0)}
-      <div class="chart" data-id="${m.id}" data-top="${esc(flip ? shortName(m,1) : shortName(m,0))}" data-bot="${esc(flip ? shortName(m,0) : shortName(m,1))}">${spark(vals, m.id, mode === 'live' && !decided)}</div>
+      <div class="chart" data-id="${m.id}" data-top="${esc(flip ? shortName(m,1) : shortName(m,0))}" data-bot="${esc(flip ? shortName(m,0) : shortName(m,1))}">${spark(vals, m.id, mode === 'live' && !decided, lineupOf(m, flip))}</div>
       ${flip ? strip(firstName(m,0),m.left,m.leftRec,lp,m.leftScore,m.leftProj,m.leftRem,false,'bot',m.leftActive,0) : strip(firstName(m,1),m.right,m.rightRec,rp,m.rightScore,m.rightProj,m.rightRem,false,'bot',m.rightActive,1)}
     </a>`;
   };
@@ -835,7 +862,18 @@ function render(hist, mode, curWeek){
 const grid = document.querySelector('.wrap');  // the chart hover and touch handlers cover the bracket's cards as well as the grid's
 let hoverRaf = null;
 // Hover over a chart: a guide line follows the cursor and the readout interpolates between samples.
-function showHover(c, clientX){
+function showHover(c, clientX, target){
+  // Over a headshot: name the player instead of reading the line.
+  const fc = target && target.closest && target.closest('.fc');
+  if (fc && c.contains(fc)) {
+    for (const k of ['.guide', '.hdot']) { const el = c.querySelector(k); if (el) el.style.display = 'none'; }
+    const r = c.querySelector('.plot').getBoundingClientRect(), f = fc.getBoundingClientRect(), tip = c.querySelector('.tip');
+    tip.textContent = fc.dataset.tip; tip.style.display = 'block';
+    const half = tip.offsetWidth / 2, cx = f.left + f.width / 2 - r.left;
+    tip.style.left = Math.min(Math.max(cx, half), r.width - half) + 'px';
+    tip.style.top = (f.top - r.top > r.height / 2 ? f.top - r.top - tip.offsetHeight - 4 : f.bottom - r.top + 4) + 'px';
+    return;
+  }
   const d = HOVER[c.dataset.id]; if (!d || d.xs.length < 2) return;  // nothing to scrub on a single-point (upcoming) chart
   const svg = c.querySelector('svg'), r = svg.getBoundingClientRect();
   const xv = Math.min(Math.max((clientX - r.left) / r.width * d.W, d.xs[0]), d.xs[d.xs.length-1]);
@@ -857,8 +895,8 @@ function showHover(c, clientX){
 function hideHover(c){ for (const k of ['.guide', '.tip', '.hdot']) { const el = c.querySelector(k); if (el) el.style.display = 'none'; } }
 grid.addEventListener('pointermove', e => {
   const c = e.target.closest('.chart'); if (!c) return;
-  const x = e.clientX; if (hoverRaf) cancelAnimationFrame(hoverRaf);
-  hoverRaf = requestAnimationFrame(() => { hoverRaf = null; showHover(c, x); });
+  const x = e.clientX, t = e.target; if (hoverRaf) cancelAnimationFrame(hoverRaf);
+  hoverRaf = requestAnimationFrame(() => { hoverRaf = null; showHover(c, x, t); });
 });
 grid.addEventListener('pointerout', e => { if (e.pointerType === 'touch') return;  // a lifted finger leaves the readout up
   const c = e.target.closest('.chart'); if (c && !(e.relatedTarget && c.contains(e.relatedTarget))) hideHover(c); });
@@ -870,14 +908,14 @@ document.addEventListener('pointerdown', e => {
   lastDownTouch = e.pointerType === 'touch';
   const c = e.target.closest ? e.target.closest('.chart') : null;
   if (pinned && pinned !== c) { if (pinned.isConnected) hideHover(pinned); pinned = null; }
-  if (lastDownTouch && scrubbable(c)) { pinned = c; showHover(c, e.clientX); }
+  if (lastDownTouch && (scrubbable(c) || (c && e.target.closest('.fc')))) { pinned = c; showHover(c, e.clientX, e.target); }
 });
 grid.addEventListener('pointercancel', e => {  // the touch turned into a page scroll: drop the readout it opened
   if (e.pointerType !== 'touch' || !pinned) return;
   if (hoverRaf) { cancelAnimationFrame(hoverRaf); hoverRaf = null; }
   if (pinned.isConnected) hideHover(pinned); pinned = null;
 });
-grid.addEventListener('click', e => { if (lastDownTouch && scrubbable(e.target.closest('.chart'))) e.preventDefault(); });
+grid.addEventListener('click', e => { if (lastDownTouch && (scrubbable(e.target.closest('.chart')) || e.target.closest('.fc'))) e.preventDefault(); });
 document.getElementById('meta').addEventListener('click', e => { const a = e.target.closest('a[data-week]'); if (!a) return; e.preventDefault(); pickWeek(parseInt(a.dataset.week, 10) || null); });
 load(); setInterval(load, 75000); // 48 API calls per hour per viewer, under GitHub's 60 limit
 // Reload when a newer build of this page is published, so open tabs never run stale code.

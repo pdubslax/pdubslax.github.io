@@ -47,14 +47,19 @@ def slot_label(t):
     tm = f"{h12}{'PM' if t.hour >= 12 else 'AM'}" if t.minute < 30 else f"{h12}:{t.minute:02d}"   # 1:00/4:05/4:25 -> hour, 9:30/12:30 -> as is
     return tm if wd == 6 else f"{t.strftime('%a').upper()} {tm}"
 
+KICKS = {}  # week -> {ESPN team abbreviation: kickoff, ISO in Eastern time}, filled by nfl_windows()
+TEAM_ALIAS = {"WAS": "WSH"}  # Yahoo's abbreviation (upper-cased) where ESPN's differs
+
 def nfl_windows(week):
     """This week's real game windows from ESPN's schedule: kickoffs within 30 minutes of each other share a slot (1:00/1:05, 4:05/4:25),
     a slot runs 195 minutes past its last kickoff or hands off at the next kickoff, and each carries its game count for the chart's widths.
     So a London 9:30, a Thanksgiving triple-header, Saturday games or a week with no morning game all lay out from the schedule."""
     try:
         d = json.loads(get(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week={week}&seasontype=2&dates={WEEK1_THU.year}"))
-        kicks = sorted(datetime.datetime.fromisoformat(e["date"].replace("Z", "+00:00")).astimezone(ET) for e in d["events"]
-                       if e.get("timeValid", True) and e["competitions"][0].get("timeValid", True))   # late-season TBD kickoffs sit at midnight
+        timed = [e for e in d["events"] if e.get("timeValid", True) and e["competitions"][0].get("timeValid", True)]   # late-season TBD kickoffs sit at midnight
+        kicks = sorted(datetime.datetime.fromisoformat(e["date"].replace("Z", "+00:00")).astimezone(ET) for e in timed)
+        KICKS[week] = {c["team"]["abbreviation"].upper(): datetime.datetime.fromisoformat(e["date"].replace("Z", "+00:00")).astimezone(ET).isoformat()
+                       for e in timed for c in e["competitions"][0]["competitors"]}
     except Exception as e:
         print("schedule fetch failed:", e, file=sys.stderr); return None
     if not kicks: return None
@@ -209,6 +214,47 @@ def active_starters(rows, side, top=9):
     out.sort(key=lambda x: -x["rem"])
     return out[:top]
 
+ESPN_IDS = None   # "full name|ESPN team" -> ESPN athlete id ("" when the roster has no match), kept in espn_ids.json between passes
+_ROSTERS = {}  # ESPN team -> {normalized name: athlete id}, for rosters fetched this pass
+
+def _norm(name):
+    """Name for matching Yahoo to ESPN: lower case, letters only, no Jr./Sr./II/III/IV/V."""
+    return re.sub(r"[^a-z]", "", re.sub(r"\b(jr|sr|ii|iii|iv|v)\.?$", "", name.lower().strip()))
+
+def espn_id(full, team, out_dir):
+    """A starter's ESPN athlete id, for a small headshot from ESPN's image resizer (Yahoo's own run 136 KB each). Looked up in the
+    team's ESPN roster the first time a name is seen, then remembered in espn_ids.json, so a normal pass fetches nothing."""
+    global ESPN_IDS
+    if ESPN_IDS is None:
+        try: ESPN_IDS = json.load(open(os.path.join(out_dir, "espn_ids.json"), encoding="utf-8"))
+        except Exception: ESPN_IDS = {}
+    key = f"{full}|{team}"
+    if key in ESPN_IDS or not team: return ESPN_IDS.get(key) or None
+    if team not in _ROSTERS:
+        try:
+            d = json.loads(get(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team.lower()}/roster"))
+            _ROSTERS[team] = {_norm(a["fullName"]): str(a["id"]) for g in d.get("athletes", []) for a in g.get("items", [])}
+        except Exception as e:
+            print("ESPN roster failed for", team, e, file=sys.stderr); _ROSTERS[team] = None
+    if _ROSTERS[team] is None: return None   # retried next pass
+    ESPN_IDS[key] = _ROSTERS[team].get(_norm(full), "")
+    dump(ESPN_IDS, os.path.join(out_dir, "espn_ids.json"))
+    return ESPN_IDS[key] or None
+
+def lineup(rows, side, week, out_dir):
+    """Every starter on one side with a game this week, for the chart's headshots: short name, position, team, game state, kickoff (from the
+    ESPN schedule by team, so a player whose game is over keeps his window) and "h", the picture: an ESPN athlete id, or "d/<team>"
+    for a defense's logo."""
+    out = []
+    for r in rows:
+        if r["slot"] in ("BN", "IR"): continue
+        name, text = r[side]; d = parse_player(name, text, r["lp"] if side == "L" else r["rp"])
+        if d["state"] in ("empty", "bye"): continue
+        team = (d["team"] or "").upper(); team = TEAM_ALIAS.get(team, team)
+        h = f"d/{team.lower()}" if "DEF" in d["pos"] else espn_id(name, team, out_dir)
+        out.append(dict(n=d["player"], pos=d["pos"], t=team, st=d["state"], kick=KICKS.get(week, {}).get(team), h=h))
+    return out
+
 def starters_left(rows, side):
     """How many of a side's starters have a game still to come or in progress, counted from the roster table."""
     pk = "lp" if side == "L" else "rp"
@@ -347,7 +393,7 @@ def refresh_outlook(out_dir, week, max_age_min=30):
 # knows these times need no correcting.
 YAHOO_TZ, TZ_LABEL = "America/New_York", "ET"
 
-PREVIEW_V = 4  # bump to force a refresh of next.json after a format change
+PREVIEW_V = 5  # bump to force a refresh of next.json after a format change
 
 async def preview_next(out_dir, nweek, max_age_min=15):
     """Snapshot next week's matchups (odds, projections, starters) so the page can stage the upcoming slate. Refreshed at most every max_age_min.
@@ -365,6 +411,7 @@ async def preview_next(out_dir, nweek, max_age_min=15):
     except Exception as e:
         print("next-week scoreboard failed:", e, file=sys.stderr); return
     if not rows: print("no matchups listed yet for week", nweek, file=sys.stderr); return
+    windows = nfl_windows(nweek); lineups = {}
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         ctx = await browser.new_context(user_agent=UA, viewport={"width": 1280, "height": 900}, timezone_id=YAHOO_TZ)
@@ -378,8 +425,9 @@ async def preview_next(out_dir, nweek, max_age_min=15):
             if rows_:
                 row["shotgun"] = shotgun_entries(rows_, row["left"], row["right"])
                 row["leftActive"] = active_starters(rows_, "L"); row["rightActive"] = active_starters(rows_, "R")
+                lineups[row["id"]] = {"L": lineup(rows_, "L", nweek, out_dir), "R": lineup(rows_, "R", nweek, out_dir)}
         await browser.close()
-    json.dump(dict(v=PREVIEW_V, week=nweek, tz=TZ_LABEL, ts=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), matchups=rows, byes=BYES.get(nweek, []), windows=nfl_windows(nweek)), open(path, "w"), ensure_ascii=False, indent=1)
+    json.dump(dict(v=PREVIEW_V, week=nweek, tz=TZ_LABEL, ts=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), matchups=rows, byes=BYES.get(nweek, []), windows=windows, lineups=lineups), open(path, "w"), ensure_ascii=False, indent=1)
     print(f"next week {nweek}: {len(rows)} matchups previewed")
 
 def healed_pct(m):
@@ -486,6 +534,8 @@ async def main(out_dir):
             if rows_:
                 row["shotgun"] = shotgun_entries(rows_, row["left"], row["right"])
                 row["leftActive"] = active_starters(rows_, "L"); row["rightActive"] = active_starters(rows_, "R")
+                # Who starts when, for the chart's headshots. Kept once at the top level, not in every sample.
+                hist.setdefault("lineups", {})[row["id"]] = {"L": lineup(rows_, "L", week, out_dir), "R": lineup(rows_, "R", week, out_dir)}
             else:
                 prev_m = next((x for x in (hist["samples"][-1]["matchups"] if hist["samples"] else []) if x["id"] == row["id"]), None)
                 print("roster unreadable for", row["id"], "- carrying previous", file=sys.stderr)
