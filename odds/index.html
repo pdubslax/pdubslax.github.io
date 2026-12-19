@@ -164,13 +164,13 @@ a.card:hover{border-color:var(--ink)}
 .plot svg{position:relative;z-index:1}
 .plot .now{z-index:2}
 /* Each team's starters as faint headshots in the window their game is in: the top team's along the top, the other's along the bottom.
-   Behind the line. A finished game's players fade further. Hovering one names him. */
+   Behind the line. Players still to play are in full color; a finished game's players fade to grey. Hovering one names him. */
 .plot .faces{position:absolute;display:flex;transform:translateX(-50%);z-index:0}
 .plot .faces.t{top:1px} .plot .faces.b{bottom:14px}
-.plot .fc{width:20px;height:20px;border-radius:50%;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1.5px var(--panel);opacity:.55;flex:none;pointer-events:auto;display:grid;place-items:center;font-size:7px;font-weight:700;color:var(--muted);font-style:normal}
+.plot .fc{width:20px;height:20px;border-radius:50%;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1.5px var(--panel);flex:none;pointer-events:auto;display:grid;place-items:center;font-size:7px;font-weight:700;color:var(--muted);font-style:normal}
 .plot .fc + .fc{margin-left:-5px}
 .plot .fc img{width:100%;height:100%;object-fit:cover;display:block}
-.plot .fc.dn{opacity:.28;filter:grayscale(1)}
+.plot .fc.dn{opacity:.3;filter:grayscale(1)}
 .plot .fc:hover{opacity:1;filter:none;position:relative;z-index:4}
 /* The latest point and the hover dot are drawn over the stretched SVG so they stay round. */
 .plot .now,.plot .hdot{position:absolute;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);background:var(--panel);border:2px solid var(--c)}
