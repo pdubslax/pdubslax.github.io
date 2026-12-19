@@ -242,7 +242,7 @@ def espn_id(full, team, out_dir):
     return ESPN_IDS[key] or None
 
 def lineup(rows, side, week, out_dir):
-    """Every starter on one side with a game this week, for the chart's headshots: short name, position, team, game state, kickoff (from the
+    """Every starter on one side with a game this week, for the chart's headshots: short name, position, team, game state, points, projection, kickoff (from the
     ESPN schedule by team, so a player whose game is over keeps his window) and "h", the picture: an ESPN athlete id, or "d/<team>"
     for a defense's logo."""
     out = []
@@ -252,7 +252,9 @@ def lineup(rows, side, week, out_dir):
         if d["state"] in ("empty", "bye"): continue
         team = (d["team"] or "").upper(); team = TEAM_ALIAS.get(team, team)
         h = f"d/{team.lower()}" if "DEF" in d["pos"] else espn_id(name, team, out_dir)
-        out.append(dict(n=d["player"], pos=d["pos"], t=team, st=d["state"], kick=KICKS.get(week, {}).get(team), h=h))
+        nums = re.findall(r"-?\d+\.\d+", r.get("lpr" if side == "L" else "rpr") or "")
+        out.append(dict(n=d["player"], pos=d["pos"], t=team, st=d["state"], kick=KICKS.get(week, {}).get(team), h=h,
+                        pts=d["pts"], proj=float(nums[-1]) if nums else None))   # proj: Yahoo's live projection (the pregame one until kickoff)
     return out
 
 def starters_left(rows, side):

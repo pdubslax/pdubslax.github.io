@@ -742,6 +742,10 @@ function render(hist, mode, curWeek){
   // A starter's headshot (or his defense's logo) from ESPN's image resizer, a few KB each.
   const faceSrc = p => !p.h ? '' : p.h.startsWith('d/') ? `https://a.espncdn.com/combiner/i?img=/i/teamlogos/nfl/500/${p.h.slice(2)}.png&w=40&h=40`
     : `https://a.espncdn.com/combiner/i?img=/i/headshots/nfl/players/full/${p.h}.png&w=110&h=80`;
+  // The tooltip's numbers: points once his game is over, points and live projection while it is on, the projection before it starts.
+  const f1 = v => (Math.round(v * 10) / 10).toFixed(1);
+  const faceStat = p => p.pts == null && p.proj == null ? '' : p.st === 'final' ? ` · ${f1(p.pts || 0)} pts`
+    : p.st === 'live' ? ` · ${f1(p.pts || 0)} pts, proj ${f1(p.proj ?? 0)}` : p.proj != null ? ` · proj ${f1(p.proj)}` : '';
   // One side's starters grouped by the game window they play in, a cluster centered in each window.
   const faceRow = (list, cls, W, pl, pr) => {
     const by = new Map();
@@ -751,7 +755,7 @@ function render(hist, mode, curWeek){
     const pc = f => ((pl + (W-pl-pr) * f) / W * 100).toFixed(2);
     return [...by.values()].map(g => `<div class="faces ${cls}" style="left:${pc(g.x0)}%;width:${(pc(g.x1) - pc(g.x0)).toFixed(2)}%">${g.ps.map(p => {
       const ini = p.n.replace(/[^A-Z]/g, '').slice(0, 2), src = faceSrc(p);
-      return `<i class="fc${p.st === 'final' ? ' dn' : ''}" data-tip="${esc(p.n)} · ${esc(p.pos)} · ${esc(p.t || '')}">${src ? `<img${p.h.startsWith('d/') ? '' : ' class="hs"'} src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ''}${src ? '' : esc(ini)}</i>`; }).join('')}</div>`).join('');
+      return `<i class="fc${p.st === 'final' ? ' dn' : ''}" data-tip="${esc(p.n)} · ${esc(p.pos)} · ${esc(p.t || '')}${faceStat(p)}">${src ? `<img${p.h.startsWith('d/') ? '' : ' class="hs"'} src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ''}${src ? '' : esc(ini)}</i>`; }).join('')}</div>`).join('');
   };
   function spark(vals, id, pulse, faces){
     const W=320,H=84,pl=4,pr=4,pt=8,pb=16; const x=t=> pl+(W-pl-pr)*frac(t); const y=v=> pt+(H-pt-pb)*(1-v/100);
