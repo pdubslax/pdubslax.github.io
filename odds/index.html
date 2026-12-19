@@ -165,10 +165,10 @@ a.card:hover{border-color:var(--ink)}
 .plot .now{z-index:2}
 /* Each team's starters as faint headshots in the window their game is in: the top team's along the top, the other's along the bottom.
    Behind the line. Players still to play are in full color; a finished game's players fade to grey. Hovering one names him. */
-.plot .faces{position:absolute;display:flex;transform:translateX(-50%);z-index:0}
-.plot .faces.t{top:1px} .plot .faces.b{bottom:14px}
-.plot .fc{width:20px;height:20px;border-radius:50%;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1.5px var(--panel);flex:none;pointer-events:auto;display:grid;place-items:center;font-size:7px;font-weight:700;color:var(--muted);font-style:normal}
-.plot .fc + .fc{margin-left:-5px}
+/* Each window's group spans the window and the faces sit side by side, shrinking to fit a crowded window rather than overlapping. */
+.plot .faces{position:absolute;display:flex;justify-content:center;gap:2px;z-index:0}
+.plot .faces.t{top:1px;align-items:flex-start} .plot .faces.b{bottom:14px;align-items:flex-end}
+.plot .fc{flex:0 1 22px;min-width:13px;aspect-ratio:1;border-radius:50%;overflow:hidden;pointer-events:auto;display:grid;place-items:center;font-size:7px;font-weight:700;color:var(--muted);font-style:normal}
 .plot .fc img{width:100%;height:100%;object-fit:cover;display:block}
 .plot .fc.dn{opacity:.3;filter:grayscale(1)}
 .plot .fc:hover{opacity:1;filter:none;position:relative;z-index:4}
@@ -744,8 +744,9 @@ function render(hist, mode, curWeek){
     const by = new Map();
     for (const p of list || []) { if (!p.kick) continue; const t = new Date(p.kick).getTime() + 60000;
       let i = SEG.findIndex(g => t >= g.a && t <= g.b); const key = i >= 0 ? i : 'x' + frac(t).toFixed(3);
-      if (!by.has(key)) by.set(key, {x: i >= 0 ? (SEG[i].x0 + SEG[i].x1) / 2 : frac(t), ps: []}); by.get(key).ps.push(p); }
-    return [...by.values()].map(g => `<div class="faces ${cls}" style="left:${((pl + (W-pl-pr) * g.x) / W * 100).toFixed(2)}%">${g.ps.map(p => {
+      if (!by.has(key)) by.set(key, i >= 0 ? {x0: SEG[i].x0, x1: SEG[i].x1, ps: []} : {x0: frac(t) - .03, x1: frac(t) + .03, ps: []}); by.get(key).ps.push(p); }
+    const pc = f => ((pl + (W-pl-pr) * f) / W * 100).toFixed(2);
+    return [...by.values()].map(g => `<div class="faces ${cls}" style="left:${pc(g.x0)}%;width:${(pc(g.x1) - pc(g.x0)).toFixed(2)}%">${g.ps.map(p => {
       const ini = p.n.replace(/[^A-Z]/g, '').slice(0, 2), src = faceSrc(p);
       return `<i class="fc${p.st === 'final' ? ' dn' : ''}" data-tip="${esc(p.n)} · ${esc(p.pos)} · ${esc(p.t || '')}">${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ''}${src ? '' : esc(ini)}</i>`; }).join('')}</div>`).join('');
   };
