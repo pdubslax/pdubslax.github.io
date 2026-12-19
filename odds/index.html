@@ -170,6 +170,9 @@ a.card:hover{border-color:var(--ink)}
 .plot .faces.t{top:1px;align-items:flex-start} .plot .faces.b{bottom:14px;align-items:flex-end}
 .plot .fc{flex:0 1 22px;min-width:13px;aspect-ratio:1;border-radius:50%;overflow:hidden;pointer-events:auto;display:grid;place-items:center;font-size:7px;font-weight:700;color:var(--muted);font-style:normal}
 .plot .fc img{width:100%;height:100%;object-fit:cover;display:block}
+/* ESPN's headshot is a wide head-and-shoulders cutout with the face high and centered: fill the circle from the top middle, then zoom
+   in on the face and bring it to the middle. (ESPN's own square crop is not centered, so the whole photo is fetched.) */
+.plot .fc img.hs{object-position:50% 0;transform:translateY(15%) scale(1.62);transform-origin:50% 32%}
 .plot .fc.dn{opacity:.3;filter:grayscale(1)}
 .plot .fc:hover{opacity:1;filter:none;position:relative;z-index:4}
 /* The latest point and the hover dot are drawn over the stretched SVG so they stay round. */
@@ -738,7 +741,7 @@ function render(hist, mode, curWeek){
   // midline. The line glows a little. A live game's latest point pulses.
   // A starter's headshot (or his defense's logo) from ESPN's image resizer, a few KB each.
   const faceSrc = p => !p.h ? '' : p.h.startsWith('d/') ? `https://a.espncdn.com/combiner/i?img=/i/teamlogos/nfl/500/${p.h.slice(2)}.png&w=40&h=40`
-    : `https://a.espncdn.com/combiner/i?img=/i/headshots/nfl/players/full/${p.h}.png&w=56&h=56&scale=crop&cquality=60&location=origin`;
+    : `https://a.espncdn.com/combiner/i?img=/i/headshots/nfl/players/full/${p.h}.png&w=110&h=80`;
   // One side's starters grouped by the game window they play in, a cluster centered in each window.
   const faceRow = (list, cls, W, pl, pr) => {
     const by = new Map();
@@ -748,7 +751,7 @@ function render(hist, mode, curWeek){
     const pc = f => ((pl + (W-pl-pr) * f) / W * 100).toFixed(2);
     return [...by.values()].map(g => `<div class="faces ${cls}" style="left:${pc(g.x0)}%;width:${(pc(g.x1) - pc(g.x0)).toFixed(2)}%">${g.ps.map(p => {
       const ini = p.n.replace(/[^A-Z]/g, '').slice(0, 2), src = faceSrc(p);
-      return `<i class="fc${p.st === 'final' ? ' dn' : ''}" data-tip="${esc(p.n)} · ${esc(p.pos)} · ${esc(p.t || '')}">${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ''}${src ? '' : esc(ini)}</i>`; }).join('')}</div>`).join('');
+      return `<i class="fc${p.st === 'final' ? ' dn' : ''}" data-tip="${esc(p.n)} · ${esc(p.pos)} · ${esc(p.t || '')}">${src ? `<img${p.h.startsWith('d/') ? '' : ' class="hs"'} src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ''}${src ? '' : esc(ini)}</i>`; }).join('')}</div>`).join('');
   };
   function spark(vals, id, pulse, faces){
     const W=320,H=84,pl=4,pr=4,pt=8,pb=16; const x=t=> pl+(W-pl-pr)*frac(t); const y=v=> pt+(H-pt-pb)*(1-v/100);
@@ -877,7 +880,11 @@ function showHover(c, clientX, target){
   }
   const d = HOVER[c.dataset.id]; if (!d || d.xs.length < 2) return;  // nothing to scrub on a single-point (upcoming) chart
   const svg = c.querySelector('svg'), r = svg.getBoundingClientRect();
-  const xv = Math.min(Math.max((clientX - r.left) / r.width * d.W, d.xs[0]), d.xs[d.xs.length-1]);
+  // Only along the line itself: past the latest sample (the stretch still to play, where the headshots are) the readout stays off,
+  // so moving across upcoming players does not flip between their names and the odds.
+  const raw = (clientX - r.left) / r.width * d.W;
+  if (raw > d.xs[d.xs.length-1] + 3 || raw < d.xs[0] - 3) { hideHover(c); return; }
+  const xv = Math.min(Math.max(raw, d.xs[0]), d.xs[d.xs.length-1]);
   let i = 1; while (i < d.xs.length-1 && d.xs[i] < xv) i++;
   const x0 = d.xs[i-1], x1 = d.xs[i], f = x1 > x0 ? (xv - x0) / (x1 - x0) : 0;
   const v = d.vals[i-1] + (d.vals[i] - d.vals[i-1]) * f;
