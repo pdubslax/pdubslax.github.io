@@ -214,32 +214,53 @@ def active_starters(rows, side, top=9):
     out.sort(key=lambda x: -x["rem"])
     return out[:top]
 
-ESPN_IDS = None   # "full name|ESPN team" -> ESPN athlete id ("" when the roster has no match), kept in espn_ids.json between passes
-_ROSTERS = {}  # ESPN team -> {normalized name: athlete id}, for rosters fetched this pass
+ESPN_IDS = None   # "Yahoo name|ESPN team" -> ESPN athlete id, kept in espn_ids.json between passes (matches only; a miss is retried)
+_ROSTERS = {}  # ESPN team -> ({normalized full name: id}, {initial + last name: [ids]}), for rosters fetched this pass
 
 def _norm(name):
     """Name for matching Yahoo to ESPN: lower case, letters only, no Jr./Sr./II/III/IV/V."""
     return re.sub(r"[^a-z]", "", re.sub(r"\b(jr|sr|ii|iii|iv|v)\.?$", "", name.lower().strip()))
 
-def espn_id(full, team, out_dir):
+def _short(name):
+    """First initial and last name, normalized: 'Patrick Mahomes' and 'P. Mahomes' both give 'pmahomes'. Yahoo prints the short form
+    once a week's games are underway."""
+    parts = name.split()
+    return (parts[0][:1].lower() + _norm(" ".join(parts[1:]))) if len(parts) >= 2 else _norm(name)
+
+def espn_id(name, team, out_dir, pos=""):
     """A starter's ESPN athlete id, for a small headshot from ESPN's image resizer (Yahoo's own run 136 KB each). Looked up in the
-    team's ESPN roster the first time a name is seen, then remembered in espn_ids.json, so a normal pass fetches nothing."""
+    team's ESPN roster by full name, else by initial and last name (and position, when two share those: B. Robinson in Atlanta), the first time a
+    name is seen; then remembered in espn_ids.json, so a normal pass fetches nothing."""
     global ESPN_IDS
     if ESPN_IDS is None:
-        try: ESPN_IDS = json.load(open(os.path.join(out_dir, "espn_ids.json"), encoding="utf-8"))
+        try: ESPN_IDS = {k: v for k, v in json.load(open(os.path.join(out_dir, "espn_ids.json"), encoding="utf-8")).items() if v}
         except Exception: ESPN_IDS = {}
-    key = f"{full}|{team}"
-    if key in ESPN_IDS or not team: return ESPN_IDS.get(key) or None
+    key = f"{name}|{team}"
+    if ESPN_IDS.get(key) or not team: return ESPN_IDS.get(key) or None
     if team not in _ROSTERS:
         try:
             d = json.loads(get(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{team.lower()}/roster"))
-            _ROSTERS[team] = {_norm(a["fullName"]): str(a["id"]) for g in d.get("athletes", []) for a in g.get("items", [])}
+            full, short = {}, {}
+            for g in d.get("athletes", []):
+                for a in g.get("items", []):
+                    full[_norm(a["fullName"])] = str(a["id"])
+                    short.setdefault(_short(a["fullName"]), []).append((str(a["id"]), ((a.get("position") or {}).get("abbreviation") or "").upper()))
+            _ROSTERS[team] = (full, short)
         except Exception as e:
             print("ESPN roster failed for", team, e, file=sys.stderr); _ROSTERS[team] = None
     if _ROSTERS[team] is None: return None   # retried next pass
-    ESPN_IDS[key] = _ROSTERS[team].get(_norm(full), "")
-    dump(ESPN_IDS, os.path.join(out_dir, "espn_ids.json"))
-    return ESPN_IDS[key] or None
+    full, short = _ROSTERS[team]
+    cands = short.get(_short(name), [])
+    if len(cands) > 1: cands = [c for c in cands if c[1] and c[1] in pos.upper().split(",")]
+    if len(cands) > 1:   # still two: the one matched from a full name before kickoff, when Yahoo printed full names
+        known = {v for k, v in ESPN_IDS.items() if k.endswith("|" + team) and _short(k.rsplit("|", 1)[0]) == _short(name) and v in {c[0] for c in cands}}
+        cands = [c for c in cands if c[0] in known]
+    hit = full.get(_norm(name)) or (cands[0][0] if len(cands) == 1 else None)
+    if hit:
+        ESPN_IDS[key] = hit; dump(ESPN_IDS, os.path.join(out_dir, "espn_ids.json"))
+    else:
+        print("no ESPN match for", name, team, file=sys.stderr)
+    return hit
 
 def lineup(rows, side, week, out_dir):
     """Every starter on one side with a game this week, for the chart's headshots: short name, position, team, game state, points, projection, kickoff (from the
@@ -251,7 +272,7 @@ def lineup(rows, side, week, out_dir):
         name, text = r[side]; d = parse_player(name, text, r["lp"] if side == "L" else r["rp"])
         if d["state"] in ("empty", "bye"): continue
         team = (d["team"] or "").upper(); team = TEAM_ALIAS.get(team, team)
-        h = f"d/{team.lower()}" if "DEF" in d["pos"] else espn_id(name, team, out_dir)
+        h = f"d/{team.lower()}" if "DEF" in d["pos"] else espn_id(name, team, out_dir, d["pos"])
         nums = re.findall(r"-?\d+\.\d+", r.get("lpr" if side == "L" else "rpr") or "")
         out.append(dict(n=d["player"], pos=d["pos"], t=team, st=d["state"], kick=KICKS.get(week, {}).get(team), h=h,
                         pts=d["pts"], proj=float(nums[-1]) if nums else None))   # proj: Yahoo's live projection (the pregame one until kickoff)
