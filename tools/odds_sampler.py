@@ -583,6 +583,15 @@ async def main(out_dir):
                and all(abs(row[k] - prev_m.get(k, row[k])) < 0.5 for k in ("leftScore", "rightScore", "leftProj", "rightProj")):
                 print(f"suspicious odds jump for {row['id']}: {prev_m['leftPct']} -> {pct} with no score change; keeping {prev_m['leftPct']}", file=sys.stderr)
                 pct = prev_m["leftPct"]; row["stale"] = True
+            # A reading on the wrong side of the projections is a misread too: Yahoo's odds always favor the team projected ahead, so a
+            # team projected 20+ points behind cannot read 60% or better. In Week 15 one read 93% for ten minutes of Sunday night
+            # while 40 points behind with the other side finished, and the jump guard above then kept that 93 over the real 1.
+            gap = row["leftProj"] - row["rightProj"]
+            if pct not in (0, 100) and ((gap <= -20 and pct >= 60) or (gap >= 20 and pct <= 40)):
+                good_prev = prev_m and prev_m.get("leftPct") is not None and not ((gap <= -20 and prev_m["leftPct"] >= 60) or (gap >= 20 and prev_m["leftPct"] <= 40))
+                fixed = prev_m["leftPct"] if good_prev else 100 - pct
+                print(f"odds against the projections for {row['id']}: {pct}% with proj {row['leftProj']:.1f}-{row['rightProj']:.1f}; using {fixed}", file=sys.stderr)
+                pct = fixed; row["stale"] = True
             row.update(leftPct=pct, leftRem=rem[0], rightRem=rem[1])
         await browser.close()
     good = [r for r in rows if "leftPct" in r]
