@@ -2,7 +2,7 @@
  "v": 5,
  "week": 16,
  "tz": "ET",
- "ts": "2026-12-22T13:26:43+00:00",
+ "ts": "2026-12-22T13:46:42+00:00",
  "matchups": [
   {
    "id": "3v12",
@@ -109,7 +109,7 @@
      "game": "Fri 4:30 pm vs Buf"
     },
     {
-     "player": "G. Bay",
+     "player": "Packers",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.07,
@@ -210,7 +210,7 @@
      "game": "Sun 4:25 pm @ KC"
     },
     {
-     "player": "Chicago",
+     "player": "Bears",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.83,
@@ -327,7 +327,7 @@
      "game": "Fri 4:30 pm @ Den"
     },
     {
-     "player": "N. York",
+     "player": "Jets",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.22,
@@ -428,7 +428,7 @@
      "game": "Thu 8:15 pm @ Phi"
     },
     {
-     "player": "N. Orleans",
+     "player": "Saints",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 9.15,
@@ -447,11 +447,11 @@
    "right": "RosterMogged",
    "rightRec": "6-8",
    "leftScore": 0.0,
-   "leftProj": 114.84,
+   "leftProj": 114.86,
    "rightScore": 0.0,
    "rightProj": 104.13,
    "bracket": "cons",
-   "leftPct": 59,
+   "leftPct": 60,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -545,14 +545,14 @@
      "game": "Sat 4:30 pm vs Cin"
     },
     {
-     "player": "Cleveland",
+     "player": "Browns",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 7.6,
+     "rem": 7.62,
      "state": "pending",
      "pts": 0.0,
-     "proj": 7.6,
-     "live": 7.6,
+     "proj": 7.62,
+     "live": 7.62,
      "game": "Sun 1:00 pm @ Bal"
     }
    ],
@@ -646,7 +646,7 @@
      "game": "Fri 8:15 pm @ Sea"
     },
     {
-     "player": "K. City",
+     "player": "Chiefs",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 4.99,
@@ -665,9 +665,9 @@
    "right": "Tuten Brown",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 109.81,
+   "leftProj": 109.86,
    "rightScore": 0.0,
-   "rightProj": 108.59,
+   "rightProj": 108.6,
    "bracket": "cons",
    "leftPct": 51,
    "leftRem": 9,
@@ -689,11 +689,11 @@
      "player": "D. Henry",
      "pos": "RB",
      "slot": "RB",
-     "rem": 15.58,
+     "rem": 15.61,
      "state": "pending",
      "pts": 0.0,
-     "proj": 15.58,
-     "live": 15.58,
+     "proj": 15.61,
+     "live": 15.61,
      "game": "Sun 1:00 pm vs Cle"
     },
     {
@@ -741,14 +741,14 @@
      "game": "Fri 4:30 pm vs Buf"
     },
     {
-     "player": "Baltimore",
+     "player": "Ravens",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 8.93,
+     "rem": 8.95,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.93,
-     "live": 8.93,
+     "proj": 8.95,
+     "live": 8.95,
      "game": "Sun 1:00 pm vs Cle"
     },
     {
@@ -845,15 +845,15 @@
      "player": "D. Sampson",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 7.0,
+     "rem": 7.01,
      "state": "pending",
      "pts": 0.0,
-     "proj": 7.0,
-     "live": 7.0,
+     "proj": 7.01,
+     "live": 7.01,
      "game": "Sun 1:00 pm @ Bal"
     },
     {
-     "player": "Pittsburgh",
+     "player": "Steelers",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.69,
@@ -885,7 +885,7 @@
    "leftScore": 0.0,
    "leftProj": 130.7,
    "rightScore": 0.0,
-   "rightProj": 129.41,
+   "rightProj": 129.45,
    "bracket": "cons",
    "leftPct": 51,
    "leftRem": 9,
@@ -1041,11 +1041,11 @@
      "player": "Z. Flowers",
      "pos": "WR",
      "slot": "WR",
-     "rem": 14.75,
+     "rem": 14.79,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.75,
-     "live": 14.75,
+     "proj": 14.79,
+     "live": 14.79,
      "game": "Sun 1:00 pm vs Cle"
     },
     {
@@ -1188,7 +1188,7 @@
      "game": "Sun 1:00 pm vs NE"
     },
     {
-     "player": "T. Bay",
+     "player": "Buccaneers",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 7.3,
@@ -1300,7 +1300,7 @@
      "game": "Fri 4:30 pm @ Den"
     },
     {
-     "player": "Denver",
+     "player": "Broncos",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.16,
@@ -1460,7 +1460,7 @@
      "proj": 10.71
     },
     {
-     "n": "G. Bay",
+     "n": "Packers",
      "pos": "DEF",
      "t": "GB",
      "st": "pending",
@@ -1552,7 +1552,7 @@
      "proj": 9.11
     },
     {
-     "n": "Chicago",
+     "n": "Bears",
      "pos": "DEF",
      "t": "CHI",
      "st": "pending",
@@ -1646,7 +1646,7 @@
      "proj": 9.81
     },
     {
-     "n": "N. York",
+     "n": "Jets",
      "pos": "DEF",
      "t": "NYJ",
      "st": "pending",
@@ -1738,7 +1738,7 @@
      "proj": 9.51
     },
     {
-     "n": "N. Orleans",
+     "n": "Saints",
      "pos": "DEF",
      "t": "NO",
      "st": "pending",
@@ -1832,14 +1832,14 @@
      "proj": 9.06
     },
     {
-     "n": "Cleveland",
+     "n": "Browns",
      "pos": "DEF",
      "t": "CLE",
      "st": "pending",
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "d/cle",
      "pts": 0.0,
-     "proj": 7.6
+     "proj": 7.62
     }
    ],
    "R": [
@@ -1924,7 +1924,7 @@
      "proj": 9.3
     },
     {
-     "n": "K. City",
+     "n": "Chiefs",
      "pos": "DEF",
      "t": "KC",
      "st": "pending",
@@ -1965,7 +1965,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "3043078",
      "pts": 0.0,
-     "proj": 15.58
+     "proj": 15.61
     },
     {
      "n": "C. Watson",
@@ -2018,14 +2018,14 @@
      "proj": 8.86
     },
     {
-     "n": "Baltimore",
+     "n": "Ravens",
      "pos": "DEF",
      "t": "BAL",
      "st": "pending",
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "d/bal",
      "pts": 0.0,
-     "proj": 8.93
+     "proj": 8.95
     }
    ],
    "R": [
@@ -2097,7 +2097,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "5081397",
      "pts": 0.0,
-     "proj": 7.0
+     "proj": 7.01
     },
     {
      "n": "M. Gay",
@@ -2110,7 +2110,7 @@
      "proj": 10.25
     },
     {
-     "n": "Pittsburgh",
+     "n": "Steelers",
      "pos": "DEF",
      "t": "PIT",
      "st": "pending",
@@ -2263,7 +2263,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4429615",
      "pts": 0.0,
-     "proj": 14.75
+     "proj": 14.79
     },
     {
      "n": "T.J. Hockenson",
@@ -2390,7 +2390,7 @@
      "proj": 8.53
     },
     {
-     "n": "T. Bay",
+     "n": "Buccaneers",
      "pos": "DEF",
      "t": "TB",
      "st": "pending",
@@ -2482,7 +2482,7 @@
      "proj": 11.34
     },
     {
-     "n": "Denver",
+     "n": "Broncos",
      "pos": "DEF",
      "t": "DEN",
      "st": "pending",
