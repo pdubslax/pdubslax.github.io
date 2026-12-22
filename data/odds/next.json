@@ -2,7 +2,7 @@
  "v": 5,
  "week": 16,
  "tz": "ET",
- "ts": "2026-12-22T14:06:44+00:00",
+ "ts": "2026-12-22T14:26:43+00:00",
  "matchups": [
   {
    "id": "3v12",
@@ -231,9 +231,9 @@
    "leftScore": 0.0,
    "leftProj": 118.05,
    "rightScore": 0.0,
-   "rightProj": 125.12,
+   "rightProj": 123.18,
    "bracket": "champ",
-   "leftPct": 44,
+   "leftPct": 46,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -395,17 +395,6 @@
      "game": "Fri 1:00 pm vs GB"
     },
     {
-     "player": "B. Irving",
-     "pos": "RB",
-     "slot": "RB",
-     "rem": 11.92,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 11.92,
-     "live": 11.92,
-     "game": "Sun 1:00 pm @ Atl"
-    },
-    {
      "player": "T. Kelce",
      "pos": "TE",
      "slot": "TE",
@@ -415,6 +404,17 @@
      "proj": 10.09,
      "live": 10.09,
      "game": "Sun 4:25 pm vs SF"
+    },
+    {
+     "player": "T. Allgeier",
+     "pos": "RB",
+     "slot": "RB",
+     "rem": 9.98,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 9.98,
+     "live": 9.98,
+     "game": "Sun 1:00 pm @ NO"
     },
     {
      "player": "K. Fairbairn",
@@ -1668,16 +1668,6 @@
      "proj": 22.37
     },
     {
-     "n": "B. Irving",
-     "pos": "RB",
-     "t": "TB",
-     "st": "pending",
-     "kick": "2026-12-27T13:00:00-05:00",
-     "h": "4596448",
-     "pts": 0.0,
-     "proj": 11.92
-    },
-    {
      "n": "J. Warren",
      "pos": "RB",
      "t": "PIT",
@@ -1686,6 +1676,16 @@
      "h": "4569987",
      "pts": 0.0,
      "proj": 15.16
+    },
+    {
+     "n": "T. Allgeier",
+     "pos": "RB",
+     "t": "ARI",
+     "st": "pending",
+     "kick": "2026-12-27T13:00:00-05:00",
+     "h": "4373626",
+     "pts": 0.0,
+     "proj": 9.98
     },
     {
      "n": "C. Lamb",
