@@ -2,7 +2,7 @@
  "v": 5,
  "week": 16,
  "tz": "ET",
- "ts": "2026-12-22T19:27:45+00:00",
+ "ts": "2026-12-22T19:47:46+00:00",
  "matchups": [
   {
    "id": "3v12",
@@ -13,7 +13,7 @@
    "leftScore": 0.0,
    "leftProj": 128.13,
    "rightScore": 0.0,
-   "rightProj": 117.69,
+   "rightProj": 117.7,
    "bracket": "champ",
    "leftPct": 58,
    "leftRem": 9,
@@ -158,11 +158,11 @@
      "player": "G. Wilson",
      "pos": "WR",
      "slot": "WR",
-     "rem": 12.21,
+     "rem": 12.22,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.21,
-     "live": 12.21,
+     "proj": 12.22,
+     "live": 12.22,
      "game": "Sun 1:00 pm vs NE"
     },
     {
@@ -229,7 +229,7 @@
    "right": "James Ray Ervin Yonts",
    "rightRec": "10-4",
    "leftScore": 0.0,
-   "leftProj": 118.31,
+   "leftProj": 118.33,
    "rightScore": 0.0,
    "rightProj": 124.65,
    "bracket": "champ",
@@ -330,11 +330,11 @@
      "player": "Jets",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 9.59,
+     "rem": 9.61,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.59,
-     "live": 9.59,
+     "proj": 9.61,
+     "live": 9.61,
      "game": "Sun 1:00 pm vs NE"
     }
    ],
@@ -1101,9 +1101,9 @@
    "right": "I think we have corum",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 123.25,
+   "leftProj": 123.27,
    "rightScore": 0.0,
-   "rightProj": 126.05,
+   "rightProj": 126.01,
    "bracket": "cons",
    "leftPct": 48,
    "leftRem": 9,
@@ -1180,11 +1180,11 @@
      "player": "J. Sanders",
      "pos": "K",
      "slot": "K",
-     "rem": 8.53,
+     "rem": 8.55,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.53,
-     "live": 8.53,
+     "proj": 8.55,
+     "live": 8.55,
      "game": "Sun 1:00 pm vs NE"
     },
     {
@@ -1259,11 +1259,11 @@
      "player": "R. Stevenson",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 14.85,
+     "rem": 14.81,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.85,
-     "live": 14.85,
+     "proj": 14.81,
+     "live": 14.81,
      "game": "Sun 1:00 pm @ NYJ"
     },
     {
@@ -1519,7 +1519,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4569618",
      "pts": 0.0,
-     "proj": 12.21
+     "proj": 12.22
     },
     {
      "n": "B. Bowers",
@@ -1653,7 +1653,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "d/nyj",
      "pts": 0.0,
-     "proj": 9.59
+     "proj": 9.61
     }
    ],
    "R": [
@@ -2387,7 +2387,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "3124679",
      "pts": 0.0,
-     "proj": 8.53
+     "proj": 8.55
     },
     {
      "n": "Buccaneers",
@@ -2469,7 +2469,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4569173",
      "pts": 0.0,
-     "proj": 14.85
+     "proj": 14.81
     },
     {
      "n": "E. McPherson",
