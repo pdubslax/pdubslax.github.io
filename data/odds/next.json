@@ -2,7 +2,7 @@
  "v": 5,
  "week": 16,
  "tz": "ET",
- "ts": "2026-12-22T16:47:47+00:00",
+ "ts": "2026-12-22T17:07:45+00:00",
  "matchups": [
   {
    "id": "3v12",
@@ -229,9 +229,9 @@
    "right": "James Ray Ervin Yonts",
    "rightRec": "10-4",
    "leftScore": 0.0,
-   "leftProj": 120.23,
+   "leftProj": 120.14,
    "rightScore": 0.0,
-   "rightProj": 124.56,
+   "rightProj": 124.44,
    "bracket": "champ",
    "leftPct": 46,
    "leftRem": 9,
@@ -253,11 +253,11 @@
      "player": "B. Robinson",
      "pos": "RB",
      "slot": "RB",
-     "rem": 18.7,
+     "rem": 18.61,
      "state": "pending",
      "pts": 0.0,
-     "proj": 18.7,
-     "live": 18.7,
+     "proj": 18.61,
+     "live": 18.61,
      "game": "Sun 1:00 pm vs TB"
     },
     {
@@ -365,11 +365,11 @@
      "player": "D. London",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 15.44,
+     "rem": 15.32,
      "state": "pending",
      "pts": 0.0,
-     "proj": 15.44,
-     "live": 15.44,
+     "proj": 15.32,
+     "live": 15.32,
      "game": "Sun 1:00 pm vs TB"
     },
     {
@@ -449,7 +449,7 @@
    "leftScore": 0.0,
    "leftProj": 115.91,
    "rightScore": 0.0,
-   "rightProj": 112.51,
+   "rightProj": 112.41,
    "bracket": "cons",
    "leftPct": 53,
    "leftRem": 9,
@@ -638,11 +638,11 @@
      "player": "K. Pitts Sr.",
      "pos": "TE",
      "slot": "TE",
-     "rem": 7.76,
+     "rem": 7.66,
      "state": "pending",
      "pts": 0.0,
-     "proj": 7.76,
-     "live": 7.76,
+     "proj": 7.66,
+     "live": 7.66,
      "game": "Sun 1:00 pm vs TB"
     },
     {
@@ -667,7 +667,7 @@
    "leftScore": 0.0,
    "leftProj": 110.75,
    "rightScore": 0.0,
-   "rightProj": 109.94,
+   "rightProj": 110.01,
    "bracket": "cons",
    "leftPct": 51,
    "leftRem": 9,
@@ -779,15 +779,26 @@
      "player": "A. Richardson Sr.",
      "pos": "QB",
      "slot": "QB",
-     "rem": 21.69,
+     "rem": 21.59,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.69,
-     "live": 21.69,
+     "proj": 21.59,
+     "live": 21.59,
      "game": "Sat 4:30 pm vs Cin"
     },
     {
      "player": "J. Taylor",
+     "pos": "RB",
+     "slot": "RB",
+     "rem": 16.28,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 16.28,
+     "live": 16.28,
+     "game": "Sat 4:30 pm vs Cin"
+    },
+    {
+     "player": "B. Tuten",
      "pos": "RB",
      "slot": "RB",
      "rem": 16.22,
@@ -795,17 +806,6 @@
      "pts": 0.0,
      "proj": 16.22,
      "live": 16.22,
-     "game": "Sat 4:30 pm vs Cin"
-    },
-    {
-     "player": "B. Tuten",
-     "pos": "RB",
-     "slot": "RB",
-     "rem": 16.11,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 16.11,
-     "live": 16.11,
      "game": "Sun 8:20 pm @ Dal"
     },
     {
@@ -883,7 +883,7 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 131.03,
+   "leftProj": 130.77,
    "rightScore": 0.0,
    "rightProj": 130.43,
    "bracket": "cons",
@@ -940,11 +940,11 @@
      "player": "P. Washington",
      "pos": "WR",
      "slot": "WR",
-     "rem": 15.28,
+     "rem": 15.12,
      "state": "pending",
      "pts": 0.0,
-     "proj": 15.28,
-     "live": 15.28,
+     "proj": 15.12,
+     "live": 15.12,
      "game": "Sun 8:20 pm @ Dal"
     },
     {
@@ -973,11 +973,11 @@
      "player": "T. Warren",
      "pos": "TE",
      "slot": "TE",
-     "rem": 10.85,
+     "rem": 10.75,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.85,
-     "live": 10.85,
+     "proj": 10.75,
+     "live": 10.75,
      "game": "Sat 4:30 pm vs Cin"
     },
     {
@@ -1583,7 +1583,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4430807",
      "pts": 0.0,
-     "proj": 18.7
+     "proj": 18.61
     },
     {
      "n": "C. Skattebo",
@@ -1725,7 +1725,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4426502",
      "pts": 0.0,
-     "proj": 15.44
+     "proj": 15.32
     },
     {
      "n": "K. Fairbairn",
@@ -1901,7 +1901,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4360248",
      "pts": 0.0,
-     "proj": 7.76
+     "proj": 7.66
     },
     {
      "n": "O. Hampton",
@@ -2037,7 +2037,7 @@
      "kick": "2026-12-26T16:30:00-05:00",
      "h": "4429084",
      "pts": 0.0,
-     "proj": 21.69
+     "proj": 21.59
     },
     {
      "n": "J. Taylor",
@@ -2047,7 +2047,7 @@
      "kick": "2026-12-26T16:30:00-05:00",
      "h": "4242335",
      "pts": 0.0,
-     "proj": 16.22
+     "proj": 16.28
     },
     {
      "n": "B. Tuten",
@@ -2057,7 +2057,7 @@
      "kick": "2026-12-27T20:20:00-05:00",
      "h": "4882093",
      "pts": 0.0,
-     "proj": 16.11
+     "proj": 16.22
     },
     {
      "n": "L. Burden III",
@@ -2171,7 +2171,7 @@
      "kick": "2026-12-27T20:20:00-05:00",
      "h": "4432620",
      "pts": 0.0,
-     "proj": 15.28
+     "proj": 15.12
     },
     {
      "n": "T. Warren",
@@ -2181,7 +2181,7 @@
      "kick": "2026-12-26T16:30:00-05:00",
      "h": "4431459",
      "pts": 0.0,
-     "proj": 10.85
+     "proj": 10.75
     },
     {
      "n": "P. Bryant",
