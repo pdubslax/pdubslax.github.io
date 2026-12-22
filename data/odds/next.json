@@ -2,7 +2,7 @@
  "v": 5,
  "week": 16,
  "tz": "ET",
- "ts": "2026-12-22T10:26:42+00:00",
+ "ts": "2026-12-22T10:46:42+00:00",
  "matchups": [
   {
    "id": "3v12",
@@ -11,7 +11,7 @@
    "right": "Matt #2 Stephano",
    "rightRec": "9-5",
    "leftScore": 0.0,
-   "leftProj": 127.66,
+   "leftProj": 127.67,
    "rightScore": 0.0,
    "rightProj": 123.91,
    "bracket": "champ",
@@ -57,11 +57,11 @@
      "player": "T. McMillan",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.92,
+     "rem": 13.93,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.92,
-     "live": 13.92,
+     "proj": 13.93,
+     "live": 13.93,
      "game": "Sun 1:00 pm @ Pit"
     },
     {
@@ -229,9 +229,9 @@
    "right": "James Ray Ervin Yonts",
    "rightRec": "10-4",
    "leftScore": 0.0,
-   "leftProj": 118.1,
+   "leftProj": 118.09,
    "rightScore": 0.0,
-   "rightProj": 116.74,
+   "rightProj": 116.73,
    "bracket": "champ",
    "leftPct": 51,
    "leftRem": 9,
@@ -275,11 +275,11 @@
      "player": "D. Smith",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 13.37,
+     "rem": 13.36,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.37,
-     "live": 13.37,
+     "proj": 13.36,
+     "live": 13.36,
      "game": "Thu 8:15 pm vs Hou"
     },
     {
@@ -365,11 +365,11 @@
      "player": "J. Warren",
      "pos": "RB",
      "slot": "RB",
-     "rem": 16.33,
+     "rem": 16.32,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.33,
-     "live": 16.33,
+     "proj": 16.32,
+     "live": 16.32,
      "game": "Sun 1:00 pm vs Car"
     },
     {
@@ -436,7 +436,7 @@
    "right": "RosterMogged",
    "rightRec": "6-8",
    "leftScore": 0.0,
-   "leftProj": 118.5,
+   "leftProj": 118.51,
    "rightScore": 0.0,
    "rightProj": 109.0,
    "bracket": "cons",
@@ -493,11 +493,11 @@
      "player": "J. Coker",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 11.64,
+     "rem": 11.65,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.64,
-     "live": 11.64,
+     "proj": 11.65,
+     "live": 11.65,
      "game": "Sun 1:00 pm @ Pit"
     },
     {
@@ -997,11 +997,11 @@
      "player": "C. Hubbard",
      "pos": "RB",
      "slot": "RB",
-     "rem": 18.78,
+     "rem": 18.77,
      "state": "pending",
      "pts": 0.0,
-     "proj": 18.78,
-     "live": 18.78,
+     "proj": 18.77,
+     "live": 18.77,
      "game": "Sun 1:00 pm @ Pit"
     },
     {
@@ -1030,11 +1030,11 @@
      "player": "Z. Flowers",
      "pos": "WR",
      "slot": "WR",
-     "rem": 15.14,
+     "rem": 15.15,
      "state": "pending",
      "pts": 0.0,
-     "proj": 15.14,
-     "live": 15.14,
+     "proj": 15.15,
+     "live": 15.15,
      "game": "Sun 1:00 pm vs Cle"
     },
     {
@@ -1090,9 +1090,9 @@
    "right": "I think we have corum",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 123.92,
+   "leftProj": 123.91,
    "rightScore": 0.0,
-   "rightProj": 126.25,
+   "rightProj": 126.24,
    "bracket": "cons",
    "leftPct": 48,
    "leftRem": 9,
@@ -1136,11 +1136,11 @@
      "player": "J. Jacobs",
      "pos": "RB",
      "slot": "RB",
-     "rem": 15.53,
+     "rem": 15.52,
      "state": "pending",
      "pts": 0.0,
-     "proj": 15.53,
-     "live": 15.53,
+     "proj": 15.52,
+     "live": 15.52,
      "game": "Fri 1:00 pm @ Chi"
     },
     {
@@ -1248,11 +1248,11 @@
      "player": "B. Corum",
      "pos": "RB",
      "slot": "RB",
-     "rem": 14.89,
+     "rem": 14.88,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.89,
-     "live": 14.89,
+     "proj": 14.88,
+     "live": 14.88,
      "game": "Fri 8:15 pm @ Sea"
     },
     {
@@ -1406,7 +1406,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4685472",
      "pts": 0.0,
-     "proj": 13.92
+     "proj": 13.93
     },
     {
      "n": "M. Evans",
@@ -1622,7 +1622,7 @@
      "kick": "2026-12-24T20:15:00-05:00",
      "h": "4241478",
      "pts": 0.0,
-     "proj": 13.37
+     "proj": 13.36
     },
     {
      "n": "T. Bass",
@@ -1674,7 +1674,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4569987",
      "pts": 0.0,
-     "proj": 16.33
+     "proj": 16.32
     },
     {
      "n": "C. Lamb",
@@ -1808,7 +1808,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4695883",
      "pts": 0.0,
-     "proj": 11.64
+     "proj": 11.65
     },
     {
      "n": "S. Shrader",
@@ -2222,7 +2222,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4241416",
      "pts": 0.0,
-     "proj": 18.78
+     "proj": 18.77
     },
     {
      "n": "T. Pollard",
@@ -2252,7 +2252,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4429615",
      "pts": 0.0,
-     "proj": 15.14
+     "proj": 15.15
     },
     {
      "n": "T.J. Hockenson",
@@ -2326,7 +2326,7 @@
      "kick": "2026-12-25T13:00:00-05:00",
      "h": "4047365",
      "pts": 0.0,
-     "proj": 15.53
+     "proj": 15.52
     },
     {
      "n": "C. Olave",
@@ -2418,7 +2418,7 @@
      "kick": "2026-12-25T20:15:00-05:00",
      "h": "4429096",
      "pts": 0.0,
-     "proj": 14.89
+     "proj": 14.88
     },
     {
      "n": "J. Jefferson",
