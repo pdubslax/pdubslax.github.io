@@ -2,7 +2,7 @@
  "v": 5,
  "week": 16,
  "tz": "ET",
- "ts": "2026-12-22T17:07:45+00:00",
+ "ts": "2026-12-22T17:27:46+00:00",
  "matchups": [
   {
    "id": "3v12",
@@ -224,16 +224,16 @@
   },
   {
    "id": "6v7",
-   "left": "MELONHEADS (daniel)",
+   "left": "The Ayatollah",
    "leftRec": "8-6",
    "right": "James Ray Ervin Yonts",
    "rightRec": "10-4",
    "leftScore": 0.0,
-   "leftProj": 120.14,
+   "leftProj": 120.81,
    "rightScore": 0.0,
    "rightProj": 124.44,
    "bracket": "champ",
-   "leftPct": 46,
+   "leftPct": 47,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -316,15 +316,15 @@
      "game": "Fri 4:30 pm @ Den"
     },
     {
-     "player": "T. Bass",
+     "player": "J. Bates",
      "pos": "K",
      "slot": "K",
-     "rem": 9.86,
+     "rem": 10.53,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.86,
-     "live": 9.86,
-     "game": "Fri 4:30 pm @ Den"
+     "proj": 10.53,
+     "live": 10.53,
+     "game": "Mon 8:15 pm vs NYG"
     },
     {
      "player": "Jets",
@@ -1636,14 +1636,14 @@
      "proj": 12.96
     },
     {
-     "n": "T. Bass",
+     "n": "J. Bates",
      "pos": "K",
-     "t": "BUF",
+     "t": "DET",
      "st": "pending",
-     "kick": "2026-12-25T16:30:00-05:00",
-     "h": "3917232",
+     "kick": "2026-12-28T20:15:00-05:00",
+     "h": "4689936",
      "pts": 0.0,
-     "proj": 9.86
+     "proj": 10.53
     },
     {
      "n": "Jets",
