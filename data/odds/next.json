@@ -2,7 +2,7 @@
  "v": 5,
  "week": 16,
  "tz": "ET",
- "ts": "2026-12-22T09:25:46+00:00",
+ "ts": "2026-12-22T09:45:45+00:00",
  "matchups": [
   {
    "id": "3v12",
@@ -11,7 +11,7 @@
    "right": "Matt #2 Stephano",
    "rightRec": "9-5",
    "leftScore": 0.0,
-   "leftProj": 127.63,
+   "leftProj": 127.66,
    "rightScore": 0.0,
    "rightProj": 123.91,
    "bracket": "champ",
@@ -24,11 +24,11 @@
      "player": "J. Gibbs",
      "pos": "RB",
      "slot": "RB",
-     "rem": 27.33,
+     "rem": 27.36,
      "state": "pending",
      "pts": 0.0,
-     "proj": 27.33,
-     "live": 27.33,
+     "proj": 27.36,
+     "live": 27.36,
      "game": "Mon 8:15 pm vs NYG"
     },
     {
@@ -229,7 +229,7 @@
    "right": "James Ray Ervin Yonts",
    "rightRec": "10-4",
    "leftScore": 0.0,
-   "leftProj": 118.08,
+   "leftProj": 118.1,
    "rightScore": 0.0,
    "rightProj": 116.74,
    "bracket": "champ",
@@ -297,11 +297,11 @@
      "player": "C. Skattebo",
      "pos": "RB",
      "slot": "RB",
-     "rem": 10.69,
+     "rem": 10.71,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.69,
-     "live": 10.69,
+     "proj": 10.71,
+     "live": 10.71,
      "game": "Mon 8:15 pm @ Det"
     },
     {
@@ -436,7 +436,7 @@
    "right": "RosterMogged",
    "rightRec": "6-8",
    "leftScore": 0.0,
-   "leftProj": 118.48,
+   "leftProj": 118.5,
    "rightScore": 0.0,
    "rightProj": 109.0,
    "bracket": "cons",
@@ -515,11 +515,11 @@
      "player": "S. LaPorta",
      "pos": "TE",
      "slot": "TE",
-     "rem": 9.54,
+     "rem": 9.56,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.54,
-     "live": 9.54,
+     "proj": 9.56,
+     "live": 9.56,
      "game": "Mon 8:15 pm vs NYG"
     },
     {
@@ -654,7 +654,7 @@
    "right": "Tuten Brown",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 115.3,
+   "leftProj": 115.34,
    "rightScore": 0.0,
    "rightProj": 110.5,
    "bracket": "cons",
@@ -711,11 +711,11 @@
      "player": "I. Likely",
      "pos": "TE",
      "slot": "TE",
-     "rem": 12.73,
+     "rem": 12.77,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.73,
-     "live": 12.73,
+     "proj": 12.77,
+     "live": 12.77,
      "game": "Mon 8:15 pm @ Det"
     },
     {
@@ -874,7 +874,7 @@
    "leftScore": 0.0,
    "leftProj": 130.84,
    "rightScore": 0.0,
-   "rightProj": 131.66,
+   "rightProj": 131.69,
    "bracket": "cons",
    "leftPct": 49,
    "leftRem": 9,
@@ -1019,11 +1019,11 @@
      "player": "A. St. Brown",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 17.74,
+     "rem": 17.77,
      "state": "pending",
      "pts": 0.0,
-     "proj": 17.74,
-     "live": 17.74,
+     "proj": 17.77,
+     "live": 17.77,
      "game": "Mon 8:15 pm vs NYG"
     },
     {
@@ -1090,9 +1090,9 @@
    "right": "I think we have corum",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 123.89,
+   "leftProj": 123.92,
    "rightScore": 0.0,
-   "rightProj": 126.22,
+   "rightProj": 126.25,
    "bracket": "cons",
    "leftPct": 48,
    "leftRem": 9,
@@ -1147,11 +1147,11 @@
      "player": "M. Nabers",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 14.07,
+     "rem": 14.1,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.07,
-     "live": 14.07,
+     "proj": 14.1,
+     "live": 14.1,
      "game": "Mon 8:15 pm @ Det"
     },
     {
@@ -1259,11 +1259,11 @@
      "player": "J. Williams",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.06,
+     "rem": 13.09,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.06,
-     "live": 13.06,
+     "proj": 13.09,
+     "live": 13.09,
      "game": "Mon 8:15 pm vs NYG"
     },
     {
@@ -1386,7 +1386,7 @@
      "kick": "2026-12-28T20:15:00-05:00",
      "h": "4429795",
      "pts": 0.0,
-     "proj": 27.33
+     "proj": 27.36
     },
     {
      "n": "D. Swift",
@@ -1582,7 +1582,7 @@
      "kick": "2026-12-28T20:15:00-05:00",
      "h": "4696981",
      "pts": 0.0,
-     "proj": 10.69
+     "proj": 10.71
     },
     {
      "n": "K. Shakir",
@@ -1798,7 +1798,7 @@
      "kick": "2026-12-28T20:15:00-05:00",
      "h": "4430027",
      "pts": 0.0,
-     "proj": 9.54
+     "proj": 9.56
     },
     {
      "n": "J. Coker",
@@ -1984,7 +1984,7 @@
      "kick": "2026-12-28T20:15:00-05:00",
      "h": "4361050",
      "pts": 0.0,
-     "proj": 12.73
+     "proj": 12.77
     },
     {
      "n": "J. Waddle",
@@ -2272,7 +2272,7 @@
      "kick": "2026-12-28T20:15:00-05:00",
      "h": "4374302",
      "pts": 0.0,
-     "proj": 17.74
+     "proj": 17.77
     },
     {
      "n": "J. Myers",
@@ -2366,7 +2366,7 @@
      "kick": "2026-12-28T20:15:00-05:00",
      "h": "4595348",
      "pts": 0.0,
-     "proj": 14.07
+     "proj": 14.1
     },
     {
      "n": "J. Sanders",
@@ -2438,7 +2438,7 @@
      "kick": "2026-12-28T20:15:00-05:00",
      "h": "4426388",
      "pts": 0.0,
-     "proj": 13.06
+     "proj": 13.09
     },
     {
      "n": "D. Kincaid",
