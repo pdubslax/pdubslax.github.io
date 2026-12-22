@@ -2,7 +2,7 @@
  "v": 5,
  "week": 16,
  "tz": "ET",
- "ts": "2026-12-22T16:07:46+00:00",
+ "ts": "2026-12-22T16:27:47+00:00",
  "matchups": [
   {
    "id": "3v12",
@@ -11,7 +11,7 @@
    "right": "Matt #2 Stephano",
    "rightRec": "9-5",
    "leftScore": 0.0,
-   "leftProj": 128.22,
+   "leftProj": 128.21,
    "rightScore": 0.0,
    "rightProj": 120.91,
    "bracket": "champ",
@@ -68,11 +68,11 @@
      "player": "T. McMillan",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.51,
+     "rem": 13.5,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.51,
-     "live": 13.51,
+     "proj": 13.5,
+     "live": 13.5,
      "game": "Sun 1:00 pm @ Pit"
     },
     {
@@ -447,9 +447,9 @@
    "right": "RosterMogged",
    "rightRec": "6-8",
    "leftScore": 0.0,
-   "leftProj": 115.93,
+   "leftProj": 115.91,
    "rightScore": 0.0,
-   "rightProj": 112.79,
+   "rightProj": 112.8,
    "bracket": "cons",
    "leftPct": 53,
    "leftRem": 9,
@@ -460,11 +460,11 @@
      "player": "J. Smith-Njigba",
      "pos": "WR",
      "slot": "WR",
-     "rem": 20.49,
+     "rem": 20.48,
      "state": "pending",
      "pts": 0.0,
-     "proj": 20.49,
-     "live": 20.49,
+     "proj": 20.48,
+     "live": 20.48,
      "game": "Fri 8:15 pm vs LAR"
     },
     {
@@ -504,11 +504,11 @@
      "player": "J. Coker",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 10.5,
+     "rem": 10.49,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.5,
-     "live": 10.5,
+     "proj": 10.49,
+     "live": 10.49,
      "game": "Sun 1:00 pm @ Pit"
     },
     {
@@ -605,11 +605,11 @@
      "player": "Z. Charbonnet",
      "pos": "RB",
      "slot": "RB",
-     "rem": 11.94,
+     "rem": 11.95,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.94,
-     "live": 11.94,
+     "proj": 11.95,
+     "live": 11.95,
      "game": "Fri 8:15 pm vs LAR"
     },
     {
@@ -665,9 +665,9 @@
    "right": "Tuten Brown",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 110.7,
+   "leftProj": 110.71,
    "rightScore": 0.0,
-   "rightProj": 109.95,
+   "rightProj": 109.94,
    "bracket": "cons",
    "leftPct": 51,
    "leftRem": 9,
@@ -700,11 +700,11 @@
      "player": "D. Henry",
      "pos": "RB",
      "slot": "RB",
-     "rem": 15.22,
+     "rem": 15.23,
      "state": "pending",
      "pts": 0.0,
-     "proj": 15.22,
-     "live": 15.22,
+     "proj": 15.23,
+     "live": 15.23,
      "game": "Sun 1:00 pm vs Cle"
     },
     {
@@ -867,11 +867,11 @@
      "player": "P. Freiermuth",
      "pos": "TE",
      "slot": "TE",
-     "rem": 6.71,
+     "rem": 6.7,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.71,
-     "live": 6.71,
+     "proj": 6.7,
+     "live": 6.7,
      "game": "Sun 1:00 pm vs Car"
     }
    ]
@@ -885,7 +885,7 @@
    "leftScore": 0.0,
    "leftProj": 131.03,
    "rightScore": 0.0,
-   "rightProj": 130.46,
+   "rightProj": 130.45,
    "bracket": "cons",
    "leftPct": 50,
    "leftRem": 9,
@@ -1052,11 +1052,11 @@
      "player": "N. Collins",
      "pos": "WR",
      "slot": "WR",
-     "rem": 11.51,
+     "rem": 11.5,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.51,
-     "live": 11.51,
+     "proj": 11.5,
+     "live": 11.5,
      "game": "Thu 8:15 pm @ Phi"
     },
     {
@@ -1101,7 +1101,7 @@
    "right": "I think we have corum",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 122.45,
+   "leftProj": 122.44,
    "rightScore": 0.0,
    "rightProj": 126.32,
    "bracket": "cons",
@@ -1202,11 +1202,11 @@
      "player": "T. Tremble",
      "pos": "TE",
      "slot": "TE",
-     "rem": 6.88,
+     "rem": 6.87,
      "state": "pending",
      "pts": 0.0,
-     "proj": 6.88,
-     "live": 6.88,
+     "proj": 6.87,
+     "live": 6.87,
      "game": "Sun 1:00 pm @ Pit"
     }
    ],
@@ -1417,7 +1417,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4685472",
      "pts": 0.0,
-     "proj": 13.51
+     "proj": 13.5
     },
     {
      "n": "S. Diggs",
@@ -1789,7 +1789,7 @@
      "kick": "2026-12-25T20:15:00-05:00",
      "h": "4430878",
      "pts": 0.0,
-     "proj": 20.49
+     "proj": 20.48
     },
     {
      "n": "M. Golden",
@@ -1819,7 +1819,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4695883",
      "pts": 0.0,
-     "proj": 10.5
+     "proj": 10.49
     },
     {
      "n": "S. Shrader",
@@ -1871,7 +1871,7 @@
      "kick": "2026-12-25T20:15:00-05:00",
      "h": "4426385",
      "pts": 0.0,
-     "proj": 11.94
+     "proj": 11.95
     },
     {
      "n": "L. McConkey",
@@ -1965,7 +1965,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "3043078",
      "pts": 0.0,
-     "proj": 15.22
+     "proj": 15.23
     },
     {
      "n": "C. Watson",
@@ -2087,7 +2087,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4361411",
      "pts": 0.0,
-     "proj": 6.71
+     "proj": 6.7
     },
     {
      "n": "D. Sampson",
@@ -2253,7 +2253,7 @@
      "kick": "2026-12-24T20:15:00-05:00",
      "h": "4258173",
      "pts": 0.0,
-     "proj": 11.51
+     "proj": 11.5
     },
     {
      "n": "Z. Flowers",
@@ -2367,7 +2367,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4372780",
      "pts": 0.0,
-     "proj": 6.88
+     "proj": 6.87
     },
     {
      "n": "M. Nabers",
