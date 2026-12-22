@@ -2,7 +2,7 @@
  "v": 5,
  "week": 16,
  "tz": "ET",
- "ts": "2026-12-22T18:07:46+00:00",
+ "ts": "2026-12-22T18:27:46+00:00",
  "matchups": [
   {
    "id": "3v12",
@@ -62,7 +62,7 @@
      "pts": 0.0,
      "proj": 13.61,
      "live": 13.61,
-     "game": "Sun 1:00 pm @ Pit"
+     "game": "Sun 1:00 pm @ Pit"
     },
     {
      "player": "D. Swift",
@@ -106,7 +106,7 @@
      "pts": 0.0,
      "proj": 9.98,
      "live": 9.98,
-     "game": "Sun 1:00 pm @ Bal"
+     "game": "Sun 1:00 pm @ Bal"
     },
     {
      "player": "Lions",
@@ -163,7 +163,7 @@
      "pts": 0.0,
      "proj": 12.21,
      "live": 12.21,
-     "game": "Sun 1:00 pm vs NE"
+     "game": "Sun 1:00 pm vs NE"
     },
     {
      "player": "A. Jones Sr.",
@@ -335,7 +335,7 @@
      "pts": 0.0,
      "proj": 9.59,
      "live": 9.59,
-     "game": "Sun 1:00 pm vs NE"
+     "game": "Sun 1:00 pm vs NE"
     }
    ],
    "rightActive": [
@@ -381,7 +381,7 @@
      "pts": 0.0,
      "proj": 14.36,
      "live": 14.36,
-     "game": "Sun 1:00 pm vs Car"
+     "game": "Sun 1:00 pm vs Car"
     },
     {
      "player": "R. Odunze",
@@ -509,7 +509,7 @@
      "pts": 0.0,
      "proj": 10.33,
      "live": 10.33,
-     "game": "Sun 1:00 pm @ Pit"
+     "game": "Sun 1:00 pm @ Pit"
     },
     {
      "player": "S. LaPorta",
@@ -553,7 +553,7 @@
      "pts": 0.0,
      "proj": 7.67,
      "live": 7.67,
-     "game": "Sun 1:00 pm @ Bal"
+     "game": "Sun 1:00 pm @ Bal"
     }
    ],
    "rightActive": [
@@ -588,7 +588,7 @@
      "pts": 0.0,
      "proj": 14.81,
      "live": 14.81,
-     "game": "Sun 1:00 pm @ Mia"
+     "game": "Sun 1:00 pm @ Mia"
     },
     {
      "player": "L. McConkey",
@@ -599,7 +599,7 @@
      "pts": 0.0,
      "proj": 12.82,
      "live": 12.82,
-     "game": "Sun 1:00 pm @ Mia"
+     "game": "Sun 1:00 pm @ Mia"
     },
     {
      "player": "C. Santos",
@@ -683,7 +683,7 @@
      "pts": 0.0,
      "proj": 19.9,
      "live": 19.9,
-     "game": "Sun 1:00 pm @ Pit"
+     "game": "Sun 1:00 pm @ Pit"
     },
     {
      "player": "C. Watson",
@@ -705,7 +705,7 @@
      "pts": 0.0,
      "proj": 15.23,
      "live": 15.23,
-     "game": "Sun 1:00 pm vs Cle"
+     "game": "Sun 1:00 pm vs Cle"
     },
     {
      "player": "I. Likely",
@@ -749,7 +749,7 @@
      "pts": 0.0,
      "proj": 8.99,
      "live": 8.99,
-     "game": "Sun 1:00 pm vs Cle"
+     "game": "Sun 1:00 pm vs Cle"
     },
     {
      "player": "W. Lutz",
@@ -850,7 +850,7 @@
      "pts": 0.0,
      "proj": 7.16,
      "live": 7.16,
-     "game": "Sun 1:00 pm @ Bal"
+     "game": "Sun 1:00 pm @ Bal"
     },
     {
      "player": "P. Freiermuth",
@@ -861,7 +861,7 @@
      "pts": 0.0,
      "proj": 6.84,
      "live": 6.84,
-     "game": "Sun 1:00 pm vs Car"
+     "game": "Sun 1:00 pm vs Car"
     },
     {
      "player": "Steelers",
@@ -872,7 +872,7 @@
      "pts": 0.0,
      "proj": 6.8,
      "live": 6.8,
-     "game": "Sun 1:00 pm vs Car"
+     "game": "Sun 1:00 pm vs Car"
     }
    ]
   },
@@ -1013,7 +1013,7 @@
      "pts": 0.0,
      "proj": 18.83,
      "live": 18.83,
-     "game": "Sun 1:00 pm @ Pit"
+     "game": "Sun 1:00 pm @ Pit"
     },
     {
      "player": "T. Pollard",
@@ -1046,7 +1046,7 @@
      "pts": 0.0,
      "proj": 15.07,
      "live": 15.07,
-     "game": "Sun 1:00 pm vs Cle"
+     "game": "Sun 1:00 pm vs Cle"
     },
     {
      "player": "N. Collins",
@@ -1185,7 +1185,7 @@
      "pts": 0.0,
      "proj": 8.53,
      "live": 8.53,
-     "game": "Sun 1:00 pm vs NE"
+     "game": "Sun 1:00 pm vs NE"
     },
     {
      "player": "Buccaneers",
@@ -1207,7 +1207,7 @@
      "pts": 0.0,
      "proj": 6.71,
      "live": 6.71,
-     "game": "Sun 1:00 pm @ Pit"
+     "game": "Sun 1:00 pm @ Pit"
     }
    ],
    "rightActive": [
@@ -1264,7 +1264,7 @@
      "pts": 0.0,
      "proj": 14.85,
      "live": 14.85,
-     "game": "Sun 1:00 pm @ NYJ"
+     "game": "Sun 1:00 pm @ NYJ"
     },
     {
      "player": "J. Williams",
