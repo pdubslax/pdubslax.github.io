@@ -2,7 +2,7 @@
  "v": 5,
  "week": 16,
  "tz": "ET",
- "ts": "2026-12-22T21:49:13+00:00",
+ "ts": "2026-12-22T22:09:12+00:00",
  "matchups": [
   {
    "id": "3v12",
@@ -11,7 +11,7 @@
    "right": "Matt #2 Stephano",
    "rightRec": "9-5",
    "leftScore": 0.0,
-   "leftProj": 130.79,
+   "leftProj": 130.81,
    "rightScore": 0.0,
    "rightProj": 119.59,
    "bracket": "champ",
@@ -24,11 +24,11 @@
      "player": "J. Gibbs",
      "pos": "RB",
      "slot": "RB",
-     "rem": 27.59,
+     "rem": 27.6,
      "state": "pending",
      "pts": 0.0,
-     "proj": 27.59,
-     "live": 27.59,
+     "proj": 27.6,
+     "live": 27.6,
      "game": "Mon 8:15 pm vs NYG"
     },
     {
@@ -57,11 +57,11 @@
      "player": "T. McBride",
      "pos": "TE",
      "slot": "TE",
-     "rem": 14.22,
+     "rem": 14.23,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.22,
-     "live": 14.22,
+     "proj": 14.23,
+     "live": 14.23,
      "game": "Sun 1:00 pm @ NO"
     },
     {
@@ -229,7 +229,7 @@
    "right": "James Ray Ervin Yonts",
    "rightRec": "10-4",
    "leftScore": 0.0,
-   "leftProj": 119.28,
+   "leftProj": 119.26,
    "rightScore": 0.0,
    "rightProj": 124.49,
    "bracket": "champ",
@@ -330,11 +330,11 @@
      "player": "Jets",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 9.67,
+     "rem": 9.65,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.67,
-     "live": 9.67,
+     "proj": 9.65,
+     "live": 9.65,
      "game": "Sun 1:00 pm vs NE"
     }
    ],
@@ -1101,9 +1101,9 @@
    "right": "I think we have corum",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 128.51,
+   "leftProj": 128.49,
    "rightScore": 0.0,
-   "rightProj": 128.47,
+   "rightProj": 128.51,
    "bracket": "cons",
    "leftPct": 50,
    "leftRem": 9,
@@ -1180,11 +1180,11 @@
      "player": "J. Sanders",
      "pos": "K",
      "slot": "K",
-     "rem": 8.55,
+     "rem": 8.53,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.55,
-     "live": 8.55,
+     "proj": 8.53,
+     "live": 8.53,
      "game": "Sun 1:00 pm vs NE"
     },
     {
@@ -1259,22 +1259,22 @@
      "player": "R. Stevenson",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 14.93,
+     "rem": 14.96,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.93,
-     "live": 14.93,
+     "proj": 14.96,
+     "live": 14.96,
      "game": "Sun 1:00 pm @ NYJ"
     },
     {
      "player": "J. Williams",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.52,
+     "rem": 13.53,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.52,
-     "live": 13.52,
+     "proj": 13.53,
+     "live": 13.53,
      "game": "Mon 8:15 pm vs NYG"
     },
     {
@@ -1397,7 +1397,7 @@
      "kick": "2026-12-28T20:15:00-05:00",
      "h": "4429795",
      "pts": 0.0,
-     "proj": 27.59
+     "proj": 27.6
     },
     {
      "n": "D. Swift",
@@ -1437,7 +1437,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4361307",
      "pts": 0.0,
-     "proj": 14.22
+     "proj": 14.23
     },
     {
      "n": "H. Fannin Jr.",
@@ -1653,7 +1653,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "d/nyj",
      "pts": 0.0,
-     "proj": 9.67
+     "proj": 9.65
     }
    ],
    "R": [
@@ -2387,7 +2387,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "3124679",
      "pts": 0.0,
-     "proj": 8.55
+     "proj": 8.53
     },
     {
      "n": "Buccaneers",
@@ -2449,7 +2449,7 @@
      "kick": "2026-12-28T20:15:00-05:00",
      "h": "4426388",
      "pts": 0.0,
-     "proj": 13.52
+     "proj": 13.53
     },
     {
      "n": "D. Kincaid",
@@ -2469,7 +2469,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4569173",
      "pts": 0.0,
-     "proj": 14.93
+     "proj": 14.96
     },
     {
      "n": "E. McPherson",
