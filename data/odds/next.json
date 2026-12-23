@@ -2,7 +2,7 @@
  "v": 5,
  "week": 16,
  "tz": "ET",
- "ts": "2026-12-23T04:30:07+00:00",
+ "ts": "2026-12-23T04:50:08+00:00",
  "matchups": [
   {
    "id": "3v12",
@@ -13,7 +13,7 @@
    "leftScore": 0.0,
    "leftProj": 130.66,
    "rightScore": 0.0,
-   "rightProj": 119.62,
+   "rightProj": 119.61,
    "bracket": "champ",
    "leftPct": 59,
    "leftRem": 9,
@@ -158,11 +158,11 @@
      "player": "G. Wilson",
      "pos": "WR",
      "slot": "WR",
-     "rem": 12.91,
+     "rem": 12.9,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.91,
-     "live": 12.91,
+     "proj": 12.9,
+     "live": 12.9,
      "game": "Sun 1:00 pm vs NE"
     },
     {
@@ -229,7 +229,7 @@
    "right": "James Ray Ervin Yonts",
    "rightRec": "10-4",
    "leftScore": 0.0,
-   "leftProj": 118.77,
+   "leftProj": 118.76,
    "rightScore": 0.0,
    "rightProj": 124.45,
    "bracket": "champ",
@@ -275,11 +275,11 @@
      "player": "D. Smith",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 13.71,
+     "rem": 13.7,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.71,
-     "live": 13.71,
+     "proj": 13.7,
+     "live": 13.7,
      "game": "Thu 8:15 pm vs Hou"
     },
     {
@@ -447,9 +447,9 @@
    "right": "RosterMogged",
    "rightRec": "6-8",
    "leftScore": 0.0,
-   "leftProj": 121.88,
+   "leftProj": 121.87,
    "rightScore": 0.0,
-   "rightProj": 115.15,
+   "rightProj": 115.14,
    "bracket": "cons",
    "leftPct": 56,
    "leftRem": 9,
@@ -460,11 +460,11 @@
      "player": "J. Smith-Njigba",
      "pos": "WR",
      "slot": "WR",
-     "rem": 21.33,
+     "rem": 21.32,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.33,
-     "live": 21.33,
+     "proj": 21.32,
+     "live": 21.32,
      "game": "Fri 8:15 pm vs LAR"
     },
     {
@@ -582,7 +582,7 @@
     {
      "player": "O. Hampton",
      "pos": "RB",
-     "slot": "W/R/T",
+     "slot": "RB",
      "rem": 15.4,
      "state": "pending",
      "pts": 0.0,
@@ -593,7 +593,7 @@
     {
      "player": "S. Tucker",
      "pos": "RB",
-     "slot": "RB",
+     "slot": "W/R/T",
      "rem": 13.4,
      "state": "pending",
      "pts": 0.0,
@@ -605,11 +605,11 @@
      "player": "L. McConkey",
      "pos": "WR",
      "slot": "WR",
-     "rem": 12.6,
+     "rem": 12.59,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.6,
-     "live": 12.6,
+     "proj": 12.59,
+     "live": 12.59,
      "game": "Sun 1:00 pm @ Mia"
     },
     {
@@ -1519,7 +1519,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4569618",
      "pts": 0.0,
-     "proj": 12.91
+     "proj": 12.9
     },
     {
      "n": "B. Bowers",
@@ -1633,7 +1633,7 @@
      "kick": "2026-12-24T20:15:00-05:00",
      "h": "4241478",
      "pts": 0.0,
-     "proj": 13.71
+     "proj": 13.7
     },
     {
      "n": "J. Bates",
@@ -1789,7 +1789,7 @@
      "kick": "2026-12-25T20:15:00-05:00",
      "h": "4430878",
      "pts": 0.0,
-     "proj": 21.33
+     "proj": 21.32
     },
     {
      "n": "M. Golden",
@@ -1864,14 +1864,14 @@
      "proj": 19.73
     },
     {
-     "n": "S. Tucker",
+     "n": "O. Hampton",
      "pos": "RB",
-     "t": "TB",
+     "t": "LAC",
      "st": "pending",
      "kick": "2026-12-27T13:00:00-05:00",
-     "h": "4430871",
+     "h": "4685382",
      "pts": 0.0,
-     "proj": 13.4
+     "proj": 15.4
     },
     {
      "n": "L. McConkey",
@@ -1881,7 +1881,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4612826",
      "pts": 0.0,
-     "proj": 12.6
+     "proj": 12.59
     },
     {
      "n": "R. Rice",
@@ -1904,14 +1904,14 @@
      "proj": 7.65
     },
     {
-     "n": "O. Hampton",
+     "n": "S. Tucker",
      "pos": "RB",
-     "t": "LAC",
+     "t": "TB",
      "st": "pending",
      "kick": "2026-12-27T13:00:00-05:00",
-     "h": "4685382",
+     "h": "4430871",
      "pts": 0.0,
-     "proj": 15.4
+     "proj": 13.4
     },
     {
      "n": "C. Santos",
