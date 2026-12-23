@@ -2,7 +2,7 @@
  "v": 5,
  "week": 16,
  "tz": "ET",
- "ts": "2026-12-23T05:50:07+00:00",
+ "ts": "2026-12-23T06:10:09+00:00",
  "matchups": [
   {
    "id": "3v12",
@@ -667,7 +667,7 @@
    "leftScore": 0.0,
    "leftProj": 109.69,
    "rightScore": 0.0,
-   "rightProj": 111.66,
+   "rightProj": 111.7,
    "bracket": "cons",
    "leftPct": 48,
    "leftRem": 9,
@@ -790,11 +790,11 @@
      "player": "J. Taylor",
      "pos": "RB",
      "slot": "RB",
-     "rem": 16.38,
+     "rem": 16.42,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.38,
-     "live": 16.38,
+     "proj": 16.42,
+     "live": 16.42,
      "game": "Sat 4:30 pm vs Cin"
     },
     {
@@ -883,7 +883,7 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 130.13,
+   "leftProj": 130.02,
    "rightScore": 0.0,
    "rightProj": 132.95,
    "bracket": "cons",
@@ -907,11 +907,11 @@
      "player": "J. Chase",
      "pos": "WR",
      "slot": "WR",
-     "rem": 19.66,
+     "rem": 19.58,
      "state": "pending",
      "pts": 0.0,
-     "proj": 19.66,
-     "live": 19.66,
+     "proj": 19.58,
+     "live": 19.58,
      "game": "Sat 4:30 pm @ Ind"
     },
     {
@@ -973,11 +973,11 @@
      "player": "T. Warren",
      "pos": "TE",
      "slot": "TE",
-     "rem": 10.96,
+     "rem": 10.93,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.96,
-     "live": 10.96,
+     "proj": 10.93,
+     "live": 10.93,
      "game": "Sat 4:30 pm vs Cin"
     },
     {
@@ -1101,7 +1101,7 @@
    "right": "I think we have corum",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 128.55,
+   "leftProj": 128.31,
    "rightScore": 0.0,
    "rightProj": 128.58,
    "bracket": "cons",
@@ -1114,22 +1114,22 @@
      "player": "J. Burrow",
      "pos": "QB",
      "slot": "QB",
-     "rem": 27.46,
+     "rem": 27.38,
      "state": "pending",
      "pts": 0.0,
-     "proj": 27.46,
-     "live": 27.46,
+     "proj": 27.38,
+     "live": 27.38,
      "game": "Sat 4:30 pm @ Ind"
     },
     {
      "player": "T. Higgins",
      "pos": "WR",
      "slot": "WR",
-     "rem": 16.72,
+     "rem": 16.56,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.72,
-     "live": 16.72,
+     "proj": 16.56,
+     "live": 16.56,
      "game": "Sat 4:30 pm @ Ind"
     },
     {
@@ -2047,7 +2047,7 @@
      "kick": "2026-12-26T16:30:00-05:00",
      "h": "4242335",
      "pts": 0.0,
-     "proj": 16.38
+     "proj": 16.42
     },
     {
      "n": "B. Tuten",
@@ -2161,7 +2161,7 @@
      "kick": "2026-12-26T16:30:00-05:00",
      "h": "4362628",
      "pts": 0.0,
-     "proj": 19.66
+     "proj": 19.58
     },
     {
      "n": "P. Washington",
@@ -2181,7 +2181,7 @@
      "kick": "2026-12-26T16:30:00-05:00",
      "h": "4431459",
      "pts": 0.0,
-     "proj": 10.96
+     "proj": 10.93
     },
     {
      "n": "P. Bryant",
@@ -2317,7 +2317,7 @@
      "kick": "2026-12-26T16:30:00-05:00",
      "h": "3915511",
      "pts": 0.0,
-     "proj": 27.46
+     "proj": 27.38
     },
     {
      "n": "J. Coleman",
@@ -2357,7 +2357,7 @@
      "kick": "2026-12-26T16:30:00-05:00",
      "h": "4239993",
      "pts": 0.0,
-     "proj": 16.72
+     "proj": 16.56
     },
     {
      "n": "T. Tremble",
