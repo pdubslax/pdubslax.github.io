@@ -2,7 +2,7 @@
  "v": 5,
  "week": 16,
  "tz": "ET",
- "ts": "2026-12-23T06:10:09+00:00",
+ "ts": "2026-12-23T06:31:10+00:00",
  "matchups": [
   {
    "id": "3v12",
@@ -13,7 +13,7 @@
    "leftScore": 0.0,
    "leftProj": 130.66,
    "rightScore": 0.0,
-   "rightProj": 119.61,
+   "rightProj": 119.62,
    "bracket": "champ",
    "leftPct": 59,
    "leftRem": 9,
@@ -158,11 +158,11 @@
      "player": "G. Wilson",
      "pos": "WR",
      "slot": "WR",
-     "rem": 12.9,
+     "rem": 12.91,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.9,
-     "live": 12.9,
+     "proj": 12.91,
+     "live": 12.91,
      "game": "Sun 1:00 pm vs NE"
     },
     {
@@ -231,7 +231,7 @@
    "leftScore": 0.0,
    "leftProj": 118.76,
    "rightScore": 0.0,
-   "rightProj": 124.45,
+   "rightProj": 124.46,
    "bracket": "champ",
    "leftPct": 45,
    "leftRem": 9,
@@ -365,11 +365,11 @@
      "player": "J. Warren",
      "pos": "RB",
      "slot": "RB",
-     "rem": 14.42,
+     "rem": 14.43,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.42,
-     "live": 14.42,
+     "proj": 14.43,
+     "live": 14.43,
      "game": "Sun 1:00 pm vs Car"
     },
     {
@@ -447,7 +447,7 @@
    "right": "RosterMogged",
    "rightRec": "6-8",
    "leftScore": 0.0,
-   "leftProj": 121.87,
+   "leftProj": 121.86,
    "rightScore": 0.0,
    "rightProj": 115.14,
    "bracket": "cons",
@@ -504,11 +504,11 @@
      "player": "J. Coker",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 11.06,
+     "rem": 11.05,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.06,
-     "live": 11.06,
+     "proj": 11.05,
+     "live": 11.05,
      "game": "Sun 1:00 pm @ Pit"
     },
     {
@@ -885,7 +885,7 @@
    "leftScore": 0.0,
    "leftProj": 130.02,
    "rightScore": 0.0,
-   "rightProj": 132.95,
+   "rightProj": 132.96,
    "bracket": "cons",
    "leftPct": 48,
    "leftRem": 9,
@@ -1008,11 +1008,11 @@
      "player": "C. Hubbard",
      "pos": "RB",
      "slot": "RB",
-     "rem": 19.59,
+     "rem": 19.6,
      "state": "pending",
      "pts": 0.0,
-     "proj": 19.59,
-     "live": 19.59,
+     "proj": 19.6,
+     "live": 19.6,
      "game": "Sun 1:00 pm @ Pit"
     },
     {
@@ -1519,7 +1519,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4569618",
      "pts": 0.0,
-     "proj": 12.9
+     "proj": 12.91
     },
     {
      "n": "B. Bowers",
@@ -1675,7 +1675,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4569987",
      "pts": 0.0,
-     "proj": 14.42
+     "proj": 14.43
     },
     {
      "n": "T. Allgeier",
@@ -1819,7 +1819,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4695883",
      "pts": 0.0,
-     "proj": 11.06
+     "proj": 11.05
     },
     {
      "n": "S. Shrader",
@@ -2233,7 +2233,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4241416",
      "pts": 0.0,
-     "proj": 19.59
+     "proj": 19.6
     },
     {
      "n": "T. Pollard",
