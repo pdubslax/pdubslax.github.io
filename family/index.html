@@ -40,6 +40,14 @@ h1{font:400 32px/1.1 var(--serif);letter-spacing:-1px}
 .oval img{width:100%;height:100%;object-fit:cover;filter:sepia(.35) saturate(.65) contrast(1.03);display:block}
 .node:hover .oval{transform:scale(1.04)}
 .node[aria-pressed=true]>.oval{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--ink)}
+.node.added>.oval{background:#d6e4f0;color:#46627c;outline:2.5px solid #7fa3c4;outline-offset:2px}
+.node.inferred>.oval{background:#f8e6bd;color:#7d5c15;outline:3px dashed #d09a2c;outline-offset:2px}
+.node.online>.oval{background:#e8e0ee;color:#6a5580;outline:3px dotted #a48cbb;outline-offset:2px}
+.node[aria-pressed=true]>.oval{outline-color:transparent}
+.key{position:absolute;right:16px;bottom:14px;background:#fff;padding:8px 10px;border-radius:15px;font-size:13px;color:var(--muted);display:grid;gap:6px;pointer-events:none}
+.key span,.src{display:flex;align-items:center;gap:8px}.key i,.src i{width:13px;height:16px;border-radius:50%;flex-shrink:0;background:#d6e4f0;border:1.5px solid #7fa3c4}
+.key .inferred i,.src.inferred i{background:#f8e6bd;border:1.5px dashed #d09a2c}
+.key .online i,.src.online i{background:#e8e0ee;border:1.5px dotted #a48cbb}
 .node b{font:400 19px/1.12 var(--serif);letter-spacing:-.4px;margin-top:9px;background:#fff;padding:0 4px}
 .node small{font-size:13px;color:var(--muted);margin-top:2px;background:#fff;padding:0 4px}
 .box{position:absolute;background:var(--soft);border-radius:14px}
@@ -99,7 +107,7 @@ dialog::backdrop{background:rgba(29,30,28,.5)}
  .app{height:auto}.topbar{flex-wrap:wrap;padding:12px;gap:10px}.brand span{display:inline}.brand{padding-left:6px}
  .seg{order:3;width:100%}.seg button{flex:1 1 auto;font-size:14px;padding:9px 6px}.search{flex:1;max-width:190px;font-size:16px}
  .work{flex-direction:column}.canvas{flex:none;height:min(66dvh,540px)}.panel{width:100%}#story{padding:30px 22px}h1{font-size:25px}
- .canvas header{padding:14px 12px 8px 16px}.fams{gap:4px;margin-top:9px}.fams button{font-size:13px;padding:8px 9px}}
+ .canvas header{padding:14px 12px 8px 16px}.key{right:auto;left:16px;bottom:68px;font-size:12px;padding:6px 8px;gap:4px}.fams{gap:4px;margin-top:9px}.fams button{font-size:13px;padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -121,6 +129,7 @@ dialog::backdrop{background:rgba(29,30,28,.5)}
    <header><h1 id="title"></h1><p class="meta" id="meta" aria-live="polite"></p><div class="fams" id="fams" role="group" aria-label="Show one family"></div></header>
    <div class="view" id="view"><div class="stage" id="stage"></div></div>
    <div class="ctrls"><button id="out" aria-label="Zoom out">-</button><button id="in" aria-label="Zoom in">+</button><button id="home">Us</button><button id="fit">Whole tree</button></div>
+   <div class="key" id="key"><span class="added"><i></i>Added from other sources</span><span class="online"><i></i>Only in an Ancestry tree</span><span class="inferred"><i></i>Inferred, not proven</span></div>
   </div>
   <aside class="panel" id="panel" aria-label="Selected person"></aside>
  </main>
@@ -218,15 +227,16 @@ function draw(id){const L=layout();document.querySelectorAll('#seg button').forE
   for(const n of Object.values(L.N)){pos[n.id]={X:n.X,Y:n.Y+75};
     if(n.ps.length){const q=n.ps,y=q[0].Y+54,x=n.drop??n.X;if(q.length>1)d+=`M${q[0].X} ${y}H${q[1].X}`;else if(n.side)d+=`M${q[0].X} ${y}H${x}`;
       d+=`M${x} ${q.length>1||n.side?y:q[0].Y+S-6}`;d+=n.drop!==undefined?`V${n.Y-22-(n.lane||0)*14}H${n.X}V${n.Y+4}`:`V${n.Y+4}`}
-    h+=`<button class="node" data-id="${n.id}" style="left:${n.X}px;top:${n.Y}px">${face(n.id)}${pets(n.id)}${cap(PEOPLE[n.id])}</button>`;
+    h+=`<button class="node ${PEOPLE[n.id].src||''}" data-id="${n.id}" style="left:${n.X}px;top:${n.Y}px">${face(n.id)}${pets(n.id)}${cap(PEOPLE[n.id])}</button>`;
     if(n.b){const x0=n.X-n.b.w/2,y0=n.Y+S;bg+=`<div class="box" style="left:${x0}px;top:${y0}px;width:${n.b.w}px;height:${n.b.h}px"><h4>${esc(PEOPLE[n.id].name.split(' ')[0])}'s ${n.b.cells.length===1?'sibling':'siblings'+(n.b.cells.some(c=>c.y>60)&&BOX[n.id].some(l=>l.d)?' and their families':'')}</h4></div>`;
       d+=n.b.d.replace(/([MHV])(-?[\d.]+)(?: (-?[\d.]+))?/g,(_,c,u,v)=>c==='M'?`M${+u+x0} ${+v+y0}`:c==='H'?`H${+u+x0}`:`V${+u+y0}`);
-      n.b.cells.forEach(c=>{pos[c.id]={X:x0+c.x,Y:y0+c.y+70};h+=`<button class="node sm" data-id="${c.id}" style="left:${x0+c.x}px;top:${y0+c.y}px">${face(c.id)}${pets(c.id)}${cap(PEOPLE[c.id])}</button>`})}}
+      n.b.cells.forEach(c=>{pos[c.id]={X:x0+c.x,Y:y0+c.y+70};h+=`<button class="node sm ${PEOPLE[c.id].src||''}" data-id="${c.id}" style="left:${x0+c.x}px;top:${y0+c.y}px">${face(c.id)}${pets(c.id)}${cap(PEOPLE[c.id])}</button>`})}}
   const[a,b]=roots().map(i=>L.N[i]);d+=`M${a.X} ${a.Y+54}H${b.X}`;
   KIDS.forEach(i=>{const k=L.N[i];if(!k)return;const c=(a.X+a.w/2+b.X-b.w/2)/2;d+=`M${c} ${a.Y+54}V${k.Y-22}H${k.X}V${k.Y+4}`});
   $('#title').textContent=fam()?fam().label+' side':HOME.title;$('#meta').textContent=`${Object.keys(pos).length} people, ${L.gens} generations`;
   stage.style.width=L.w+'px';stage.style.height=L.h+'px';
   stage.innerHTML=bg+`<svg width="${L.w}" height="${L.h}"><path d="${d}" fill="none" stroke="#b3c1ae" stroke-width="2"/></svg>`+h;
+  for(const k of ['added','online','inferred'])$('#key .'+k).hidden=!stage.querySelector('.node.'+k);$('#key').hidden=!stage.querySelector('.node.added,.node.online,.node.inferred');
   filter();pick(id||fam()?.who||ROOT[0]);home(true)}
 function swap(m,id){mode=m;draw(id);if(id)focus(id,true)}
 const small=L=>mode==='near'||!!fam()&&L.rows.length<4,head=()=>$('.canvas header').offsetHeight+14;
@@ -251,6 +261,7 @@ function pick(id){sel=id;const p=PEOPLE[id];
   ${p.photos?`<section><h3>Photos and papers</h3><div class="strip">${p.photos.map((f,i)=>`<button data-photo="${i}" aria-label="${esc(f[1]||'Photo')}"><img data-p="${esc(f[0])}" alt=""></button>`).join('')}</div></section>`:''}
   <section><h3>Family</h3>${kin(id).map(([k,r])=>`<button class="kin" data-go="${k}">${face(k)}<span><b>${esc(PEOPLE[k].name)}</b><small>${[r,life(PEOPLE[k])].filter(Boolean).join(', ')}</small></span></button>`).join('')}</section>
   ${petsOf(id).length?`<section><h3>${(petsOf(id)[0].kind||'Dog')+(petsOf(id).length>1?'s':'')}</h3>${petsOf(id).map(t=>`<div class="kin still">${petFace(t)}<b>${esc(t.name)}</b></div>`).join('')}</section>`:''}
+  ${p.srcNote?`<section><h3>Where this comes from</h3>${p.src?`<p class="src ${p.src}"><i></i>${({added:'Added from other sources',online:'Only in an Ancestry tree',inferred:'Inferred, not proven'})[p.src]}</p>`:''}<p class="flag">${esc(p.srcNote)}</p></section>`:''}
   ${p.flag?`<section><h3>Still a question</h3><p class="flag">${esc(p.flag)}</p></section>`:''}
   ${p.records?`<section><h3>How we know</h3>${p.records.map(([t,y,s])=>`<div class="rec ${s==='read'?'read_':s}"><span>${esc(t)}${y?`<small>${esc(y)}</small>`:''}</span><span>${ST[s]}</span></div>`).join('')}</section>`:''}
   ${ROOT.includes(id)?'<section class="foot"><button data-link>Copy private link</button><button data-lock>Lock this device</button></section>':''}`;
