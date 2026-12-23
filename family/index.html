@@ -39,7 +39,7 @@ h1{font:400 32px/1.1 var(--serif);letter-spacing:-1px}
 .oval{width:86px;height:108px;border-radius:50%;background:var(--well);overflow:hidden;display:grid;place-items:center;font:400 30px var(--serif);color:#6f7a6b;flex-shrink:0;transition:transform .2s}
 .oval img{width:100%;height:100%;object-fit:cover;filter:sepia(.35) saturate(.65) contrast(1.03);display:block}
 .node:hover .oval{transform:scale(1.04)}
-.node[aria-pressed=true] .oval{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--ink)}
+.node[aria-pressed=true]>.oval{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--ink)}
 .node b{font:400 19px/1.12 var(--serif);letter-spacing:-.4px;margin-top:9px;background:#fff;padding:0 4px}
 .node small{font-size:13px;color:var(--muted);margin-top:2px;background:#fff;padding:0 4px}
 .box{position:absolute;background:var(--soft);border-radius:14px}
@@ -48,6 +48,11 @@ h1{font:400 32px/1.1 var(--serif);letter-spacing:-1px}
 .sm .oval{width:54px;height:66px;font-size:21px;background:#dfe4da}
 .sm b{font-size:16px;line-height:1.08;letter-spacing:-.3px;margin-top:6px;background:none;padding:0}
 .sm small{font-size:12px;line-height:1.15;background:none;padding:0}
+.pet{position:absolute;left:112px;top:46px;width:42px}.pet.left{left:-4px}
+.pet .oval{width:42px;height:48px;font-size:18px;border:2px solid #fff}
+.pet i{display:block;font:400 13px/1 var(--sans);color:var(--muted);margin:3px -10px 0}
+.sm .pet{left:80px;top:14px;width:32px}.sm .pet.left{left:0}
+.sm .pet .oval{width:32px;height:37px;font-size:14px;border-color:var(--soft)}.sm .pet i{font-size:11px;margin-top:1px}
 .node .age{color:var(--ink)}
 .lock{position:fixed;inset:0;background:var(--ground);display:grid;place-items:center;z-index:9;padding:16px}
 .lock form{background:#fff;border-radius:var(--r);padding:36px 34px;width:min(400px,100%);text-align:center}
@@ -72,7 +77,7 @@ h3{font:400 13px var(--sans);color:var(--muted);margin-bottom:10px}
 .strip button{aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--well)}
 .strip img{width:100%;height:100%;object-fit:cover;display:block}
 .kin{display:flex;align-items:center;gap:12px;padding:7px 8px;border-radius:14px;width:100%;text-align:left}
-.kin:hover{background:var(--soft)}
+.kin.still{cursor:default}.kin.still:hover{background:none}.kin:hover{background:var(--soft)}
 .kin .oval{width:36px;height:45px;font-size:15px}
 .kin b{display:block;font:400 18px/1.2 var(--serif)}.kin small{font-size:13px;color:var(--muted)}
 .rec{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;background:var(--soft);border-radius:12px;font-size:14px;line-height:1.35;margin-bottom:7px}
@@ -125,7 +130,7 @@ dialog::backdrop{background:rgba(29,30,28,.5)}
 <script>
 const $=s=>document.querySelector(s),view=$('#view'),stage=$('#stage'),panel=$('#panel');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let PEOPLE,FACES,BOX,ROOT,HOME,PHOTOS,KIDS,FAMS,sel,pos={},size={},z=1,px=0,py=0,minZ=.05;
+let PEOPLE,FACES,BOX,ROOT,HOME,PHOTOS,KIDS,FAMS,PETS,sel,pos={},size={},z=1,px=0,py=0,minZ=.05;
 
 // ---------- private data: AES-GCM on a public branch. The password (or a private link) unlocks the key on this device.
 const BASE=['localhost','127.0.0.1'].includes(location.hostname)?'data/':'https://raw.githubusercontent.com/pdubslax/pdubslax.github.io/family-data/',STORE='family.key';
@@ -135,10 +140,11 @@ const aes=(raw,use)=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,use);
 async function unseal(k,buf){return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},k,buf.slice(12))}
 async function load(f,fresh){const r=await fetch(BASE+f+(fresh?'?t='+Date.now():''),fresh?{cache:'no-store'}:{});if(!r.ok)throw new Error('load');return r}
 async function openWith(raw){key=await aes(raw,['decrypt']);const buf=await(await load('tree.bin',true)).arrayBuffer();
-  const d=JSON.parse(new TextDecoder().decode(await unseal(key,buf)));({PEOPLE,FACES,BOX,ROOT,HOME,PHOTOS,KIDS=[],FAMS=[]}=d);rawKey=raw}
-async function fromPassword(pw){const w=meta.wrap,base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
-  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64d(w.salt),iterations:w.iter},base,256);
-  return new Uint8Array(await unseal(await aes(bits,['decrypt']),b64d(w.key).buffer))}
+  const d=JSON.parse(new TextDecoder().decode(await unseal(key,buf)));({PEOPLE,FACES,BOX,ROOT,HOME,PHOTOS,KIDS=[],FAMS=[],PETS=[]}=d);rawKey=raw}
+const wraps=()=>[meta.wrap,meta.family].filter(Boolean); // either password opens the same tree
+async function fromPassword(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  return Promise.any(wraps().map(async w=>{const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64d(w.salt),iterations:w.iter},base,256);
+    return new Uint8Array(await unseal(await aes(bits,['decrypt']),b64d(w.key).buffer))}))}
 const urls={};
 function photo(n){return urls[n]??=load(PHOTOS[n]).then(r=>r.arrayBuffer()).then(b=>unseal(key,b)).then(b=>URL.createObjectURL(new Blob([b],{type:'image/jpeg'})))}
 function hydrate(el){el.querySelectorAll('img[data-p]').forEach(i=>photo(i.dataset.p).then(u=>i.src=u).catch(()=>{delete urls[i.dataset.p];i.alt="This photo didn't load"}))}
@@ -148,8 +154,8 @@ async function boot(){
   const m=location.hash.match(/[#&]k=([^&]+)/);if(m)history.replaceState(null,'',location.pathname);
   try{meta=await(await load('meta.json',true)).json()}catch{return lock("The tree didn't load. Try again in a minute.")}
   for(const k of [m&&decodeURIComponent(m[1]),localStorage.getItem(STORE)])if(k){try{await openWith(b64d(k))}catch{continue}return unlocked()}
-  lock(meta.wrap?'':'No password has been set yet. Open it with the private link.')}
-$('#lockform').onsubmit=async e=>{e.preventDefault();if(!meta)return boot();if(!meta.wrap)return;const b=$('#unlock');b.disabled=true;$('#msg').textContent='Opening...';
+  lock(wraps().length?'':'No password has been set yet. Open it with the private link.')}
+$('#lockform').onsubmit=async e=>{e.preventDefault();if(!meta)return boot();if(!wraps().length)return;const b=$('#unlock');b.disabled=true;$('#msg').textContent='Opening...';
   let raw;try{raw=await fromPassword($('#pw').value)}catch{b.disabled=false;$('#msg').textContent="That password didn't work.";return}
   try{await openWith(raw);$('#pw').value='';unlocked()}catch{$('#msg').textContent="The tree didn't load. Try again in a minute."}b.disabled=false};
 
@@ -203,15 +209,19 @@ function layout(){if(made[mode])return made[mode];const near1=mode==='near',line
 const face=id=>`<span class="oval">${FACES[id]?`<img src="${FACES[id]}" alt="">`:esc(PEOPLE[id].name[0])}</span>`;
 // years for people who have died, age for the living, nothing when we have no date
 function life(p){if(p.years)return p.years;if(!p.born)return'';const[y,m]=p.born.split('-').map(Number),n=new Date(),k=(n.getFullYear()-y)*12+n.getMonth()+1-m;return k<12?`${k} month${k===1?'':'s'}`:`age ${Math.floor(k/12)}`}
+// a pet sits beside one owner on the tree and is listed for all of them
+const petsOf=id=>PETS.filter(t=>t.owners.includes(id));
+const petFace=t=>`<span class="oval">${FACES[t.id]?`<img src="${FACES[t.id]}" alt="">`:esc(t.name[0])}</span>`;
+const pets=id=>PETS.filter(t=>t.at===id).map(t=>`<span class="pet${t.side==='left'?' left':''}">${petFace(t)}<i>${esc(t.name)}</i></span>`).join('');
 const cap=p=>`<b>${esc(p.name)}</b><small>${esc(p.rel||'')}</small>${life(p)?`<small class="age">${esc(life(p))}</small>`:''}${p.lives?`<small>${esc(p.lives)}</small>`:''}`;
 function draw(id){const L=layout();document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===mode));document.querySelectorAll('#fams button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===mode));$('#home').hidden=small(L);size=L;pos={};let d='',h='',bg='';
   for(const n of Object.values(L.N)){pos[n.id]={X:n.X,Y:n.Y+75};
     if(n.ps.length){const q=n.ps,y=q[0].Y+54,x=n.drop??n.X;if(q.length>1)d+=`M${q[0].X} ${y}H${q[1].X}`;else if(n.side)d+=`M${q[0].X} ${y}H${x}`;
       d+=`M${x} ${q.length>1||n.side?y:q[0].Y+S-6}`;d+=n.drop!==undefined?`V${n.Y-22-(n.lane||0)*14}H${n.X}V${n.Y+4}`:`V${n.Y+4}`}
-    h+=`<button class="node" data-id="${n.id}" style="left:${n.X}px;top:${n.Y}px">${face(n.id)}${cap(PEOPLE[n.id])}</button>`;
+    h+=`<button class="node" data-id="${n.id}" style="left:${n.X}px;top:${n.Y}px">${face(n.id)}${pets(n.id)}${cap(PEOPLE[n.id])}</button>`;
     if(n.b){const x0=n.X-n.b.w/2,y0=n.Y+S;bg+=`<div class="box" style="left:${x0}px;top:${y0}px;width:${n.b.w}px;height:${n.b.h}px"><h4>${esc(PEOPLE[n.id].name.split(' ')[0])}'s ${n.b.cells.length===1?'sibling':'siblings'+(n.b.cells.some(c=>c.y>60)&&BOX[n.id].some(l=>l.d)?' and their families':'')}</h4></div>`;
       d+=n.b.d.replace(/([MHV])(-?[\d.]+)(?: (-?[\d.]+))?/g,(_,c,u,v)=>c==='M'?`M${+u+x0} ${+v+y0}`:c==='H'?`H${+u+x0}`:`V${+u+y0}`);
-      n.b.cells.forEach(c=>{pos[c.id]={X:x0+c.x,Y:y0+c.y+70};h+=`<button class="node sm" data-id="${c.id}" style="left:${x0+c.x}px;top:${y0+c.y}px">${face(c.id)}${cap(PEOPLE[c.id])}</button>`})}}
+      n.b.cells.forEach(c=>{pos[c.id]={X:x0+c.x,Y:y0+c.y+70};h+=`<button class="node sm" data-id="${c.id}" style="left:${x0+c.x}px;top:${y0+c.y}px">${face(c.id)}${pets(c.id)}${cap(PEOPLE[c.id])}</button>`})}}
   const[a,b]=roots().map(i=>L.N[i]);d+=`M${a.X} ${a.Y+54}H${b.X}`;
   KIDS.forEach(i=>{const k=L.N[i];if(!k)return;const c=(a.X+a.w/2+b.X-b.w/2)/2;d+=`M${c} ${a.Y+54}V${k.Y-22}H${k.X}V${k.Y+4}`});
   $('#title').textContent=fam()?fam().label+' side':HOME.title;$('#meta').textContent=`${Object.keys(pos).length} people, ${L.gens} generations`;
@@ -240,6 +250,7 @@ function pick(id){sel=id;const p=PEOPLE[id];
   ${p.bio?`<p class="bio">${esc(p.bio)}</p>`:""}${p.story?'<button class="read" data-story>Read the story</button>':''}
   ${p.photos?`<section><h3>Photos and papers</h3><div class="strip">${p.photos.map((f,i)=>`<button data-photo="${i}" aria-label="${esc(f[1]||'Photo')}"><img data-p="${esc(f[0])}" alt=""></button>`).join('')}</div></section>`:''}
   <section><h3>Family</h3>${kin(id).map(([k,r])=>`<button class="kin" data-go="${k}">${face(k)}<span><b>${esc(PEOPLE[k].name)}</b><small>${[r,life(PEOPLE[k])].filter(Boolean).join(', ')}</small></span></button>`).join('')}</section>
+  ${petsOf(id).length?`<section><h3>${petsOf(id).length>1?'Dogs':'Dog'}</h3>${petsOf(id).map(t=>`<div class="kin still">${petFace(t)}<b>${esc(t.name)}</b></div>`).join('')}</section>`:''}
   ${p.flag?`<section><h3>Still a question</h3><p class="flag">${esc(p.flag)}</p></section>`:''}
   ${p.records?`<section><h3>How we know</h3>${p.records.map(([t,y,s])=>`<div class="rec ${s==='read'?'read_':s}"><span>${esc(t)}${y?`<small>${esc(y)}</small>`:''}</span><span>${ST[s]}</span></div>`).join('')}</section>`:''}
   ${ROOT.includes(id)?'<section class="foot"><button data-link>Copy private link</button><button data-lock>Lock this device</button></section>':''}`;
@@ -247,7 +258,7 @@ function pick(id){sel=id;const p=PEOPLE[id];
 function go(id){if(pos[id]){pick(id);focus(id)}else if(PEOPLE[id])swap(where(id),id)}
 // the view that has this person: everyone, or else the family they belong to
 function where(id){const was=mode;for(const m of ['all',...FAMS.map(f=>f.id)]){mode=m;const L=layout();if(L.N[id]||Object.values(L.N).some(n=>n.b&&n.b.cells.some(c=>c.id===id))){mode=was;return m}}mode=was;return'all'}
-function hit(id,q){const p=PEOPLE[id];return[p.name,p.full,p.place].join(' ').toLowerCase().includes(q)}
+function hit(id,q){const p=PEOPLE[id];return[p.name,p.full,p.place,...petsOf(id).map(t=>t.name)].join(' ').toLowerCase().includes(q)}
 function filter(){const q=$('#q').value.trim().toLowerCase();document.querySelectorAll('.node').forEach(n=>n.classList.toggle('dim',!!q&&!hit(n.dataset.id,q)))}
 function show(d,h){d.innerHTML=h+'<button class="x" data-x aria-label="Close">&times;</button>';hydrate(d);d.showModal();d.scrollTop=0}
 $('#q').oninput=()=>{filter();const q=$('#q').value.trim().toLowerCase();if(!q)return;const h=Object.keys(pos).find(i=>hit(i,q));if(h){pick(h);focus(h)}else{const o=Object.keys(PEOPLE).find(i=>hit(i,q));if(o)go(o)}};
