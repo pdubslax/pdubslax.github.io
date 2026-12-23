@@ -2,7 +2,7 @@
  "v": 5,
  "week": 16,
  "tz": "ET",
- "ts": "2026-12-23T04:10:08+00:00",
+ "ts": "2026-12-23T04:30:07+00:00",
  "matchups": [
   {
    "id": "3v12",
@@ -447,11 +447,11 @@
    "right": "RosterMogged",
    "rightRec": "6-8",
    "leftScore": 0.0,
-   "leftProj": 118.4,
+   "leftProj": 121.88,
    "rightScore": 0.0,
    "rightProj": 115.15,
    "bracket": "cons",
-   "leftPct": 53,
+   "leftPct": 56,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -512,6 +512,28 @@
      "game": "Sun 1:00 pm @ Pit"
     },
     {
+     "player": "W. Marks",
+     "pos": "RB",
+     "slot": "RB",
+     "rem": 10.69,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 10.69,
+     "live": 10.69,
+     "game": "Thu 8:15 pm @ Phi"
+    },
+    {
+     "player": "Texans",
+     "pos": "DEF",
+     "slot": "DEF",
+     "rem": 10.12,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 10.12,
+     "live": 10.12,
+     "game": "Thu 8:15 pm @ Phi"
+    },
+    {
      "player": "S. LaPorta",
      "pos": "TE",
      "slot": "TE",
@@ -523,17 +545,6 @@
      "game": "Mon 8:15 pm vs NYG"
     },
     {
-     "player": "J. Croskey-Merritt",
-     "pos": "RB",
-     "slot": "RB",
-     "rem": 9.67,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 9.67,
-     "live": 9.67,
-     "game": "Sat 8:00 pm @ Min"
-    },
-    {
      "player": "S. Shrader",
      "pos": "K",
      "slot": "K",
@@ -543,17 +554,6 @@
      "proj": 9.06,
      "live": 9.06,
      "game": "Sat 4:30 pm vs Cin"
-    },
-    {
-     "player": "Browns",
-     "pos": "DEF",
-     "slot": "DEF",
-     "rem": 7.66,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 7.66,
-     "live": 7.66,
-     "game": "Sun 1:00 pm @ Bal"
     }
    ],
    "rightActive": [
@@ -1762,16 +1762,6 @@
      "proj": 19.62
     },
     {
-     "n": "J. Croskey-Merritt",
-     "pos": "RB",
-     "t": "WSH",
-     "st": "pending",
-     "kick": "2026-12-26T20:00:00-05:00",
-     "h": "4575131",
-     "pts": 0.0,
-     "proj": 9.67
-    },
-    {
      "n": "T. Etienne Jr.",
      "pos": "RB",
      "t": "NO",
@@ -1780,6 +1770,16 @@
      "h": "4239996",
      "pts": 0.0,
      "proj": 13.49
+    },
+    {
+     "n": "W. Marks",
+     "pos": "RB",
+     "t": "HOU",
+     "st": "pending",
+     "kick": "2026-12-24T20:15:00-05:00",
+     "h": "4429059",
+     "pts": 0.0,
+     "proj": 10.69
     },
     {
      "n": "J. Smith-Njigba",
@@ -1832,14 +1832,14 @@
      "proj": 9.06
     },
     {
-     "n": "Browns",
+     "n": "Texans",
      "pos": "DEF",
-     "t": "CLE",
+     "t": "HOU",
      "st": "pending",
-     "kick": "2026-12-27T13:00:00-05:00",
-     "h": "d/cle",
+     "kick": "2026-12-24T20:15:00-05:00",
+     "h": "d/hou",
      "pts": 0.0,
-     "proj": 7.66
+     "proj": 10.12
     }
    ],
    "R": [
