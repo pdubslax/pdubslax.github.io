@@ -152,13 +152,14 @@ $('#lockform').onsubmit=async e=>{e.preventDefault();if(!meta)return boot();if(!
 // ---------- one tree: the couple at the bottom, parents above, brothers and sisters in a box under the person they belong to
 const S=218,GAP=26,NW=164,CW=116,CH=168; // S: height of a full-size person; CW x CH: a cell in a family box
 function box(id){const L=BOX[id];if(!L)return null;const fams=[],at=[];
-  for(const l of L){const u={ids:l.ids,kids:[]};at[l.d]=u;l.d?at[l.d-1].kids.push(u):fams.push(u)}
+  for(const l of L){const u={ids:l.ids,mid:l.mid,kids:[]};at[l.d]=u;l.d?at[l.d-1].kids.push(u):fams.push(u)}
   const size=u=>{u.k=u.kids.reduce((t,c)=>t+size(c),0);u.h=CH+Math.max(0,...u.kids.map(c=>c.h));return u.w=Math.max(u.ids.length*CW,u.k)};fams.forEach(size);
   const shelve=T=>{let x=0,y=0,h=0,w=0;const p=fams.map(f=>{if(x&&x+f.w>T){x=0;y+=h+14;h=0}const q=[x,y];x+=f.w+20;h=Math.max(h,f.h);w=Math.max(w,x-20);return q});return{p,w,h:y+h}};
   let best,score=1e9;for(let T=Math.max(...fams.map(f=>f.w));T<6000;T+=54){const t=shelve(T),v=Math.abs(Math.log(t.w/t.h/1.9));if(v<score-1e-6){score=v;best=t}}
   const cells=[];let d='';
-  const put=(u,x,y)=>{const c=x+u.w/2,x0=c-u.ids.length*CW/2+CW/2;u.c=c;u.ids.forEach((i,j)=>cells.push({id:i,x:x0+j*CW,y}));
-    if(u.ids[1])d+=`M${x0+27} ${y+33}h${CW-54}`;
+  const put=(u,x,y)=>{let c=x+u.w/2;const x0=c-u.ids.length*CW/2+CW/2;u.c=c;u.ids.forEach((i,j)=>cells.push({id:i,x:x0+j*CW,y}));
+    for(let j=0;j<u.ids.length-1;j++)d+=`M${x0+j*CW+27} ${y+33}`+(j===u.mid?'h10m7 0h10m7 0h10m7 0h11':`h${CW-54}`); // dashed: an earlier marriage
+    if(u.mid)c=x0+(u.mid+.5)*CW;
     if(u.kids.length){let kx=x+(u.w-u.k)/2;const by=y+CH-13,xs=u.kids.map(k=>{put(k,kx,y+CH);kx+=k.w;return k.c-(k.ids.length-1)*CW/2});
       d+=u.ids[1]?`M${c} ${y+33}V${by}`:`M${c} ${y+CH-22}V${by}`;d+=`M${Math.min(c,...xs)} ${by}H${Math.max(c,...xs)}`;xs.forEach(v=>d+=`M${v} ${by}v14`)}};
   fams.forEach((f,i)=>put(f,14+best.p[i][0],42+best.p[i][1]));
@@ -222,10 +223,10 @@ function zoom(f,cx,cy){const r=view.getBoundingClientRect();cx??=r.width/2;cy??=
 const par=p=>[p.father,p.mother,...(p.parents||[])].filter(Boolean);
 function kin(id){const p=PEOPLE[id],o=[];if(p.father)o.push([p.father,'Father']);if(p.mother)o.push([p.mother,'Mother']);
   if(p.parents)p.parents.forEach(q=>o.push([q,'Parent']));
-  if(p.spouse){o.push([p.spouse,p.partner||PEOPLE[p.spouse].partner?'Partner':'Married to'])}
+  if(p.spouse){o.push([p.spouse,p.partner||PEOPLE[p.spouse].partner?'Partner':'Spouse'])}
   for(const[k,c]of Object.entries(PEOPLE))if(par(c).includes(id))o.push([k,'Child']);
   const mine=par(p);if(mine.length)for(const[k,c]of Object.entries(PEOPLE))if(k!==id&&par(c).some(q=>mine.includes(q)))o.push([k,'Sibling']);return o}
-const ST={read:'Read',listed:'Listed',check:'Needs checking',book:'From the book'};
+const ST={told:'Family memory',read:'Read',listed:'Listed',check:'Needs checking',book:'From the book'};
 function pick(id){sel=id;const p=PEOPLE[id];
   document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',n.dataset.id===id));
   panel.innerHTML=`<div class="hero">${face(id)}<h2>${esc(p.full||p.name)}</h2><p class="dates">${[p.rel,life(p),p.place].filter(Boolean).map(esc).join('<br>')}</p></div>
