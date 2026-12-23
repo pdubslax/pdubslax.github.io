@@ -2,7 +2,7 @@
  "v": 5,
  "week": 16,
  "tz": "ET",
- "ts": "2026-12-23T00:09:14+00:00",
+ "ts": "2026-12-23T00:29:15+00:00",
  "matchups": [
   {
    "id": "3v12",
@@ -229,11 +229,11 @@
    "right": "James Ray Ervin Yonts",
    "rightRec": "10-4",
    "leftScore": 0.0,
-   "leftProj": 119.31,
+   "leftProj": 118.78,
    "rightScore": 0.0,
-   "rightProj": 124.44,
+   "rightProj": 124.43,
    "bracket": "champ",
-   "leftPct": 46,
+   "leftPct": 45,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -275,11 +275,11 @@
      "player": "D. Smith",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 14.25,
+     "rem": 13.72,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.25,
-     "live": 14.25,
+     "proj": 13.72,
+     "live": 13.72,
      "game": "Thu 8:15 pm vs Hou"
     },
     {
@@ -409,11 +409,11 @@
      "player": "T. Allgeier",
      "pos": "RB",
      "slot": "RB",
-     "rem": 10.43,
+     "rem": 10.42,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.43,
-     "live": 10.43,
+     "proj": 10.42,
+     "live": 10.42,
      "game": "Sun 1:00 pm @ NO"
     },
     {
@@ -447,7 +447,7 @@
    "right": "RosterMogged",
    "rightRec": "6-8",
    "leftScore": 0.0,
-   "leftProj": 118.39,
+   "leftProj": 118.38,
    "rightScore": 0.0,
    "rightProj": 109.15,
    "bracket": "cons",
@@ -493,11 +493,11 @@
      "player": "T. Etienne Jr.",
      "pos": "RB",
      "slot": "RB",
-     "rem": 13.5,
+     "rem": 13.49,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.5,
-     "live": 13.5,
+     "proj": 13.49,
+     "live": 13.49,
      "game": "Sun 1:00 pm vs Ari"
     },
     {
@@ -665,7 +665,7 @@
    "right": "Tuten Brown",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 109.63,
+   "leftProj": 109.64,
    "rightScore": 0.0,
    "rightProj": 111.61,
    "bracket": "cons",
@@ -733,11 +733,11 @@
      "player": "J. Waddle",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 9.55,
+     "rem": 9.56,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.55,
-     "live": 9.55,
+     "proj": 9.56,
+     "live": 9.56,
      "game": "Fri 4:30 pm vs Buf"
     },
     {
@@ -883,9 +883,9 @@
    "right": "Zen Buddha Boys 🪷💨",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 130.44,
+   "leftProj": 130.19,
    "rightScore": 0.0,
-   "rightProj": 133.09,
+   "rightProj": 133.0,
    "bracket": "cons",
    "leftPct": 48,
    "leftRem": 9,
@@ -896,11 +896,11 @@
      "player": "C.J. Stroud",
      "pos": "QB",
      "slot": "QB",
-     "rem": 19.98,
+     "rem": 19.73,
      "state": "pending",
      "pts": 0.0,
-     "proj": 19.98,
-     "live": 19.98,
+     "proj": 19.73,
+     "live": 19.73,
      "game": "Thu 8:15 pm @ Phi"
     },
     {
@@ -1052,11 +1052,11 @@
      "player": "N. Collins",
      "pos": "WR",
      "slot": "WR",
-     "rem": 12.53,
+     "rem": 12.44,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.53,
-     "live": 12.53,
+     "proj": 12.44,
+     "live": 12.44,
      "game": "Thu 8:15 pm @ Phi"
     },
     {
@@ -1188,7 +1188,7 @@
      "game": "Sun 1:00 pm vs NE"
     },
     {
-     "player": "Buccaneers",
+     "player": "T. Bay",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 8.1,
@@ -1300,7 +1300,7 @@
      "game": "Fri 4:30 pm @ Den"
     },
     {
-     "player": "Broncos",
+     "player": "Denver",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.96,
@@ -1633,7 +1633,7 @@
      "kick": "2026-12-24T20:15:00-05:00",
      "h": "4241478",
      "pts": 0.0,
-     "proj": 14.25
+     "proj": 13.72
     },
     {
      "n": "J. Bates",
@@ -1685,7 +1685,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4373626",
      "pts": 0.0,
-     "proj": 10.43
+     "proj": 10.42
     },
     {
      "n": "C. Lamb",
@@ -1779,7 +1779,7 @@
      "kick": "2026-12-27T13:00:00-05:00",
      "h": "4239996",
      "pts": 0.0,
-     "proj": 13.5
+     "proj": 13.49
     },
     {
      "n": "J. Smith-Njigba",
@@ -2005,7 +2005,7 @@
      "kick": "2026-12-25T16:30:00-05:00",
      "h": "4372016",
      "pts": 0.0,
-     "proj": 9.55
+     "proj": 9.56
     },
     {
      "n": "W. Lutz",
@@ -2131,7 +2131,7 @@
      "kick": "2026-12-24T20:15:00-05:00",
      "h": "4432577",
      "pts": 0.0,
-     "proj": 19.98
+     "proj": 19.73
     },
     {
      "n": "A. Jeanty",
@@ -2253,7 +2253,7 @@
      "kick": "2026-12-24T20:15:00-05:00",
      "h": "4258173",
      "pts": 0.0,
-     "proj": 12.53
+     "proj": 12.44
     },
     {
      "n": "Z. Flowers",
@@ -2390,7 +2390,7 @@
      "proj": 8.53
     },
     {
-     "n": "Buccaneers",
+     "n": "T. Bay",
      "pos": "DEF",
      "t": "TB",
      "st": "pending",
@@ -2482,7 +2482,7 @@
      "proj": 11.34
     },
     {
-     "n": "Broncos",
+     "n": "Denver",
      "pos": "DEF",
      "t": "DEN",
      "st": "pending",
