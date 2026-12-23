@@ -2,7 +2,7 @@
  "v": 5,
  "week": 16,
  "tz": "ET",
- "ts": "2026-12-23T00:49:13+00:00",
+ "ts": "2026-12-23T01:09:13+00:00",
  "matchups": [
   {
    "id": "3v12",
@@ -163,7 +163,7 @@
      "pts": 0.0,
      "proj": 12.91,
      "live": 12.91,
-     "game": "Sun 1:00 pm vs NE"
+     "game": "Sun 1:00 pm vs NE"
     },
     {
      "player": "A. Jones Sr.",
@@ -335,7 +335,7 @@
      "pts": 0.0,
      "proj": 9.65,
      "live": 9.65,
-     "game": "Sun 1:00 pm vs NE"
+     "game": "Sun 1:00 pm vs NE"
     }
    ],
    "rightActive": [
@@ -449,9 +449,9 @@
    "leftScore": 0.0,
    "leftProj": 118.38,
    "rightScore": 0.0,
-   "rightProj": 109.15,
+   "rightProj": 115.15,
    "bracket": "cons",
-   "leftPct": 58,
+   "leftPct": 53,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -465,7 +465,7 @@
      "pts": 0.0,
      "proj": 21.33,
      "live": 21.33,
-     "game": "Fri 8:15 pm vs LAR"
+     "game": "Fri 8:15 pm vs LAR"
     },
     {
      "player": "K. Cousins",
@@ -591,6 +591,17 @@
      "game": "Sun 1:00 pm @ Mia"
     },
     {
+     "player": "S. Tucker",
+     "pos": "RB",
+     "slot": "RB",
+     "rem": 13.4,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 13.4,
+     "live": 13.4,
+     "game": "Sun 1:00 pm @ Atl"
+    },
+    {
      "player": "L. McConkey",
      "pos": "WR",
      "slot": "WR",
@@ -633,17 +644,6 @@
      "proj": 7.65,
      "live": 7.65,
      "game": "Sun 1:00 pm vs TB"
-    },
-    {
-     "player": "Z. Charbonnet",
-     "pos": "RB",
-     "slot": "RB",
-     "rem": 7.4,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 7.4,
-     "live": 7.4,
-     "game": "Fri 8:15 pm vs LAR"
     },
     {
      "player": "Chiefs",
@@ -989,7 +989,7 @@
      "pts": 0.0,
      "proj": 8.21,
      "live": 8.21,
-     "game": "Fri 8:15 pm vs LAR"
+     "game": "Fri 8:15 pm vs LAR"
     }
    ],
    "rightActive": [
@@ -1079,7 +1079,7 @@
      "pts": 0.0,
      "proj": 9.68,
      "live": 9.68,
-     "game": "Fri 8:15 pm vs LAR"
+     "game": "Fri 8:15 pm vs LAR"
     },
     {
      "player": "49ers",
@@ -1185,7 +1185,7 @@
      "pts": 0.0,
      "proj": 8.53,
      "live": 8.53,
-     "game": "Sun 1:00 pm vs NE"
+     "game": "Sun 1:00 pm vs NE"
     },
     {
      "player": "Buccaneers",
@@ -1253,7 +1253,7 @@
      "pts": 0.0,
      "proj": 16.53,
      "live": 16.53,
-     "game": "Fri 8:15 pm @ Sea"
+     "game": "Fri 8:15 pm @ Sea"
     },
     {
      "player": "R. Stevenson",
@@ -1264,7 +1264,7 @@
      "pts": 0.0,
      "proj": 14.96,
      "live": 14.96,
-     "game": "Sun 1:00 pm @ NYJ"
+     "game": "Sun 1:00 pm @ NYJ"
     },
     {
      "player": "J. Williams",
@@ -1864,14 +1864,14 @@
      "proj": 19.73
     },
     {
-     "n": "Z. Charbonnet",
+     "n": "S. Tucker",
      "pos": "RB",
-     "t": "SEA",
+     "t": "TB",
      "st": "pending",
-     "kick": "2026-12-25T20:15:00-05:00",
-     "h": "4426385",
+     "kick": "2026-12-27T13:00:00-05:00",
+     "h": "4430871",
      "pts": 0.0,
-     "proj": 7.4
+     "proj": 13.4
     },
     {
      "n": "L. McConkey",
