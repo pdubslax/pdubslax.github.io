@@ -121,7 +121,7 @@ dialog::backdrop{background:rgba(29,30,28,.5)}
 <script>
 const $=s=>document.querySelector(s),view=$('#view'),stage=$('#stage'),panel=$('#panel');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let PEOPLE,FACES,BOX,ROOT,HOME,PHOTOS,sel,pos={},size={},z=1,px=0,py=0,minZ=.05;
+let PEOPLE,FACES,BOX,ROOT,HOME,PHOTOS,KIDS,sel,pos={},size={},z=1,px=0,py=0,minZ=.05;
 
 // ---------- private data: AES-GCM on a public branch. The password (or a private link) unlocks the key on this device.
 const BASE=['localhost','127.0.0.1'].includes(location.hostname)?'data/':'https://raw.githubusercontent.com/pdubslax/pdubslax.github.io/family-data/',STORE='family.key';
@@ -131,7 +131,7 @@ const aes=(raw,use)=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,use);
 async function unseal(k,buf){return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},k,buf.slice(12))}
 async function load(f,fresh){const r=await fetch(BASE+f+(fresh?'?t='+Date.now():''),fresh?{cache:'no-store'}:{});if(!r.ok)throw new Error('load');return r}
 async function openWith(raw){key=await aes(raw,['decrypt']);const buf=await(await load('tree.bin',true)).arrayBuffer();
-  const d=JSON.parse(new TextDecoder().decode(await unseal(key,buf)));({PEOPLE,FACES,BOX,ROOT,HOME,PHOTOS}=d);rawKey=raw}
+  const d=JSON.parse(new TextDecoder().decode(await unseal(key,buf)));({PEOPLE,FACES,BOX,ROOT,HOME,PHOTOS,KIDS=[]}=d);rawKey=raw}
 async function fromPassword(pw){const w=meta.wrap,base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
   const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64d(w.salt),iterations:w.iter},base,256);
   return new Uint8Array(await unseal(await aes(bits,['decrypt']),b64d(w.key).buffer))}
@@ -184,7 +184,8 @@ function layout(){if(made[mode])return made[mode];const near1=mode==='near',N={}
   const all=Object.values(N),min=Math.min(...all.map(n=>n.X-n.w/2)),max=Math.max(...all.map(n=>n.X+n.w/2));
   all.forEach(n=>{n.X+=20-min;if(n.drop!==undefined)n.drop+=20-min});
   let y=4;for(let g=rows.length-1;g>=0;g--){const h=Math.max(0,...rows[g].map(n=>n.b?n.b.h:0));rows[g].forEach(n=>n.Y=y);y+=188+(h?h+8:0)+(g?48+(lanes[g-1]||0):0)}
-  return made[mode]={N,w:max-min+40,h:y+10,gens:rows.length,rows}}
+  if(KIDS.length){y+=44;const c=(us[0].X+us[1].X)/2;KIDS.forEach((id,i)=>N[id]={id,g:-1,b:null,w:NW,ps:[],X:c+(i-(KIDS.length-1)/2)*(NW+GAP),Y:y});y+=188}
+  return made[mode]={N,w:max-min+40,h:y+10,gens:rows.length+(KIDS.length?1:0),rows}}
 const face=id=>`<span class="oval">${FACES[id]?`<img src="${FACES[id]}" alt="">`:esc(PEOPLE[id].name[0])}</span>`;
 const sub=p=>p.years||p.rel||'';
 function draw(id){const L=layout();document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===mode));$('#home').hidden=mode==='near';size=L;pos={};let d='',h='';
@@ -196,13 +197,14 @@ function draw(id){const L=layout();document.querySelectorAll('#seg button').forE
       n.b.at.map(l=>{l.ids.forEach(i=>pos[i]={X:x0+l.x+COL/2,Y:y0+l.y+12});
         return`<div class="ln d${l.d}" style="left:${l.x+l.d*14}px;top:${l.y}px">`+l.ids.map((i,j)=>`${j?'<i>+</i>':''}<button class="node" data-id="${i}">${esc(j?PEOPLE[i].first||PEOPLE[i].name.split(' ')[0]:PEOPLE[i].name)}</button>`).join('')+'</div>'}).join('')+'</div>'}}
   const[a,b]=ROOT.map(i=>L.N[i]);d+=`M${a.X} ${a.Y+54}H${b.X}`;
+  KIDS.forEach(i=>{const k=L.N[i],c=(a.X+b.X)/2;d+=`M${c} ${a.Y+54}V${k.Y-22}H${k.X}V${k.Y+4}`});
   $('#title').textContent=HOME.title;$('#meta').textContent=`${Object.keys(pos).length} people, ${L.gens} generations`;
   stage.style.width=L.w+'px';stage.style.height=L.h+'px';
   stage.innerHTML=`<svg width="${L.w}" height="${L.h}"><path d="${d}" fill="none" stroke="#b3c1ae" stroke-width="2"/></svg>`+h;
   filter();pick(id||ROOT[0]);home(true)}
 function swap(m,id){mode=m;draw(id);if(id)focus(id,true)}
 function home(now){if(mode==='near')return fit(now);const r=view.getBoundingClientRect(),L=layout(),near=[...L.rows[0],...L.rows[1]],l=Math.min(...near.map(n=>n.X-n.w/2)),w=Math.max(...near.map(n=>n.X+n.w/2))-l;
-  const c=(L.N[ROOT[0]].X+L.N[ROOT[1]].X)/2;z=Math.min(1,Math.max((r.width-30)/w,r.width<600?.6:.42));px=w*z<=r.width?(r.width-w*z)/2-l*z:r.width/2-c*z;py=r.height-62-L.h*z;apply(now)}
+  const c=(L.N[ROOT[0]].X+L.N[ROOT[1]].X)/2;z=Math.min(1,Math.max(Math.min((r.width-30)/w,(r.height-150)/(L.h-L.rows[1][0].Y)),r.width<600?.6:.4));px=w*z<=r.width?(r.width-w*z)/2-l*z:r.width/2-c*z;py=r.height-62-L.h*z;apply(now)}
 function apply(now){stage.classList.toggle('now',!!now);stage.style.transform=`translate(${px}px,${py}px) scale(${z})`}
 function fit(now){const r=view.getBoundingClientRect(),top=84,bot=62;z=Math.min((r.width-24)/size.w,(r.height-top-bot)/size.h,1.1);minZ=Math.min(minZ,z);
   px=(r.width-size.w*z)/2;py=top+Math.max(0,(r.height-top-bot-size.h*z)/2);apply(now)}
