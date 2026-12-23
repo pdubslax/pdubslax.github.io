@@ -150,7 +150,7 @@ $('#lockform').onsubmit=async e=>{e.preventDefault();if(!meta)return boot();if(!
   try{await openWith(raw);$('#pw').value='';unlocked()}catch{$('#msg').textContent="The tree didn't load. Try again in a minute."}b.disabled=false};
 
 // ---------- one tree: the couple at the bottom, parents above, brothers and sisters in a box under the person they belong to
-const S=218,GAP=26,NW=164,CW=116,CH=168; // S: height of a full-size person; CW x CH: a cell in a family box
+const S=234,GAP=26,NW=164,CW=116,CH=184; // S: height of a full-size person; CW x CH: a cell in a family box
 function box(id){const L=BOX[id];if(!L)return null;const fams=[],at=[];
   for(const l of L){const u={ids:l.ids,mid:l.mid,kids:[]};at[l.d]=u;l.d?at[l.d-1].kids.push(u):fams.push(u)}
   const size=u=>{u.k=u.kids.reduce((t,c)=>t+size(c),0);u.h=CH+Math.max(0,...u.kids.map(c=>c.h));return u.w=Math.max(u.ids.length*CW,u.k)};fams.forEach(size);
@@ -197,7 +197,7 @@ function layout(){if(made[mode])return made[mode];const near1=mode==='near',line
 const face=id=>`<span class="oval">${FACES[id]?`<img src="${FACES[id]}" alt="">`:esc(PEOPLE[id].name[0])}</span>`;
 // years for people who have died, age for the living, nothing when we have no date
 function life(p){if(p.years)return p.years;if(!p.born)return'';const[y,m]=p.born.split('-').map(Number),n=new Date(),k=(n.getFullYear()-y)*12+n.getMonth()+1-m;return k<12?`${k} month${k===1?'':'s'}`:`age ${Math.floor(k/12)}`}
-const cap=p=>`<b>${esc(p.name)}</b><small>${esc(p.rel||'')}</small>${life(p)?`<small class="age">${esc(life(p))}</small>`:''}`;
+const cap=p=>`<b>${esc(p.name)}</b><small>${esc(p.rel||'')}</small>${life(p)?`<small class="age">${esc(life(p))}</small>`:''}${p.lives?`<small>${esc(p.lives)}</small>`:''}`;
 function draw(id){const L=layout();document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===mode));$('#home').hidden=mode==='near';size=L;pos={};let d='',h='',bg='';
   for(const n of Object.values(L.N)){pos[n.id]={X:n.X,Y:n.Y+75};
     if(n.ps.length){const q=n.ps,y=q[0].Y+54,x=n.drop??n.X;if(q.length>1)d+=`M${q[0].X} ${y}H${q[1].X}`;
@@ -229,7 +229,7 @@ function kin(id){const p=PEOPLE[id],o=[];if(p.father)o.push([p.father,'Father'])
 const ST={told:'Family memory',read:'Read',listed:'Listed',check:'Needs checking',book:'From the book'};
 function pick(id){sel=id;const p=PEOPLE[id];
   document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',n.dataset.id===id));
-  panel.innerHTML=`<div class="hero">${face(id)}<h2>${esc(p.full||p.name)}</h2><p class="dates">${[p.rel,life(p),p.place].filter(Boolean).map(esc).join('<br>')}</p></div>
+  panel.innerHTML=`<div class="hero">${face(id)}<h2>${esc(p.full||p.name)}</h2><p class="dates">${[p.rel,life(p),p.lives?'Lives in '+p.lives:p.place].filter(Boolean).map(esc).join('<br>')}</p></div>
   ${p.bio?`<p class="bio">${esc(p.bio)}</p>`:""}${p.story?'<button class="read" data-story>Read the story</button>':''}
   ${p.photos?`<section><h3>Photos and papers</h3><div class="strip">${p.photos.map((f,i)=>`<button data-photo="${i}" aria-label="${esc(f[1]||'Photo')}"><img data-p="${esc(f[0])}" alt=""></button>`).join('')}</div></section>`:''}
   <section><h3>Family</h3>${kin(id).map(([k,r])=>`<button class="kin" data-go="${k}">${face(k)}<span><b>${esc(PEOPLE[k].name)}</b><small>${[r,life(PEOPLE[k])].filter(Boolean).join(', ')}</small></span></button>`).join('')}</section>
