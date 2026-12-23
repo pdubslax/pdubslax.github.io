@@ -89,7 +89,7 @@ dialog::backdrop{background:rgba(29,30,28,.5)}
 @media(max-width:1180px){.panel{width:330px}.search{width:150px}}
 @media(max-width:820px){
  .app{height:auto}.topbar{flex-wrap:wrap;padding:12px;gap:10px}.brand span{display:inline}.brand{padding-left:6px}
- .seg{order:3;width:100%}.seg button{flex:1}.search{flex:1;max-width:190px;font-size:16px}
+ .seg{order:3;width:100%}.seg button{flex:1 1 auto;font-size:14px;padding:9px 6px}.search{flex:1;max-width:190px;font-size:16px}
  .work{flex-direction:column}.canvas{flex:none;height:min(66dvh,540px)}.panel{width:100%}#story{padding:30px 22px}h1{font-size:25px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -104,7 +104,7 @@ dialog::backdrop{background:rgba(29,30,28,.5)}
 <div class="app" id="app" hidden>
  <div class="topbar">
   <div class="brand"><svg viewBox="0 0 45 55" aria-hidden="true"><g transform="rotate(-36 22 27)"><ellipse cx="22" cy="27" rx="14" ry="22" fill="#1d1e1c"/><path d="M22 49C22 36 20 26 26 14" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></g></svg><span>Family tree</span></div>
-  <div class="seg" id="seg" role="group" aria-label="Who to show"><button data-v="all" aria-pressed="true">Everyone</button><button data-v="near" aria-pressed="false">Immediate family</button></div>
+  <div class="seg" id="seg" role="group" aria-label="Who to show"><button data-v="all" aria-pressed="true">Everyone</button><button data-v="line" aria-pressed="false">Direct line</button><button data-v="near" aria-pressed="false">Immediate family</button></div>
   <input class="search" id="q" type="search" placeholder="Find a person" aria-label="Find a person or place">
  </div>
  <main class="work">
@@ -163,9 +163,9 @@ function box(id){const L=BOX[id];if(!L)return null;const fams=[],at=[];
       d+=u.ids[1]?`M${c} ${y+33}V${by}`:`M${c} ${y+CH-22}V${by}`;d+=`M${Math.min(c,...xs)} ${by}H${Math.max(c,...xs)}`;xs.forEach(v=>d+=`M${v} ${by}v14`)}};
   fams.forEach((f,i)=>put(f,14+best.p[i][0],42+best.p[i][1]));
   return{w:Math.max(best.w+28,226),h:best.h+42,cells,d}}
-let mode='all';const made={}; // near = the couple, their siblings, parents and grandparents
-function layout(){if(made[mode])return made[mode];const near1=mode==='near',N={},rows=[];
-  const place=(id,g)=>{const p=PEOPLE[id],b=near1?null:box(id),w=Math.max(NW,b?b.w:0),n=N[id]={id,g,b,w,dx:0};(rows[g]??=[]).push(n);
+let mode='all';const made={}; // line = the couple and their ancestors only; near = the couple, their siblings, parents and grandparents
+function layout(){if(made[mode])return made[mode];const near1=mode==='near',line=mode==='line',N={},rows=[];
+  const place=(id,g)=>{const p=PEOPLE[id],b=near1||line?null:box(id),w=Math.max(NW,b?b.w:0),n=N[id]={id,g,b,w,dx:0};(rows[g]??=[]).push(n);
     n.l=[];n.r=[];n.l[g]=-w/2;n.r[g]=w/2;
     n.ps=(near1?[]:[p.father,p.mother]).filter(Boolean).map(q=>place(q,g+1));
     if(n.ps.length===1){merge(n,n.ps[0],0)}
@@ -174,7 +174,7 @@ function layout(){if(made[mode])return made[mode];const near1=mode==='near',N={}
   const apart=(a,b)=>{let s=0;a.r.forEach((x,g)=>{if(b.l[g]!==undefined)s=Math.max(s,x-b.l[g]+GAP)});return s};
   const merge=(n,c,dx)=>{c.dx=dx;c.l.forEach((x,g)=>{n.l[g]=Math.min(n.l[g]??1e9,x+dx);n.r[g]=Math.max(n.r[g]??-1e9,c.r[g]+dx)})};
   // the nearest three generations are packed close together, and older ones fan out above them
-  const node=(id,g)=>{const b=near1&&g?null:box(id),n=N[id]={id,g,b,w:Math.max(NW,b?b.w:0),ps:[]};(rows[g]??=[]).push(n);return n};
+  const node=(id,g)=>{const b=line||near1&&g?null:box(id),n=N[id]={id,g,b,w:Math.max(NW,b?b.w:0),ps:[]};(rows[g]??=[]).push(n);return n};
   const over=p=>[p.father,p.mother].filter(Boolean);
   const us=ROOT.map(i=>node(i,0)),near=us.flatMap(n=>n.ps=over(PEOPLE[n.id]).map(q=>node(q,1)));
   const old=near.flatMap(n=>n.ps=over(PEOPLE[n.id]).map(q=>place(q,2)));
@@ -212,8 +212,8 @@ function draw(id){const L=layout();document.querySelectorAll('#seg button').forE
   stage.innerHTML=bg+`<svg width="${L.w}" height="${L.h}"><path d="${d}" fill="none" stroke="#b3c1ae" stroke-width="2"/></svg>`+h;
   filter();pick(id||ROOT[0]);home(true)}
 function swap(m,id){mode=m;draw(id);if(id)focus(id,true)}
-function home(now){if(mode==='near')return fit(now);const r=view.getBoundingClientRect(),L=layout(),near=[...L.rows[0],...L.rows[1]],l=Math.min(...near.map(n=>n.X-n.w/2)),w=Math.max(...near.map(n=>n.X+n.w/2))-l;
-  const c=(L.N[ROOT[0]].X+L.N[ROOT[1]].X)/2;z=Math.min(1,Math.max((r.height-150)/(L.h-L.rows[1][0].Y),r.width<600?.5:.3));px=w*z<=r.width?(r.width-w*z)/2-l*z:r.width/2-c*z;py=r.height-62-L.h*z;apply(now)}
+function home(now){if(mode==='near')return fit(now);const r=view.getBoundingClientRect(),L=layout(),top=mode==='line'?2:1,near=L.rows.slice(0,top+1).flat(),l=Math.min(...near.map(n=>n.X-n.w/2)),w=Math.max(...near.map(n=>n.X+n.w/2))-l;
+  const c=(L.N[ROOT[0]].X+L.N[ROOT[1]].X)/2;z=Math.min(1,Math.max(Math.min((r.height-150)/(L.h-L.rows[top][0].Y),top>1?(r.width-30)/w:1),r.width<600?.5:.3));px=w*z<=r.width?(r.width-w*z)/2-l*z:r.width/2-c*z;py=r.height-62-L.h*z;apply(now)}
 function apply(now){stage.classList.toggle('now',!!now);stage.style.transform=`translate(${px}px,${py}px) scale(${z})`}
 function fit(now){const r=view.getBoundingClientRect(),top=84,bot=62;z=Math.min((r.width-24)/size.w,(r.height-top-bot)/size.h,1.1);minZ=Math.min(minZ,z);
   px=(r.width-size.w*z)/2;py=top+Math.max(0,(r.height-top-bot-size.h*z)/2);apply(now)}
