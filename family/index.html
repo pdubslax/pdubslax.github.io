@@ -48,9 +48,14 @@ h1{font:400 32px/1.1 var(--serif);letter-spacing:-1px}
 .key span,.src{display:flex;align-items:center;gap:8px}.key i,.src i{width:13px;height:16px;border-radius:50%;flex-shrink:0;background:#d6e4f0;border:1.5px solid #7fa3c4}
 .key .inferred i,.src.inferred i{background:#f8e6bd;border:1.5px dashed #d09a2c}
 .key .online i,.src.online i{background:#e8e0ee;border:1.5px dotted #a48cbb}
-.node b{font:400 19px/1.12 var(--serif);letter-spacing:-.4px;margin-top:9px;background:#fff;padding:0 4px}
-.node small{font-size:13px;color:var(--muted);margin-top:2px;background:#fff;padding:0 4px}
+.node b{font:400 19px/1.12 var(--serif);letter-spacing:-.4px;margin-top:9px;background:var(--tint,#fff);padding:0 4px}
+.node small{font-size:13px;color:var(--muted);margin-top:2px;background:var(--tint,#fff);padding:0 4px}
 .box{position:absolute;background:var(--soft);border-radius:14px}
+.z0{--tint:#e9f2e5;--deep:#6f9563}.z1{--tint:#f9ebe4;--deep:#c07f63}.z2{--tint:#f0eee6;--deep:#948a6c}.z3{--tint:#e2f0f0;--deep:#5b9797}
+.zone{fill:var(--tint);stroke:var(--tint);stroke-width:32;stroke-linejoin:round}.wire{fill:none;stroke:var(--deep,#a5b3a0);stroke-width:2.5}
+.zname{position:absolute;font:400 64px/1 var(--serif);letter-spacing:-2px;color:var(--deep);white-space:nowrap}.zname.up{font-size:170px;letter-spacing:-5px}
+.box.z{background:rgba(255,255,255,.72)}
+.fams i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--deep);margin-right:7px}
 .box h4{font:400 15px var(--sans);color:var(--muted);position:absolute;top:12px;left:16px;white-space:nowrap}
 .node.sm{width:112px;border-radius:12px}
 .sm .oval{width:54px;height:66px;font-size:21px;background:#dfe4da}
@@ -158,7 +163,7 @@ const urls={};
 function photo(n){return urls[n]??=load(PHOTOS[n]).then(r=>r.arrayBuffer()).then(b=>unseal(key,b)).then(b=>URL.createObjectURL(new Blob([b],{type:'image/jpeg'})))}
 function hydrate(el){el.querySelectorAll('img[data-p]').forEach(i=>photo(i.dataset.p).then(u=>i.src=u).catch(()=>{delete urls[i.dataset.p];i.alt="This photo didn't load"}))}
 function lock(msg){$('#app').hidden=true;$('#lock').hidden=false;$('#msg').textContent=msg||'';$('#pw').focus()}
-function unlocked(){localStorage.setItem(STORE,b64e(rawKey));$('#lock').hidden=true;$('#app').hidden=false;$('#fams').innerHTML=FAMS.map(f=>`<button data-f="${esc(f.id)}">${esc(f.label)}</button>`).join('');draw()}
+function unlocked(){localStorage.setItem(STORE,b64e(rawKey));$('#lock').hidden=true;$('#app').hidden=false;$('#fams').innerHTML=FAMS.map(f=>`<button data-f="${esc(f.id)}">${sides().includes(f)?`<i class="z${sides().indexOf(f)}"></i>`:''}${esc(f.label)}</button>`).join('');draw()}
 async function boot(){
   const m=location.hash.match(/[#&]k=([^&]+)/);if(m)history.replaceState(null,'',location.pathname);
   try{meta=await(await load('meta.json',true)).json()}catch{return lock("The tree didn't load. Try again in a minute.")}
@@ -186,6 +191,8 @@ function box(id){const L=BOX[id];if(!L)return null;const fams=[],at=[];
 let mode='all';const made={}; // line = the couple and their ancestors only; near = the couple, their siblings, parents and grandparents
 // a family view follows only some of the couple's parents, so one family can be seen on its own
 const fam=()=>FAMS.find(f=>f.id===mode),roots=()=>fam()?.roots||ROOT;
+// the families that meet in the couple: each gets its own colour, name and space when they are shown together
+const sides=()=>FAMS.filter(f=>(f.roots||ROOT)[0]===ROOT[0]),APART=110;
 function layout(){if(made[mode])return made[mode];const near1=mode==='near',line=mode==='line',F=fam(),RT=roots(),kids=RT[0]===ROOT[0]?KIDS:[],N={},rows=[];
   const place=(id,g)=>{const p=PEOPLE[id],b=near1||line?null:box(id),w=Math.max(NW,b?b.w:0),n=N[id]={id,g,b,w,dx:0};(rows[g]??=[]).push(n);
     n.l=[];n.r=[];n.l[g]=-w/2;n.r[g]=w/2;
@@ -198,21 +205,23 @@ function layout(){if(made[mode])return made[mode];const near1=mode==='near',line
   // the nearest three generations are packed close together, and older ones fan out above them
   const node=(id,g)=>{const b=line||near1&&g||F&&!g&&!over(PEOPLE[id]).some(q=>F.via.includes(q))?null:box(id),n=N[id]={id,g,b,w:Math.max(NW,b?b.w:0),ps:[]};(rows[g]??=[]).push(n);return n};
   const over=p=>[p.father,p.mother].filter(Boolean);
-  const us=RT.map(i=>node(i,0)),near=us.flatMap(n=>n.ps=over(PEOPLE[n.id]).filter(q=>!F||F.via.includes(q)).map(q=>node(q,1)));
+  const own=(n,f)=>{n.f=f;n.ps.forEach(q=>own(q,f))},far=(a,b)=>a.f!==b.f?APART:0;
+  const us=RT.map(i=>node(i,0)),near=us.flatMap(n=>n.ps=over(PEOPLE[n.id]).filter(q=>!F||F.via.includes(q)).map(q=>node(q,1)));if(!F)near.forEach(n=>n.w=Math.max(n.w,near1?0:640));
   const old=near.flatMap(n=>n.ps=over(PEOPLE[n.id]).map(q=>place(q,2)));
-  const spread=(L,want)=>{L.forEach((n,i)=>n.X=want[i]);for(let k=0;k<400;k++)for(let i=1;i<L.length;i++){const o=L[i-1].X+(L[i-1].w+L[i].w)/2+GAP-L[i].X;if(o>0){L[i-1].X-=o/2;L[i].X+=o/2}}};
+  if(!F)near.forEach(n=>own(n,sides().findIndex(f=>f.via.includes(n.id))));
+  const spread=(L,want)=>{L.forEach((n,i)=>n.X=want[i]);for(let k=0;k<400;k++)for(let i=1;i<L.length;i++){const o=L[i-1].X+(L[i-1].w+L[i].w)/2+GAP+far(L[i-1],L[i])-L[i].X;if(o>0){L[i-1].X-=o/2;L[i].X+=o/2}}};
   const drop=n=>{const[f,m]=n.ps;n.drop=m?Math.min(Math.max((f.X+m.X)/2,f.X+f.w/2+GAP/2),m.X-m.w/2-GAP/2):f.b?f.X+f.w/2+GAP/2:f.X;n.side=!m&&f.b}; // one parent: the line goes round the family box
   spread(near,near.map(()=>0));spread(old,near.flatMap(n=>n.ps.map((q,i)=>n.X+(i?120:-120))));
   const mid=near.length?(near[0].X-near[0].w/2+near.at(-1).X+near.at(-1).w/2)/2:0;spread(us,us.map(()=>mid));
-  const abs=(n,x)=>{n.X=x;n.ps.forEach(q=>abs(q,x+q.dx))},tall=old.filter(n=>n.ps.length),right=[];let from=0;
-  tall.forEach((n,i)=>{let x=i?-1e9:0;n.l.forEach((v,g)=>{if(g>2&&right[g]!==undefined)x=Math.max(x,right[g]-v+GAP*2)});if(i&&x<from)x=from+GAP;n.drop=from=x;n.r.forEach((v,g)=>{if(g>2)right[g]=Math.max(right[g]??-1e9,x+v)})});
+  const abs=(n,x)=>{n.X=x;n.ps.forEach(q=>abs(q,x+q.dx))},tall=old.filter(n=>n.ps.length),right=[],who=[];let from=0;
+  tall.forEach((n,i)=>{let x=i?-1e9:0;n.l.forEach((v,g)=>{if(g>2&&right[g]!==undefined)x=Math.max(x,right[g]-v+GAP*2+far(who[g],n))});if(i&&x<from)x=from+GAP;n.drop=from=x;n.r.forEach((v,g)=>{if(g>2){right[g]=Math.max(right[g]??-1e9,x+v);who[g]=n}})});
   const off=tall.reduce((t,n)=>t+n.X-n.drop,0)/(tall.length||1);tall.forEach(n=>{n.drop+=off;n.ps.forEach(q=>abs(q,n.drop+q.dx))});
   [...near,...us].forEach(n=>{if(n.ps.length)drop(n)});
   // elbow lines each get their own height so they never cross
   const lanes=[0,0,0];[us,near,tall].forEach((L,g)=>{const R=L.filter(n=>n.drop<n.X-1),Lf=L.filter(n=>n.drop>n.X+1);R.forEach((n,i)=>n.lane=i);Lf.forEach((n,i)=>n.lane=Lf.length-1-i);lanes[g]=Math.max(R.length,Lf.length)*14});
   const all=Object.values(N),min=Math.min(...all.map(n=>n.X-n.w/2)),max=Math.max(...all.map(n=>n.X+n.w/2));
   all.forEach(n=>{n.X+=20-min;if(n.drop!==undefined)n.drop+=20-min});
-  let y=4;for(let g=rows.length-1;g>=0;g--){const h=Math.max(0,...rows[g].map(n=>n.b?n.b.h:0));rows[g].forEach(n=>n.Y=y);y+=S+(h?h+8:0)+(g?48+(lanes[g-1]||0):0)}
+  let y=F?4:near1?20:210;for(let g=rows.length-1;g>=0;g--){const h=Math.max(0,...rows[g].map(n=>n.b?n.b.h:0));rows[g].forEach(n=>n.Y=y);y+=S+(h?h+8:0)+(g?48+(lanes[g-1]||0):0)}
   if(kids.length){y+=44;const c=(us[0].X+us[0].w/2+us[1].X-us[1].w/2)/2;kids.forEach((id,i)=>N[id]={id,g:-1,b:null,w:NW,ps:[],X:c+(i-(kids.length-1)/2)*(NW+GAP),Y:y});y+=S}
   return made[mode]={N,w:max-min+40,h:y+10,gens:rows.length-Math.min(kids.length?-1:0,...all.filter(n=>n.b).map(n=>n.g-Math.max(...BOX[n.id].map(l=>l.d)))),rows}}
 const face=id=>`<span class="oval">${FACES[id]?`<img src="${FACES[id]}" alt="">`:esc(PEOPLE[id].name[0])}</span>`;
@@ -223,19 +232,27 @@ const petsOf=id=>PETS.filter(t=>t.owners.includes(id));
 const petFace=t=>`<span class="oval">${FACES[t.id]?`<img src="${FACES[t.id]}" alt="">`:esc(t.name[0])}</span>`;
 const pets=id=>PETS.filter(t=>t.at===id).map(t=>`<span class="pet${t.side==='left'?' left':''}">${petFace(t)}<i>${esc(t.name)}</i></span>`).join('');
 const cap=p=>`<b>${esc(p.name)}</b><small>${esc(p.rel||'')}</small>${life(p)?`<small class="age">${esc(life(p))}</small>`:''}${p.lives?`<small>${esc(p.lives)}</small>`:''}`;
-function draw(id){const L=layout();document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===mode));document.querySelectorAll('#fams button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===mode));$('#home').hidden=small(L);size=L;pos={};let d='',h='',bg='';
-  for(const n of Object.values(L.N)){pos[n.id]={X:n.X,Y:n.Y+75};
+function zones(L){const out={bg:'',names:''};if(fam())return out;
+  sides().forEach((f,i)=>{const R=L.rows.map(r=>r.filter(n=>n.f===i)),foot=g=>Math.max(...R[g].map(n=>n.Y+S+(n.b?n.b.h:0)));let d='';
+    R.forEach((r,g)=>{if(!r.length)return;const a=Math.min(...r.map(n=>n.X-n.w/2)),b=Math.max(...r.map(n=>n.X+n.w/2)),y=r[0].Y-2,end=g===1||g===3||mode==='near'?foot(g):R[g-1][0].Y;d+=`M${a} ${y}H${b}V${end}H${a}Z`;
+      if(g===1&&(b-a)>=640)out.names+=`<span class="zname z${i}" style="left:${a+18}px;top:${y+92}px">${esc(f.label)}</span>`;
+      if(g>2&&!R[g+1]?.length)out.names+=`<span class="zname up z${i}" style="left:${a}px;top:${y-200}px">${esc(f.label)}</span>`});
+    if(d)out.bg+=`<path class="zone z${i}" d="${d}"/>`});return out}
+function draw(id){const L=layout();document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===mode));document.querySelectorAll('#fams button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===mode));$('#home').hidden=small(L);size=L;pos={};const D={},Z=zones(L);let d='',h='',bg='';
+  for(const n of Object.values(L.N)){d='';const zc=n.f>=0?' z'+n.f:'';pos[n.id]={X:n.X,Y:n.Y+75};
     if(n.ps.length){const q=n.ps,y=q[0].Y+54,x=n.drop??n.X;if(q.length>1)d+=`M${q[0].X} ${y}H${q[1].X}`;else if(n.side)d+=`M${q[0].X} ${y}H${x}`;
       d+=`M${x} ${q.length>1||n.side?y:q[0].Y+S-6}`;d+=n.drop!==undefined?`V${n.Y-22-(n.lane||0)*14}H${n.X}V${n.Y+4}`:`V${n.Y+4}`}
-    h+=`<button class="node ${PEOPLE[n.id].src||''}" data-id="${n.id}" style="left:${n.X}px;top:${n.Y}px">${face(n.id)}${pets(n.id)}${cap(PEOPLE[n.id])}</button>`;
-    if(n.b){const x0=n.X-n.b.w/2,y0=n.Y+S;bg+=`<div class="box" style="left:${x0}px;top:${y0}px;width:${n.b.w}px;height:${n.b.h}px"><h4>${esc(PEOPLE[n.id].name.split(' ')[0])}'s ${n.b.cells.length===1?'sibling':'siblings'+(n.b.cells.some(c=>c.y>60)&&BOX[n.id].some(l=>l.d)?' and their families':'')}</h4></div>`;
+    h+=`<button class="node ${PEOPLE[n.id].src||''}${zc}" data-id="${n.id}" style="left:${n.X}px;top:${n.Y}px">${face(n.id)}${pets(n.id)}${cap(PEOPLE[n.id])}</button>`;
+    if(n.b){const x0=n.X-n.b.w/2,y0=n.Y+S;bg+=`<div class="box${zc&&' z'}" style="left:${x0}px;top:${y0}px;width:${n.b.w}px;height:${n.b.h}px"><h4>${esc(PEOPLE[n.id].name.split(' ')[0])}'s ${n.b.cells.length===1?'sibling':'siblings'+(n.b.cells.some(c=>c.y>60)&&BOX[n.id].some(l=>l.d)?' and their families':'')}</h4></div>`;
       d+=n.b.d.replace(/([MHV])(-?[\d.]+)(?: (-?[\d.]+))?/g,(_,c,u,v)=>c==='M'?`M${+u+x0} ${+v+y0}`:c==='H'?`H${+u+x0}`:`V${+u+y0}`);
-      n.b.cells.forEach(c=>{pos[c.id]={X:x0+c.x,Y:y0+c.y+70};h+=`<button class="node sm ${PEOPLE[c.id].src||''}" data-id="${c.id}" style="left:${x0+c.x}px;top:${y0+c.y}px">${face(c.id)}${pets(c.id)}${cap(PEOPLE[c.id])}</button>`})}}
+      n.b.cells.forEach(c=>{pos[c.id]={X:x0+c.x,Y:y0+c.y+70};h+=`<button class="node sm ${PEOPLE[c.id].src||''}" data-id="${c.id}" style="left:${x0+c.x}px;top:${y0+c.y}px">${face(c.id)}${pets(c.id)}${cap(PEOPLE[c.id])}</button>`})}D[zc]=(D[zc]||'')+d}
+  d='';
   const[a,b]=roots().map(i=>L.N[i]);d+=`M${a.X} ${a.Y+54}H${b.X}`;
   KIDS.forEach(i=>{const k=L.N[i];if(!k)return;const c=(a.X+a.w/2+b.X-b.w/2)/2;d+=`M${c} ${a.Y+54}V${k.Y-22}H${k.X}V${k.Y+4}`});
   $('#title').textContent=fam()?fam().label+' side':HOME.title;$('#meta').textContent=`${Object.keys(pos).length} people, ${L.gens} generations`;
   stage.style.width=L.w+'px';stage.style.height=L.h+'px';
-  stage.innerHTML=bg+`<svg width="${L.w}" height="${L.h}"><path d="${d}" fill="none" stroke="#b3c1ae" stroke-width="2"/></svg>`+h;
+  D['']=(D['']||'')+d;const svg=t=>`<svg width="${L.w}" height="${L.h}" style="overflow:visible">${t}</svg>`;
+  stage.innerHTML=svg(Z.bg)+bg+svg(Object.entries(D).map(([k,v])=>`<path class="wire${k}" d="${v}"/>`).join(''))+Z.names+h;
   for(const k of ['added','online','inferred'])$('#key .'+k).hidden=!stage.querySelector('.node.'+k);$('#key').hidden=!stage.querySelector('.node.added,.node.online,.node.inferred');
   filter();pick(id||fam()?.who||ROOT[0]);home(true)}
 function swap(m,id){mode=m;draw(id);if(id)focus(id,true)}
