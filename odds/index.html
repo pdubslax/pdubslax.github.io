@@ -638,7 +638,7 @@ function renderPlayoffs(po, hist, last, mode, cardHtml, esc){
   // Every other game this week, as full cards with the chart, under the brackets: the 5th and 3rd place games between eliminated playoff teams, and the consolation losers, who
   // play on toward the last-place punishment.
   const others = last.matchups.filter(m => !used.has(m.id));
-  const label = m => { const [a, b] = sideIds(m); return seedOf[a] <= PLAYOFF_SPOTS && seedOf[b] <= PLAYOFF_SPOTS ? (cr === 1 ? '5th place game' : cr === 2 ? '3rd place game' : 'Placement') : 'Last-place side'; };
+  const label = m => { const [a, b] = sideIds(m); return seedOf[a] <= PLAYOFF_SPOTS && seedOf[b] <= PLAYOFF_SPOTS ? (cr === 1 ? '5th place game' : cr === 2 ? '3rd place game' : 'Placement') : 'Last-place side 🚽'; };
   const game = m => `<div class="og"><div class="lb">${label(m)}</div>${cardHtml(m, seedOf)}</div>`;
   const sorted = others.slice().sort((x, y) => Math.min(...sideIds(x).map(i => seedOf[i] || 99)) - Math.min(...sideIds(y).map(i => seedOf[i] || 99)));
   document.getElementById('cons').innerHTML = others.length ? `<div class="hd"><span class="lab">Other games</span></div><div class="games grid">${sorted.map(game).join('')}</div>` : '';
