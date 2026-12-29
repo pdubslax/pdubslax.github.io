@@ -318,6 +318,11 @@ function heal(hist){
     if (m.rightRem == null) m.rightRem = left(m.rightActive);
     if (both && m.leftRem === 0 && m.rightRem === 0 && m.leftScore !== m.rightScore && m.leftScore + m.rightScore > 0) m.leftPct = m.leftScore > m.rightScore ? 100 : 0;
   }
+  // A game the page calls decided shows 100/0 and counts as won in every odds run, whatever Yahoo's live number still says: Yahoo keeps
+  // a wide spread on any player still in a game, so a leader whose only path to losing is going negative can sit at 90%.
+  const S = hist.samples || [];
+  for (const s of [hist.last, hist.preview, S[S.length-1]]) for (const m of (s && s.matchups) || [])
+    if (m.leftScore != null && m.leftScore !== m.rightScore && decidedOf(m)) m.leftPct = m.leftScore > m.rightScore ? 100 : 0;
   return hist;
 }
 // Kickoff times come from Yahoo in the sampler's clock. The sampler now runs on Eastern and marks its files tz "ET". Files without the
@@ -396,9 +401,11 @@ const decidedOf = m => { const lp = m.leftPct; const leftAhead = m.leftScore > m
   // an interception -1, and a defense slides down the points-allowed and yardage tiers all game. A lead inside that allowance stays live
   // (a 0.2 point lead with a receiver still on the field is one fumble from flipping). A skill player gets one lost fumble of allowance:
   // going below -2 takes two lost fumbles with next to no yards, catches or first downs, which is not a real path (Week 13, Kyle up 3.18
-  // over a finished Alex with only Charbonnet left sat at "Live" all Sunday night). Players the roster read missed count as 8 each.
+  // over a finished Alex with only Charbonnet left sat at "Live" all Sunday night). A kicker gets none: this league scores only PATs made
+  // and field goal yards, with nothing off for a miss, so a kicker's points only go up (Week 16, Daniel up 3.71 on a finished Jimmy with
+  // Skattebo and Bates left read "Live" at 98%). Players the roster read missed count as 8 each.
   const risk = (side, rem) => { const un = ((side === 'left' ? m.leftActive : m.rightActive) || []).filter(a => a.state === 'live' || a.state === 'pending');
-    return un.reduce((s,a) => s + (a.pos === 'DEF' ? 15 : a.pos === 'QB' ? 6 : 2), 0) + 8 * Math.max(0, (rem || 0) - un.length); };
+    return un.reduce((s,a) => s + (a.pos === 'DEF' ? 15 : a.pos === 'QB' ? 6 : a.pos === 'K' ? 0 : 2), 0) + 8 * Math.max(0, (rem || 0) - un.length); };
   const safe = (leftAhead && m.rightRem===0 && deficit > risk('left', m.leftRem)) || (rightAhead && m.leftRem===0 && deficit > risk('right', m.rightRem));
   return (m.leftRem===0 && m.rightRem===0) || ((lp===100 || lp===0) && (m.leftRem===0 || m.rightRem===0)) || (lp>=99 && m.rightRem===0) || (lp<=1 && m.leftRem===0) || safe || outOfReach; };
 async function load(){
