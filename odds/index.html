@@ -637,10 +637,11 @@ function renderPlayoffs(po, hist, last, mode, cardHtml, esc){
     D.nodes.forEach(n => N[n.k].m && used.add(N[n.k].m.id));
     document.getElementById(D.el).innerHTML = `<div class="hd"><span class="lab">${D.title}</span>${cups}</div>${D.note ? `<div class="note">${D.note}</div>` : ''}<div class="rounds" style="--cols:${cols}">${rounds}</div>`;
   }
-  // Every other game this week, as full cards with the chart, under the brackets: the 5th and 3rd place games between eliminated playoff teams, and the consolation losers, who
-  // play on toward the last-place punishment.
+  // Every other game this week, as full cards with the chart, under the brackets: the 5th and 3rd place games between eliminated playoff teams, and the consolation
+  // losers. In Week 16 the two first-round consolation losers play for last place (the toilet). In Week 17 the two consolation semifinal losers play for 9th;
+  // last place is already settled by then, so that game gets no toilet.
   const others = last.matchups.filter(m => !used.has(m.id));
-  const label = m => { const [a, b] = sideIds(m); return seedOf[a] <= PLAYOFF_SPOTS && seedOf[b] <= PLAYOFF_SPOTS ? (cr === 1 ? '5th place game' : cr === 2 ? '3rd place game' : 'Placement') : 'Last-place side 🚽'; };
+  const label = m => { const [a, b] = sideIds(m); return seedOf[a] <= PLAYOFF_SPOTS && seedOf[b] <= PLAYOFF_SPOTS ? (cr === 1 ? '5th place game' : cr === 2 ? '3rd place game' : 'Placement') : cr === 1 ? 'Last-place game 🚽' : cr === 2 ? '9th place game' : 'Placement'; };
   const game = m => `<div class="og"><div class="lb">${label(m)}</div>${cardHtml(m, seedOf)}</div>`;
   const sorted = others.slice().sort((x, y) => Math.min(...sideIds(x).map(i => seedOf[i] || 99)) - Math.min(...sideIds(y).map(i => seedOf[i] || 99)));
   document.getElementById('cons').innerHTML = others.length ? `<div class="hd"><span class="lab">Other games</span></div><div class="games grid">${sorted.map(game).join('')}</div>` : '';
