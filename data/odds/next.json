@@ -2,7 +2,7 @@
  "v": 5,
  "week": 17,
  "tz": "ET",
- "ts": "2026-12-29T16:27:03+00:00",
+ "ts": "2026-12-29T16:47:04+00:00",
  "matchups": [
   {
    "id": "3v6",
@@ -11,9 +11,9 @@
    "right": "The Ayatollah",
    "rightRec": "8-6",
    "leftScore": 0.0,
-   "leftProj": 129.35,
+   "leftProj": 129.44,
    "rightScore": 0.0,
-   "rightProj": 132.47,
+   "rightProj": 131.66,
    "bracket": "champ",
    "leftPct": 48,
    "leftRem": 9,
@@ -24,11 +24,11 @@
      "player": "J. Gibbs",
      "pos": "RB",
      "slot": "RB",
-     "rem": 24.88,
+     "rem": 24.86,
      "state": "pending",
      "pts": 0.0,
-     "proj": 24.88,
-     "live": 24.88,
+     "proj": 24.86,
+     "live": 24.86,
      "game": "Sun 4:25 pm @ Chi"
     },
     {
@@ -54,6 +54,17 @@
      "game": "Sun 4:25 pm vs Det"
     },
     {
+     "player": "T. McMillan",
+     "pos": "WR",
+     "slot": "WR",
+     "rem": 13.62,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 13.62,
+     "live": 13.62,
+     "game": "Sun 1:00 pm vs Sea"
+    },
+    {
      "player": "T. McBride",
      "pos": "TE",
      "slot": "TE",
@@ -63,17 +74,6 @@
      "proj": 13.53,
      "live": 13.53,
      "game": "Sun 4:05 pm vs LV"
-    },
-    {
-     "player": "T. McMillan",
-     "pos": "WR",
-     "slot": "WR",
-     "rem": 13.51,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 13.51,
-     "live": 13.51,
-     "game": "Sun 1:00 pm vs Sea"
     },
     {
      "player": "S. Diggs",
@@ -125,11 +125,11 @@
      "player": "F. Mendoza",
      "pos": "QB",
      "slot": "QB",
-     "rem": 24.06,
+     "rem": 24.07,
      "state": "pending",
      "pts": 0.0,
-     "proj": 24.06,
-     "live": 24.06,
+     "proj": 24.07,
+     "live": 24.07,
      "game": "Sun 4:05 pm @ Ari"
     },
     {
@@ -147,66 +147,66 @@
      "player": "G. Pickens",
      "pos": "WR",
      "slot": "WR",
-     "rem": 17.39,
+     "rem": 17.67,
      "state": "pending",
      "pts": 0.0,
-     "proj": 17.39,
-     "live": 17.39,
+     "proj": 17.67,
+     "live": 17.67,
      "game": "Sun 1:00 pm vs NYG"
-    },
-    {
-     "player": "C. Skattebo",
-     "pos": "RB",
-     "slot": "RB",
-     "rem": 12.8,
-     "state": "pending",
-     "pts": 0.0,
-     "proj": 12.8,
-     "live": 12.8,
-     "game": "Sun 1:00 pm @ Dal"
     },
     {
      "player": "D. Smith",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 12.78,
+     "rem": 12.77,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.78,
-     "live": 12.78,
+     "proj": 12.77,
+     "live": 12.77,
      "game": "Sun 4:25 pm @ SF"
     },
     {
      "player": "G. Kittle",
      "pos": "TE",
      "slot": "TE",
-     "rem": 12.29,
+     "rem": 12.28,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.29,
-     "live": 12.29,
+     "proj": 12.28,
+     "live": 12.28,
      "game": "Sun 4:25 pm vs Phi"
+    },
+    {
+     "player": "C. Skattebo",
+     "pos": "RB",
+     "slot": "RB",
+     "rem": 11.8,
+     "state": "pending",
+     "pts": 0.0,
+     "proj": 11.8,
+     "live": 11.8,
+     "game": "Sun 1:00 pm @ Dal"
     },
     {
      "player": "K. Shakir",
      "pos": "WR",
      "slot": "WR",
-     "rem": 11.47,
+     "rem": 11.67,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.47,
-     "live": 11.47,
+     "proj": 11.67,
+     "live": 11.67,
      "game": "Sun 1:00 pm @ Mia"
     },
     {
      "player": "T. Bass",
      "pos": "K",
      "slot": "K",
-     "rem": 11.01,
+     "rem": 10.73,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.01,
-     "live": 11.01,
+     "proj": 10.73,
+     "live": 10.73,
      "game": "Sun 1:00 pm @ Mia"
     },
     {
@@ -229,11 +229,11 @@
    "right": "Alex Michael Pagels",
    "rightRec": "5-9",
    "leftScore": 0.0,
-   "leftProj": 95.16,
+   "leftProj": 95.48,
    "rightScore": 0.0,
-   "rightProj": 118.57,
+   "rightProj": 119.26,
    "bracket": "cons",
-   "leftPct": 30,
+   "leftPct": 29,
    "leftRem": 9,
    "rightRem": 9,
    "shotgun": [],
@@ -242,11 +242,11 @@
      "player": "B. Young",
      "pos": "QB",
      "slot": "QB",
-     "rem": 18.52,
+     "rem": 18.53,
      "state": "pending",
      "pts": 0.0,
-     "proj": 18.52,
-     "live": 18.52,
+     "proj": 18.53,
+     "live": 18.53,
      "game": "Sun 1:00 pm vs Sea"
     },
     {
@@ -275,11 +275,11 @@
      "player": "I. Likely",
      "pos": "TE",
      "slot": "TE",
-     "rem": 12.78,
+     "rem": 12.67,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.78,
-     "live": 12.78,
+     "proj": 12.67,
+     "live": 12.67,
      "game": "Sun 1:00 pm @ Dal"
     },
     {
@@ -297,22 +297,22 @@
      "player": "W. Lutz",
      "pos": "K",
      "slot": "K",
-     "rem": 8.25,
+     "rem": 8.68,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.25,
-     "live": 8.25,
+     "proj": 8.68,
+     "live": 8.68,
      "game": "Sun 8:20 pm @ NE"
     },
     {
      "player": "K. Allen",
      "pos": "WR",
      "slot": "WR",
-     "rem": 7.52,
+     "rem": 7.51,
      "state": "pending",
      "pts": 0.0,
-     "proj": 7.52,
-     "live": 7.52,
+     "proj": 7.51,
+     "live": 7.51,
      "game": "Sun 4:25 pm vs Phi"
     },
     {
@@ -365,11 +365,11 @@
      "player": "M. Nabers",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 14.84,
+     "rem": 14.77,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.84,
-     "live": 14.84,
+     "proj": 14.77,
+     "live": 14.77,
      "game": "Sun 1:00 pm @ Dal"
     },
     {
@@ -387,11 +387,11 @@
      "player": "C. Olave",
      "pos": "WR",
      "slot": "WR",
-     "rem": 13.97,
+     "rem": 13.96,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.97,
-     "live": 13.97,
+     "proj": 13.96,
+     "live": 13.96,
      "game": "Sun 1:00 pm @ Atl"
     },
     {
@@ -409,11 +409,11 @@
      "player": "J. Sanders",
      "pos": "K",
      "slot": "K",
-     "rem": 7.63,
+     "rem": 8.4,
      "state": "pending",
      "pts": 0.0,
-     "proj": 7.63,
-     "live": 7.63,
+     "proj": 8.4,
+     "live": 8.4,
      "game": "Sun 1:00 pm vs Min"
     },
     {
@@ -447,9 +447,9 @@
    "right": "I think we have corum",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 109.03,
+   "leftProj": 108.98,
    "rightScore": 0.0,
-   "rightProj": 122.24,
+   "rightProj": 122.67,
    "bracket": "cons",
    "leftPct": 38,
    "leftRem": 9,
@@ -460,11 +460,11 @@
      "player": "T. Lawrence",
      "pos": "QB",
      "slot": "QB",
-     "rem": 20.98,
+     "rem": 21.0,
      "state": "pending",
      "pts": 0.0,
-     "proj": 20.98,
-     "live": 20.98,
+     "proj": 21.0,
+     "live": 21.0,
      "game": "Sat 4:30 pm vs Was"
     },
     {
@@ -482,11 +482,11 @@
      "player": "B. Tuten",
      "pos": "RB",
      "slot": "RB",
-     "rem": 13.66,
+     "rem": 13.42,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.66,
-     "live": 13.66,
+     "proj": 13.42,
+     "live": 13.42,
      "game": "Sat 4:30 pm vs Was"
     },
     {
@@ -504,11 +504,11 @@
      "player": "C. Douglas",
      "pos": "WR",
      "slot": "WR",
-     "rem": 10.89,
+     "rem": 10.82,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.89,
-     "live": 10.89,
+     "proj": 10.82,
+     "live": 10.82,
      "game": "Sun 1:00 pm vs Buf"
     },
     {
@@ -537,11 +537,11 @@
      "player": "Vikings",
      "pos": "DEF",
      "slot": "DEF",
-     "rem": 9.38,
+     "rem": 9.62,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.38,
-     "live": 9.38,
+     "proj": 9.62,
+     "live": 9.62,
      "game": "Sun 1:00 pm @ NYJ"
     },
     {
@@ -572,22 +572,22 @@
      "player": "J. Cook III",
      "pos": "RB",
      "slot": "RB",
-     "rem": 18.66,
+     "rem": 18.61,
      "state": "pending",
      "pts": 0.0,
-     "proj": 18.66,
-     "live": 18.66,
+     "proj": 18.61,
+     "live": 18.61,
      "game": "Sun 1:00 pm @ Mia"
     },
     {
      "player": "B. Corum",
      "pos": "RB",
      "slot": "RB",
-     "rem": 17.56,
+     "rem": 17.55,
      "state": "pending",
      "pts": 0.0,
-     "proj": 17.56,
-     "live": 17.56,
+     "proj": 17.55,
+     "live": 17.55,
      "game": "Sun 1:00 pm @ TB"
     },
     {
@@ -605,22 +605,22 @@
      "player": "J. Jefferson",
      "pos": "WR",
      "slot": "WR",
-     "rem": 14.42,
+     "rem": 14.38,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.42,
-     "live": 14.42,
+     "proj": 14.38,
+     "live": 14.38,
      "game": "Sun 1:00 pm @ NYJ"
     },
     {
      "player": "J. Williams",
      "pos": "WR",
      "slot": "WR",
-     "rem": 11.81,
+     "rem": 12.32,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.81,
-     "live": 11.81,
+     "proj": 12.32,
+     "live": 12.32,
      "game": "Sun 4:25 pm @ Chi"
     },
     {
@@ -638,11 +638,11 @@
      "player": "D. Kincaid",
      "pos": "TE",
      "slot": "TE",
-     "rem": 8.35,
+     "rem": 8.37,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.35,
-     "live": 8.35,
+     "proj": 8.37,
+     "live": 8.37,
      "game": "Sun 1:00 pm @ Mia"
     },
     {
@@ -665,9 +665,9 @@
    "right": "Matt #2 Stephano",
    "rightRec": "9-5",
    "leftScore": 0.0,
-   "leftProj": 110.85,
+   "leftProj": 110.46,
    "rightScore": 0.0,
-   "rightProj": 124.81,
+   "rightProj": 124.58,
    "bracket": "cons",
    "leftPct": 38,
    "leftRem": 9,
@@ -678,22 +678,22 @@
      "player": "D. Prescott",
      "pos": "QB",
      "slot": "QB",
-     "rem": 24.76,
+     "rem": 24.77,
      "state": "pending",
      "pts": 0.0,
-     "proj": 24.76,
-     "live": 24.76,
+     "proj": 24.77,
+     "live": 24.77,
      "game": "Sun 1:00 pm vs NYG"
     },
     {
      "player": "C. Lamb",
      "pos": "WR",
      "slot": "WR",
-     "rem": 16.53,
+     "rem": 15.84,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.53,
-     "live": 16.53,
+     "proj": 15.84,
+     "live": 15.84,
      "game": "Sun 1:00 pm vs NYG"
     },
     {
@@ -711,11 +711,11 @@
      "player": "R. Odunze",
      "pos": "WR",
      "slot": "WR",
-     "rem": 12.8,
+     "rem": 12.81,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.8,
-     "live": 12.8,
+     "proj": 12.81,
+     "live": 12.81,
      "game": "Sun 4:25 pm vs Det"
     },
     {
@@ -733,33 +733,33 @@
      "player": "E. Wilson",
      "pos": "RB",
      "slot": "RB",
-     "rem": 9.38,
+     "rem": 9.39,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.38,
-     "live": 9.38,
+     "proj": 9.39,
+     "live": 9.39,
      "game": "Sun 1:00 pm @ Car"
     },
     {
      "player": "K. Fairbairn",
      "pos": "K",
      "slot": "K",
-     "rem": 8.53,
+     "rem": 8.83,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.53,
-     "live": 8.53,
+     "proj": 8.83,
+     "live": 8.83,
      "game": "Mon 8:15 pm @ GB"
     },
     {
      "player": "E. Ayomanor",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 7.35,
+     "rem": 7.32,
      "state": "pending",
      "pts": 0.0,
-     "proj": 7.35,
-     "live": 7.35,
+     "proj": 7.32,
+     "live": 7.32,
      "game": "Sun 1:00 pm vs Pit"
     },
     {
@@ -779,44 +779,44 @@
      "player": "J. Allen",
      "pos": "QB",
      "slot": "QB",
-     "rem": 26.77,
+     "rem": 26.86,
      "state": "pending",
      "pts": 0.0,
-     "proj": 26.77,
-     "live": 26.77,
+     "proj": 26.86,
+     "live": 26.86,
      "game": "Sun 1:00 pm @ Mia"
     },
     {
      "player": "C. McCaffrey",
      "pos": "RB",
      "slot": "RB",
-     "rem": 20.96,
+     "rem": 20.97,
      "state": "pending",
      "pts": 0.0,
-     "proj": 20.96,
-     "live": 20.96,
+     "proj": 20.97,
+     "live": 20.97,
      "game": "Sun 4:25 pm vs Phi"
     },
     {
      "player": "B. Bowers",
      "pos": "TE",
      "slot": "TE",
-     "rem": 17.49,
+     "rem": 17.5,
      "state": "pending",
      "pts": 0.0,
-     "proj": 17.49,
-     "live": 17.49,
+     "proj": 17.5,
+     "live": 17.5,
      "game": "Sun 4:05 pm @ Ari"
     },
     {
      "player": "G. Wilson",
      "pos": "WR",
      "slot": "WR",
-     "rem": 11.67,
+     "rem": 11.64,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.67,
-     "live": 11.67,
+     "proj": 11.64,
+     "live": 11.64,
      "game": "Sun 1:00 pm vs Min"
     },
     {
@@ -834,11 +834,11 @@
      "player": "A. Jones Sr.",
      "pos": "RB",
      "slot": "RB",
-     "rem": 10.54,
+     "rem": 10.56,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.54,
-     "live": 10.54,
+     "proj": 10.56,
+     "live": 10.56,
      "game": "Sun 1:00 pm @ NYJ"
     },
     {
@@ -856,11 +856,11 @@
      "player": "T. Tucker",
      "pos": "WR",
      "slot": "WR",
-     "rem": 10.0,
+     "rem": 9.67,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.0,
-     "live": 10.0,
+     "proj": 9.67,
+     "live": 9.67,
      "game": "Sun 4:05 pm @ Ari"
     },
     {
@@ -943,7 +943,7 @@
      "kick": "2027-01-03T16:25:00-05:00",
      "h": "4429795",
      "pts": 0.0,
-     "proj": 24.88
+     "proj": 24.86
     },
     {
      "n": "D. Swift",
@@ -963,7 +963,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4685472",
      "pts": 0.0,
-     "proj": 13.51
+     "proj": 13.62
     },
     {
      "n": "S. Diggs",
@@ -1025,7 +1025,7 @@
      "kick": "2027-01-03T16:05:00-05:00",
      "h": "4837248",
      "pts": 0.0,
-     "proj": 24.06
+     "proj": 24.07
     },
     {
      "n": "C. Skattebo",
@@ -1035,7 +1035,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4696981",
      "pts": 0.0,
-     "proj": 12.8
+     "proj": 11.8
     },
     {
      "n": "B. Robinson",
@@ -1055,7 +1055,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4373678",
      "pts": 0.0,
-     "proj": 11.47
+     "proj": 11.67
     },
     {
      "n": "G. Pickens",
@@ -1065,7 +1065,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4426354",
      "pts": 0.0,
-     "proj": 17.39
+     "proj": 17.67
     },
     {
      "n": "G. Kittle",
@@ -1075,7 +1075,7 @@
      "kick": "2027-01-03T16:25:00-05:00",
      "h": "3040151",
      "pts": 0.0,
-     "proj": 12.29
+     "proj": 12.28
     },
     {
      "n": "D. Smith",
@@ -1085,7 +1085,7 @@
      "kick": "2027-01-03T16:25:00-05:00",
      "h": "4241478",
      "pts": 0.0,
-     "proj": 12.78
+     "proj": 12.77
     },
     {
      "n": "T. Bass",
@@ -1095,7 +1095,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "3917232",
      "pts": 0.0,
-     "proj": 11.01
+     "proj": 10.73
     },
     {
      "n": "Bills",
@@ -1119,7 +1119,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4685720",
      "pts": 0.0,
-     "proj": 18.52
+     "proj": 18.53
     },
     {
      "n": "C. Brown",
@@ -1159,7 +1159,7 @@
      "kick": "2027-01-03T16:25:00-05:00",
      "h": "15818",
      "pts": 0.0,
-     "proj": 7.52
+     "proj": 7.51
     },
     {
      "n": "I. Likely",
@@ -1169,7 +1169,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4361050",
      "pts": 0.0,
-     "proj": 12.78
+     "proj": 12.67
     },
     {
      "n": "B. Robinson Jr.",
@@ -1189,7 +1189,7 @@
      "kick": "2027-01-03T20:20:00-05:00",
      "h": "2985659",
      "pts": 0.0,
-     "proj": 8.25
+     "proj": 8.68
     },
     {
      "n": "Ravens",
@@ -1241,7 +1241,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4361370",
      "pts": 0.0,
-     "proj": 13.97
+     "proj": 13.96
     },
     {
      "n": "T. Higgins",
@@ -1271,7 +1271,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4595348",
      "pts": 0.0,
-     "proj": 14.84
+     "proj": 14.77
     },
     {
      "n": "J. Sanders",
@@ -1281,7 +1281,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "3124679",
      "pts": 0.0,
-     "proj": 7.63
+     "proj": 8.4
     },
     {
      "n": "Buccaneers",
@@ -1305,7 +1305,7 @@
      "kick": "2027-01-02T16:30:00-05:00",
      "h": "4360310",
      "pts": 0.0,
-     "proj": 20.98
+     "proj": 21.0
     },
     {
      "n": "J. Taylor",
@@ -1325,7 +1325,7 @@
      "kick": "2027-01-02T16:30:00-05:00",
      "h": "4882093",
      "pts": 0.0,
-     "proj": 13.66
+     "proj": 13.42
     },
     {
      "n": "L. Burden III",
@@ -1345,7 +1345,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4869645",
      "pts": 0.0,
-     "proj": 10.89
+     "proj": 10.82
     },
     {
      "n": "H. Henry",
@@ -1385,7 +1385,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "d/min",
      "pts": 0.0,
-     "proj": 9.38
+     "proj": 9.62
     }
    ],
    "R": [
@@ -1407,7 +1407,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4379399",
      "pts": 0.0,
-     "proj": 18.66
+     "proj": 18.61
     },
     {
      "n": "B. Corum",
@@ -1417,7 +1417,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4429096",
      "pts": 0.0,
-     "proj": 17.56
+     "proj": 17.55
     },
     {
      "n": "J. Jefferson",
@@ -1427,7 +1427,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4262921",
      "pts": 0.0,
-     "proj": 14.42
+     "proj": 14.38
     },
     {
      "n": "J. Williams",
@@ -1437,7 +1437,7 @@
      "kick": "2027-01-03T16:25:00-05:00",
      "h": "4426388",
      "pts": 0.0,
-     "proj": 11.81
+     "proj": 12.32
     },
     {
      "n": "D. Kincaid",
@@ -1447,7 +1447,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4385690",
      "pts": 0.0,
-     "proj": 8.35
+     "proj": 8.37
     },
     {
      "n": "R. Stevenson",
@@ -1491,7 +1491,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "2577417",
      "pts": 0.0,
-     "proj": 24.76
+     "proj": 24.77
     },
     {
      "n": "J. Warren",
@@ -1511,7 +1511,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4887558",
      "pts": 0.0,
-     "proj": 9.38
+     "proj": 9.39
     },
     {
      "n": "C. Lamb",
@@ -1521,7 +1521,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4241389",
      "pts": 0.0,
-     "proj": 16.53
+     "proj": 15.84
     },
     {
      "n": "R. Odunze",
@@ -1531,7 +1531,7 @@
      "kick": "2027-01-03T16:25:00-05:00",
      "h": "4431299",
      "pts": 0.0,
-     "proj": 12.8
+     "proj": 12.81
     },
     {
      "n": "T. Kelce",
@@ -1551,7 +1551,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4883647",
      "pts": 0.0,
-     "proj": 7.35
+     "proj": 7.32
     },
     {
      "n": "K. Fairbairn",
@@ -1561,7 +1561,7 @@
      "kick": "2027-01-04T20:15:00-05:00",
      "h": "2971573",
      "pts": 0.0,
-     "proj": 8.53
+     "proj": 8.83
     },
     {
      "n": "Saints",
@@ -1583,7 +1583,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "3918298",
      "pts": 0.0,
-     "proj": 26.77
+     "proj": 26.86
     },
     {
      "n": "C. McCaffrey",
@@ -1593,7 +1593,7 @@
      "kick": "2027-01-03T16:25:00-05:00",
      "h": "3117251",
      "pts": 0.0,
-     "proj": 20.96
+     "proj": 20.97
     },
     {
      "n": "A. Jones Sr.",
@@ -1603,7 +1603,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "3042519",
      "pts": 0.0,
-     "proj": 10.54
+     "proj": 10.56
     },
     {
      "n": "G. Wilson",
@@ -1613,7 +1613,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4569618",
      "pts": 0.0,
-     "proj": 11.67
+     "proj": 11.64
     },
     {
      "n": "T. Tucker",
@@ -1623,7 +1623,7 @@
      "kick": "2027-01-03T16:05:00-05:00",
      "h": "4428718",
      "pts": 0.0,
-     "proj": 10.0
+     "proj": 9.67
     },
     {
      "n": "B. Bowers",
@@ -1633,7 +1633,7 @@
      "kick": "2027-01-03T16:05:00-05:00",
      "h": "4432665",
      "pts": 0.0,
-     "proj": 17.49
+     "proj": 17.5
     },
     {
      "n": "DK Metcalf",
