@@ -318,11 +318,6 @@ function heal(hist){
     if (m.rightRem == null) m.rightRem = left(m.rightActive);
     if (both && m.leftRem === 0 && m.rightRem === 0 && m.leftScore !== m.rightScore && m.leftScore + m.rightScore > 0) m.leftPct = m.leftScore > m.rightScore ? 100 : 0;
   }
-  // A game the page calls decided shows 100/0 and counts as won in every odds run, whatever Yahoo's live number still says: Yahoo keeps
-  // a wide spread on any player still in a game, so a leader whose only path to losing is going negative can sit at 90%.
-  const S = hist.samples || [];
-  for (const s of [hist.last, hist.preview, S[S.length-1]]) for (const m of (s && s.matchups) || [])
-    if (m.leftScore != null && m.leftScore !== m.rightScore && decidedOf(m)) m.leftPct = m.leftScore > m.rightScore ? 100 : 0;
   return hist;
 }
 // Kickoff times come from Yahoo in the sampler's clock. The sampler now runs on Eastern and marks its files tz "ET". Files without the
