@@ -2,7 +2,7 @@
  "v": 5,
  "week": 17,
  "tz": "ET",
- "ts": "2026-12-29T13:06:02+00:00",
+ "ts": "2026-12-29T13:26:03+00:00",
  "matchups": [
   {
    "id": "3v6",
@@ -109,7 +109,7 @@
      "game": "Sun 1:00 pm vs Pit"
     },
     {
-     "player": "Panthers",
+     "player": "Carolina",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 5.77,
@@ -210,7 +210,7 @@
      "game": "Sun 4:25 pm @ Chi"
     },
     {
-     "player": "Jets",
+     "player": "N. York",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.83,
@@ -763,7 +763,7 @@
      "game": "Sun 1:00 pm vs Pit"
     },
     {
-     "player": "Saints",
+     "player": "N. Orleans",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.77,
@@ -864,7 +864,7 @@
      "game": "Sun 4:05 pm @ Ari"
     },
     {
-     "player": "Bears",
+     "player": "Chicago",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 6.17,
@@ -1006,7 +1006,7 @@
      "proj": 9.44
     },
     {
-     "n": "Panthers",
+     "n": "Carolina",
      "pos": "DEF",
      "t": "CAR",
      "st": "pending",
@@ -1098,7 +1098,7 @@
      "proj": 8.62
     },
     {
-     "n": "Jets",
+     "n": "N. York",
      "pos": "DEF",
      "t": "NYJ",
      "st": "pending",
@@ -1564,7 +1564,7 @@
      "proj": 8.55
     },
     {
-     "n": "Saints",
+     "n": "N. Orleans",
      "pos": "DEF",
      "t": "NO",
      "st": "pending",
@@ -1656,7 +1656,7 @@
      "proj": 10.21
     },
     {
-     "n": "Bears",
+     "n": "Chicago",
      "pos": "DEF",
      "t": "CHI",
      "st": "pending",
