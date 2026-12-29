@@ -2,7 +2,7 @@
  "v": 5,
  "week": 17,
  "tz": "ET",
- "ts": "2026-12-29T12:46:03+00:00",
+ "ts": "2026-12-29T13:06:02+00:00",
  "matchups": [
   {
    "id": "3v6",
@@ -229,9 +229,9 @@
    "right": "Alex Michael Pagels",
    "rightRec": "5-9",
    "leftScore": 0.0,
-   "leftProj": 95.35,
+   "leftProj": 95.38,
    "rightScore": 0.0,
-   "rightProj": 118.88,
+   "rightProj": 118.91,
    "bracket": "cons",
    "leftPct": 30,
    "leftRem": 9,
@@ -319,11 +319,11 @@
      "player": "B. Robinson Jr.",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 5.37,
+     "rem": 5.4,
      "state": "pending",
      "pts": 0.0,
-     "proj": 5.37,
-     "live": 5.37,
+     "proj": 5.4,
+     "live": 5.4,
      "game": "Sun 1:00 pm vs NO"
     },
     {
@@ -387,11 +387,11 @@
      "player": "C. Olave",
      "pos": "WR",
      "slot": "WR",
-     "rem": 14.22,
+     "rem": 14.25,
      "state": "pending",
      "pts": 0.0,
-     "proj": 14.22,
-     "live": 14.22,
+     "proj": 14.25,
+     "live": 14.25,
      "game": "Sun 1:00 pm @ Atl"
     },
     {
@@ -1179,7 +1179,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4241474",
      "pts": 0.0,
-     "proj": 5.37
+     "proj": 5.4
     },
     {
      "n": "W. Lutz",
@@ -1241,7 +1241,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4361370",
      "pts": 0.0,
-     "proj": 14.22
+     "proj": 14.25
     },
     {
      "n": "T. Higgins",
