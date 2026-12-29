@@ -2,7 +2,7 @@
  "v": 5,
  "week": 17,
  "tz": "ET",
- "ts": "2026-12-29T19:07:03+00:00",
+ "ts": "2026-12-29T19:27:03+00:00",
  "matchups": [
   {
    "id": "3v6",
@@ -11,7 +11,7 @@
    "right": "The Ayatollah",
    "rightRec": "8-6",
    "leftScore": 0.0,
-   "leftProj": 130.85,
+   "leftProj": 130.9,
    "rightScore": 0.0,
    "rightProj": 131.64,
    "bracket": "champ",
@@ -46,11 +46,11 @@
      "player": "D. Swift",
      "pos": "RB",
      "slot": "RB",
-     "rem": 16.57,
+     "rem": 16.62,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.57,
-     "live": 16.57,
+     "proj": 16.62,
+     "live": 16.62,
      "game": "Sun 4:25 pm vs Det"
     },
     {
@@ -953,7 +953,7 @@
      "kick": "2027-01-03T16:25:00-05:00",
      "h": "4259545",
      "pts": 0.0,
-     "proj": 16.57
+     "proj": 16.62
     },
     {
      "n": "T. McMillan",
