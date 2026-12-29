@@ -2,7 +2,7 @@
  "v": 5,
  "week": 17,
  "tz": "ET",
- "ts": "2026-12-29T20:28:03+00:00",
+ "ts": "2026-12-29T20:48:02+00:00",
  "matchups": [
   {
    "id": "3v6",
@@ -169,22 +169,22 @@
      "player": "G. Kittle",
      "pos": "TE",
      "slot": "TE",
-     "rem": 12.56,
+     "rem": 12.55,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.56,
-     "live": 12.56,
+     "proj": 12.55,
+     "live": 12.55,
      "game": "Sun 4:25 pm vs Phi"
     },
     {
      "player": "K. Shakir",
      "pos": "WR",
      "slot": "WR",
-     "rem": 11.94,
+     "rem": 11.95,
      "state": "pending",
      "pts": 0.0,
-     "proj": 11.94,
-     "live": 11.94,
+     "proj": 11.95,
+     "live": 11.95,
      "game": "Sun 1:00 pm @ Mia"
     },
     {
@@ -449,7 +449,7 @@
    "leftScore": 0.0,
    "leftProj": 111.2,
    "rightScore": 0.0,
-   "rightProj": 124.07,
+   "rightProj": 124.06,
    "bracket": "cons",
    "leftPct": 39,
    "leftRem": 9,
@@ -572,11 +572,11 @@
      "player": "J. Cook III",
      "pos": "RB",
      "slot": "RB",
-     "rem": 18.74,
+     "rem": 18.73,
      "state": "pending",
      "pts": 0.0,
-     "proj": 18.74,
-     "live": 18.74,
+     "proj": 18.73,
+     "live": 18.73,
      "game": "Sun 1:00 pm @ Mia"
     },
     {
@@ -667,7 +667,7 @@
    "leftScore": 0.0,
    "leftProj": 111.05,
    "rightScore": 0.0,
-   "rightProj": 125.29,
+   "rightProj": 125.3,
    "bracket": "cons",
    "leftPct": 38,
    "leftRem": 9,
@@ -790,11 +790,11 @@
      "player": "C. McCaffrey",
      "pos": "RB",
      "slot": "RB",
-     "rem": 21.76,
+     "rem": 21.77,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.76,
-     "live": 21.76,
+     "proj": 21.77,
+     "live": 21.77,
      "game": "Sun 4:25 pm vs Phi"
     },
     {
@@ -1055,7 +1055,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4373678",
      "pts": 0.0,
-     "proj": 11.94
+     "proj": 11.95
     },
     {
      "n": "G. Pickens",
@@ -1075,7 +1075,7 @@
      "kick": "2027-01-03T16:25:00-05:00",
      "h": "3040151",
      "pts": 0.0,
-     "proj": 12.56
+     "proj": 12.55
     },
     {
      "n": "D. Smith",
@@ -1407,7 +1407,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4379399",
      "pts": 0.0,
-     "proj": 18.74
+     "proj": 18.73
     },
     {
      "n": "B. Corum",
@@ -1593,7 +1593,7 @@
      "kick": "2027-01-03T16:25:00-05:00",
      "h": "3117251",
      "pts": 0.0,
-     "proj": 21.76
+     "proj": 21.77
     },
     {
      "n": "A. Jones Sr.",
