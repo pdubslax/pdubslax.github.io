@@ -2,7 +2,7 @@
  "v": 5,
  "week": 17,
  "tz": "ET",
- "ts": "2026-12-29T23:28:01+00:00",
+ "ts": "2026-12-29T23:48:02+00:00",
  "matchups": [
   {
    "id": "3v6",
@@ -665,9 +665,9 @@
    "right": "Matt #2 Stephano",
    "rightRec": "9-5",
    "leftScore": 0.0,
-   "leftProj": 111.26,
+   "leftProj": 111.27,
    "rightScore": 0.0,
-   "rightProj": 125.45,
+   "rightProj": 125.47,
    "bracket": "cons",
    "leftPct": 38,
    "leftRem": 9,
@@ -700,11 +700,11 @@
      "player": "J. Warren",
      "pos": "RB",
      "slot": "RB",
-     "rem": 13.41,
+     "rem": 13.44,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.41,
-     "live": 13.41,
+     "proj": 13.44,
+     "live": 13.44,
      "game": "Sun 1:00 pm @ Ten"
     },
     {
@@ -755,11 +755,11 @@
      "player": "E. Ayomanor",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 7.02,
+     "rem": 7.0,
      "state": "pending",
      "pts": 0.0,
-     "proj": 7.02,
-     "live": 7.02,
+     "proj": 7.0,
+     "live": 7.0,
      "game": "Sun 1:00 pm vs Pit"
     },
     {
@@ -845,11 +845,11 @@
      "player": "DK Metcalf",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 9.72,
+     "rem": 9.74,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.72,
-     "live": 9.72,
+     "proj": 9.74,
+     "live": 9.74,
      "game": "Sun 1:00 pm @ Ten"
     },
     {
@@ -1501,7 +1501,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4569987",
      "pts": 0.0,
-     "proj": 13.41
+     "proj": 13.44
     },
     {
      "n": "E. Wilson",
@@ -1551,7 +1551,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4883647",
      "pts": 0.0,
-     "proj": 7.02
+     "proj": 7.0
     },
     {
      "n": "K. Fairbairn",
@@ -1643,7 +1643,7 @@
      "kick": "2027-01-03T13:00:00-05:00",
      "h": "4047650",
      "pts": 0.0,
-     "proj": 9.72
+     "proj": 9.74
     },
     {
      "n": "E. Pineiro",
