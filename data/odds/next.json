@@ -2,7 +2,7 @@
  "v": 5,
  "week": 17,
  "tz": "ET",
- "ts": "2026-12-30T03:09:01+00:00",
+ "ts": "2026-12-30T03:29:00+00:00",
  "matchups": [
   {
    "id": "3v6",
@@ -534,7 +534,7 @@
      "game": "Sun 4:05 pm @ Ari"
     },
     {
-     "player": "Vikings",
+     "player": "Minnesota",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 10.13,
@@ -646,7 +646,7 @@
      "game": "Sun 1:00 pm @ Mia"
     },
     {
-     "player": "Chargers",
+     "player": "L. Angeles",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 4.51,
@@ -1378,7 +1378,7 @@
      "proj": 10.21
     },
     {
-     "n": "Vikings",
+     "n": "Minnesota",
      "pos": "DEF",
      "t": "MIN",
      "st": "pending",
@@ -1470,7 +1470,7 @@
      "proj": 10.58
     },
     {
-     "n": "Chargers",
+     "n": "L. Angeles",
      "pos": "DEF",
      "t": "LAC",
      "st": "pending",
