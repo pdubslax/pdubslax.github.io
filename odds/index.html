@@ -260,8 +260,10 @@ a.mini{color:inherit;text-decoration:none;transition:border-color .15s ease} a.m
 .stakes{display:grid;gap:10px;min-width:0}
 .stakes:empty{display:none}
 .stakes .hd{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:6px}
-.pzs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 28px}
-.pz{--c:var(--ink);display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;min-width:0;align-content:start}
+.pzs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 32px}
+.pz::before{content:'';position:absolute;left:-16px;top:0;bottom:0;border-left:1px solid var(--line)}  /* hairline between cards, in the middle of the gap */
+.pz:first-child::before{display:none}
+.pz{--c:var(--ink);position:relative;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;min-width:0;align-content:start}
 .pz.gold{--c:var(--gold)} .pz.win{--c:var(--win)} .pz.lock{--c:var(--lock)}
 .pz .pt{display:flex;align-items:flex-end;gap:8px;border-bottom:1px solid var(--line);padding-bottom:6px;min-width:0}
 .pz .ord{font-weight:700;font-size:34px;line-height:1;letter-spacing:-.05em;color:var(--c)}
@@ -288,9 +290,9 @@ a.mini{color:inherit;text-decoration:none;transition:border-color .15s ease} a.m
 .pz.lock .pr b{color:var(--c);letter-spacing:.08em}
 .pz .none{font-size:12.5px;color:var(--muted)}
 .pz .ft{font-size:11px;color:var(--muted);line-height:1.35}
-@media (max-width:1000px){.pzs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:680px){.pzs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px} .pz:first-child{grid-column:1/-1}}
-@media (max-width:380px){.pzs{grid-template-columns:1fr}}
+@media (max-width:1000px){.pzs{grid-template-columns:repeat(3,minmax(0,1fr))} .pz:nth-child(3n+1)::before{display:none}}  /* no rule at the start of a row */
+@media (max-width:680px){.pzs{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px} .pz:first-child{grid-column:1/-1} .pz::before{left:-12px} .pz:nth-child(2n)::before{display:none}}
+@media (max-width:380px){.pzs{grid-template-columns:1fr} .pz::before{display:none!important}}
 
 /* First paint only: the rule draws, the masthead rises, the cards fade up and each chart line draws itself, then its latest point lands.
    Later refreshes swap the data in place with no motion. */
