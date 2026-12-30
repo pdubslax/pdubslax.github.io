@@ -2,7 +2,7 @@
  "v": 5,
  "week": 17,
  "tz": "ET",
- "ts": "2026-12-30T02:29:01+00:00",
+ "ts": "2026-12-30T02:49:00+00:00",
  "matchups": [
   {
    "id": "3v6",
@@ -365,11 +365,11 @@
      "player": "J. Jacobs",
      "pos": "RB",
      "slot": "RB",
-     "rem": 16.28,
+     "rem": 16.29,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.28,
-     "live": 16.28,
+     "proj": 16.29,
+     "live": 16.29,
      "game": "Mon 8:15 pm vs Hou"
     },
     {
@@ -398,11 +398,11 @@
      "player": "J. Coleman",
      "pos": "RB",
      "slot": "RB",
-     "rem": 12.29,
+     "rem": 12.28,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.29,
-     "live": 12.29,
+     "proj": 12.28,
+     "live": 12.28,
      "game": "Sun 8:20 pm @ NE"
     },
     {
@@ -449,7 +449,7 @@
    "leftScore": 0.0,
    "leftProj": 111.64,
    "rightScore": 0.0,
-   "rightProj": 125.04,
+   "rightProj": 125.03,
    "bracket": "cons",
    "leftPct": 39,
    "leftRem": 9,
@@ -594,11 +594,11 @@
      "player": "R. Stevenson",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 16.18,
+     "rem": 16.17,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.18,
-     "live": 16.18,
+     "proj": 16.17,
+     "live": 16.17,
      "game": "Sun 8:20 pm vs Den"
     },
     {
@@ -1221,7 +1221,7 @@
      "kick": "2027-01-03T20:20:00-05:00",
      "h": "4702555",
      "pts": 0.0,
-     "proj": 12.29
+     "proj": 12.28
     },
     {
      "n": "J. Jacobs",
@@ -1231,7 +1231,7 @@
      "kick": "2027-01-04T20:15:00-05:00",
      "h": "4047365",
      "pts": 0.0,
-     "proj": 16.28
+     "proj": 16.29
     },
     {
      "n": "C. Olave",
@@ -1457,7 +1457,7 @@
      "kick": "2027-01-03T20:20:00-05:00",
      "h": "4569173",
      "pts": 0.0,
-     "proj": 16.18
+     "proj": 16.17
     },
     {
      "n": "E. McPherson",
