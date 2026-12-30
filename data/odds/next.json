@@ -2,7 +2,7 @@
  "v": 5,
  "week": 17,
  "tz": "ET",
- "ts": "2026-12-30T04:28:59+00:00",
+ "ts": "2026-12-30T04:49:00+00:00",
  "matchups": [
   {
    "id": "3v6",
@@ -13,7 +13,7 @@
    "leftScore": 0.0,
    "leftProj": 131.28,
    "rightScore": 0.0,
-   "rightProj": 130.04,
+   "rightProj": 130.03,
    "bracket": "champ",
    "leftPct": 51,
    "leftRem": 9,
@@ -158,11 +158,11 @@
      "player": "D. Smith",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 12.9,
+     "rem": 12.89,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.9,
-     "live": 12.9,
+     "proj": 12.89,
+     "live": 12.89,
      "game": "Sun 4:25 pm @ SF"
     },
     {
@@ -229,7 +229,7 @@
    "right": "Alex Michael Pagels",
    "rightRec": "5-9",
    "leftScore": 0.0,
-   "leftProj": 99.52,
+   "leftProj": 99.53,
    "rightScore": 0.0,
    "rightProj": 123.91,
    "bracket": "cons",
@@ -253,11 +253,11 @@
      "player": "C. Watson",
      "pos": "WR",
      "slot": "WR",
-     "rem": 15.13,
+     "rem": 15.14,
      "state": "pending",
      "pts": 0.0,
-     "proj": 15.13,
-     "live": 15.13,
+     "proj": 15.14,
+     "live": 15.14,
      "game": "Mon 8:15 pm vs Hou"
     },
     {
@@ -365,11 +365,11 @@
      "player": "J. Jacobs",
      "pos": "RB",
      "slot": "RB",
-     "rem": 16.29,
+     "rem": 16.28,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.29,
-     "live": 16.29,
+     "proj": 16.28,
+     "live": 16.28,
      "game": "Mon 8:15 pm vs Hou"
     },
     {
@@ -398,11 +398,11 @@
      "player": "J. Coleman",
      "pos": "RB",
      "slot": "RB",
-     "rem": 12.28,
+     "rem": 12.29,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.28,
-     "live": 12.28,
+     "proj": 12.29,
+     "live": 12.29,
      "game": "Sun 8:20 pm @ NE"
     },
     {
@@ -449,7 +449,7 @@
    "leftScore": 0.0,
    "leftProj": 111.64,
    "rightScore": 0.0,
-   "rightProj": 125.02,
+   "rightProj": 125.04,
    "bracket": "cons",
    "leftPct": 39,
    "leftRem": 9,
@@ -561,11 +561,11 @@
      "player": "J. Love",
      "pos": "QB",
      "slot": "QB",
-     "rem": 20.95,
+     "rem": 20.96,
      "state": "pending",
      "pts": 0.0,
-     "proj": 20.95,
-     "live": 20.95,
+     "proj": 20.96,
+     "live": 20.96,
      "game": "Mon 8:15 pm vs Hou"
     },
     {
@@ -594,11 +594,11 @@
      "player": "R. Stevenson",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 16.17,
+     "rem": 16.18,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.17,
-     "live": 16.17,
+     "proj": 16.18,
+     "live": 16.18,
      "game": "Sun 8:20 pm vs Den"
     },
     {
@@ -1085,7 +1085,7 @@
      "kick": "2027-01-03T16:25:00-05:00",
      "h": "4241478",
      "pts": 0.0,
-     "proj": 12.9
+     "proj": 12.89
     },
     {
      "n": "T. Bass",
@@ -1149,7 +1149,7 @@
      "kick": "2027-01-04T20:15:00-05:00",
      "h": "4248528",
      "pts": 0.0,
-     "proj": 15.13
+     "proj": 15.14
     },
     {
      "n": "K. Allen",
@@ -1221,7 +1221,7 @@
      "kick": "2027-01-03T20:20:00-05:00",
      "h": "4702555",
      "pts": 0.0,
-     "proj": 12.28
+     "proj": 12.29
     },
     {
      "n": "J. Jacobs",
@@ -1231,7 +1231,7 @@
      "kick": "2027-01-04T20:15:00-05:00",
      "h": "4047365",
      "pts": 0.0,
-     "proj": 16.29
+     "proj": 16.28
     },
     {
      "n": "C. Olave",
@@ -1397,7 +1397,7 @@
      "kick": "2027-01-04T20:15:00-05:00",
      "h": "4036378",
      "pts": 0.0,
-     "proj": 20.95
+     "proj": 20.96
     },
     {
      "n": "J. Cook III",
@@ -1457,7 +1457,7 @@
      "kick": "2027-01-03T20:20:00-05:00",
      "h": "4569173",
      "pts": 0.0,
-     "proj": 16.17
+     "proj": 16.18
     },
     {
      "n": "E. McPherson",
