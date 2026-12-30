@@ -704,7 +704,7 @@ const STAKES = [
   {ord: '2nd', title: 'Runner-up', rw: '', prize: '$120', plus: '', el: 'bracket', k: 'F', side: 'lose', cls: ''},
   {ord: '3rd', title: 'Third place', rw: '', prize: '$60', plus: '', el: 'bracket', k: 'P3', side: 'win', cls: ''},
   {ord: '7th', title: "Losers' bracket", rw: 'Winner', prize: '$60', plus: '(less trophy shipping)', el: 'cbracket', k: 'cF', side: 'win', cls: 'win'},
-  {ord: '12th', title: 'Last place', rw: 'Punishment 🚽', prize: 'PUNISHED 🚽', plus: '', el: 'cbracket', k: 'LP', side: 'lose', cls: 'lock'}];
+  {ord: '12th', title: 'Last place', rw: '', prize: 'PUNISHED 🚽', plus: '', el: 'cbracket', k: 'LP', side: 'lose', cls: 'lock'}];
 const FACES = new Set([3, 5, 6, 7, 9, 10, 12]);  // team ids with a photo at /odds/faces/<id>.jpg
 const face = id => FACES.has(+id) ? `<img class="fc" src="/odds/faces/${+id}.jpg" alt="" loading="lazy">` : '';
 function renderStakes(R, pc, nm, esc, week){
