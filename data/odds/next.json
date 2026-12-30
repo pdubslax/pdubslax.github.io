@@ -2,7 +2,7 @@
  "v": 5,
  "week": 17,
  "tz": "ET",
- "ts": "2026-12-30T04:09:01+00:00",
+ "ts": "2026-12-30T04:28:59+00:00",
  "matchups": [
   {
    "id": "3v6",
@@ -109,7 +109,7 @@
      "game": "Sun 1:00 pm @ NYJ"
     },
     {
-     "player": "G. Bay",
+     "player": "Packers",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 7.98,
@@ -210,7 +210,7 @@
      "game": "Sun 1:00 pm @ Mia"
     },
     {
-     "player": "Buffalo",
+     "player": "Bills",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 10.59,
@@ -534,7 +534,7 @@
      "game": "Sun 4:05 pm @ Ari"
     },
     {
-     "player": "Minnesota",
+     "player": "Vikings",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 10.13,
@@ -646,7 +646,7 @@
      "game": "Sun 1:00 pm @ Mia"
     },
     {
-     "player": "L. Angeles",
+     "player": "Chargers",
      "pos": "DEF",
      "slot": "DEF",
      "rem": 4.51,
@@ -1006,7 +1006,7 @@
      "proj": 9.44
     },
     {
-     "n": "G. Bay",
+     "n": "Packers",
      "pos": "DEF",
      "t": "GB",
      "st": "pending",
@@ -1098,7 +1098,7 @@
      "proj": 10.73
     },
     {
-     "n": "Buffalo",
+     "n": "Bills",
      "pos": "DEF",
      "t": "BUF",
      "st": "pending",
@@ -1378,7 +1378,7 @@
      "proj": 10.21
     },
     {
-     "n": "Minnesota",
+     "n": "Vikings",
      "pos": "DEF",
      "t": "MIN",
      "st": "pending",
@@ -1470,7 +1470,7 @@
      "proj": 10.58
     },
     {
-     "n": "L. Angeles",
+     "n": "Chargers",
      "pos": "DEF",
      "t": "LAC",
      "st": "pending",
