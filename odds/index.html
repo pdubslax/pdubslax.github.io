@@ -694,11 +694,11 @@ function renderPlayoffs(po, hist, last, mode, cardHtml, esc){
 // how likely, from the same bracket runs as the odds beside the brackets. A finish whose deciding game is over shows its team as locked,
 // with the score that settled it.
 const STAKES = [
-  {ord: '1st', title: 'Champion', rw: 'Koch Cup', el: 'bracket', k: 'F', side: 'win', cls: 'gold', game: 'Koch Cup final'},
-  {ord: '2nd', title: 'Runner-up', rw: 'Cup final loser', el: 'bracket', k: 'F', side: 'lose', cls: '', game: 'Koch Cup final'},
-  {ord: '3rd', title: 'Third place', rw: 'Semifinal losers', el: 'bracket', k: 'P3', side: 'win', cls: '', game: '3rd place game'},
-  {ord: '7th', title: "Losers' bracket", rw: 'Winner · buy-in back', el: 'cbracket', k: 'cF', side: 'win', cls: 'win', game: 'Consolation final'},
-  {ord: '12th', title: 'Last place', rw: 'Punishment 🚽', el: 'cbracket', k: 'LP', side: 'lose', cls: 'lock', game: 'Last-place game'}];
+  {ord: '1st', title: 'Champion', rw: 'Koch Cup', el: 'bracket', k: 'F', side: 'win', cls: 'gold'},
+  {ord: '2nd', title: 'Runner-up', rw: 'Cup final loser', el: 'bracket', k: 'F', side: 'lose', cls: ''},
+  {ord: '3rd', title: 'Third place', rw: 'Semifinal losers', el: 'bracket', k: 'P3', side: 'win', cls: ''},
+  {ord: '7th', title: "Losers' bracket", rw: 'Buy-in back', el: 'cbracket', k: 'cF', side: 'win', cls: 'win'},
+  {ord: '12th', title: 'Last place', rw: 'Punishment 🚽', el: 'cbracket', k: 'LP', side: 'lose', cls: 'lock'}];
 function renderStakes(R, pc, nm, esc, week){
   const el = document.getElementById('stakes');
   const cols = STAKES.map(z => {
@@ -706,19 +706,18 @@ function renderStakes(R, pc, nm, esc, week){
     const n = r.N[z.k], done = n.state === 'final', who = done ? (z.side === 'win' ? n.winner : n.loser) : null;
     const odds = done ? {[who]: 100} : r.reach ? (z.side === 'win' ? r.reach[z.k] : r.reach.lost[z.k]) || {} : {};
     const list = Object.entries(odds).map(([id, v]) => ({id: +id, v})).filter(x => x.v > 0).sort((x, y) => y.v - x.v);
-    const vs = n.a != null && n.b != null ? `${esc(nm(n.a))} v ${esc(nm(n.b))}` : '';
     let body, foot;
     if (done) {
       const [ws, ls] = n.winner === n.a ? n.scores : [n.scores[1], n.scores[0]];
-      body = `<div class="lock"><span class="big">${esc(nm(who))}</span><span class="chip">Locked</span></div>`;
+      body = `<div class="lock"><span class="big">${esc(nm(who))}</span></div>`;
       foot = `${esc(nm(n.winner))} ${ws.toFixed(2)}, ${esc(nm(n.loser))} ${ls.toFixed(2)} · Week ${n.wk}`;
     } else {
       const top = list[0] ? list[0].v : 0;
       body = list.length ? `<ul>${list.map((x, i) => `<li${i ? '' : ' class="ld"'}><span class="who">${esc(nm(x.id))}</span><span class="pct">${pc(x.v)}<small>%</small></span><span class="bar"><i style="width:${(x.v / Math.max(top, 1) * 100).toFixed(1)}%"></i></span></li>`).join('')}</ul>`
         : `<div class="none">Odds load with the outlook file.</div>`;
-      foot = `${z.game}${vs ? ': ' + vs : ''} · Week ${n.wk}`;
+      foot = '';
     }
-    return `<div class="pz ${z.cls}${done ? ' done' : ''}"><div class="pt"><span class="ord">${z.ord}</span><span class="rw"><b>${esc(z.title)}</b><em>${esc(z.rw)}</em></span></div>${body}<div class="ft">${foot}</div></div>`;
+    return `<div class="pz ${z.cls}${done ? ' done' : ''}"><div class="pt"><span class="ord">${z.ord}</span><span class="rw"><b>${esc(z.title)}</b><em>${esc(z.rw)}</em></span></div>${body}${foot ? `<div class="ft">${foot}</div>` : ''}</div>`;
   }).join('');
   el.innerHTML = `<div class="hd"><span class="lab">On the line</span><span class="note">Finishes with a reward or a punishment, and who can still land them</span></div><div class="pzs">${cols}</div>`;
 }
