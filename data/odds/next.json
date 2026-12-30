@@ -2,7 +2,7 @@
  "v": 5,
  "week": 17,
  "tz": "ET",
- "ts": "2026-12-30T06:29:57+00:00",
+ "ts": "2026-12-30T06:49:56+00:00",
  "matchups": [
   {
    "id": "3v6",
@@ -11,9 +11,9 @@
    "right": "The Ayatollah",
    "rightRec": "8-6",
    "leftScore": 0.0,
-   "leftProj": 131.3,
+   "leftProj": 131.24,
    "rightScore": 0.0,
-   "rightProj": 130.04,
+   "rightProj": 129.77,
    "bracket": "champ",
    "leftPct": 51,
    "leftRem": 9,
@@ -79,22 +79,22 @@
      "player": "S. Diggs",
      "pos": "WR",
      "slot": "WR",
-     "rem": 10.89,
+     "rem": 10.84,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.89,
-     "live": 10.89,
+     "proj": 10.84,
+     "live": 10.84,
      "game": "Sat 4:30 pm @ Jax"
     },
     {
      "player": "RJ Harvey",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 10.42,
+     "rem": 10.41,
      "state": "pending",
      "pts": 0.0,
-     "proj": 10.42,
-     "live": 10.42,
+     "proj": 10.41,
+     "live": 10.41,
      "game": "Sun 8:20 pm @ NE"
     },
     {
@@ -158,22 +158,22 @@
      "player": "D. Smith",
      "pos": "WR",
      "slot": "W/R/T",
-     "rem": 12.89,
+     "rem": 12.77,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.89,
-     "live": 12.89,
+     "proj": 12.77,
+     "live": 12.77,
      "game": "Sun 4:25 pm @ SF"
     },
     {
      "player": "G. Kittle",
      "pos": "TE",
      "slot": "TE",
-     "rem": 12.58,
+     "rem": 12.43,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.58,
-     "live": 12.58,
+     "proj": 12.43,
+     "live": 12.43,
      "game": "Sun 4:25 pm vs Phi"
     },
     {
@@ -229,9 +229,9 @@
    "right": "Alex Michael Pagels",
    "rightRec": "5-9",
    "leftScore": 0.0,
-   "leftProj": 99.53,
+   "leftProj": 99.44,
    "rightScore": 0.0,
-   "rightProj": 123.92,
+   "rightProj": 123.89,
    "bracket": "cons",
    "leftPct": 30,
    "leftRem": 9,
@@ -308,11 +308,11 @@
      "player": "K. Allen",
      "pos": "WR",
      "slot": "WR",
-     "rem": 8.57,
+     "rem": 8.48,
      "state": "pending",
      "pts": 0.0,
-     "proj": 8.57,
-     "live": 8.57,
+     "proj": 8.48,
+     "live": 8.48,
      "game": "Sun 4:25 pm vs Phi"
     },
     {
@@ -398,11 +398,11 @@
      "player": "J. Coleman",
      "pos": "RB",
      "slot": "RB",
-     "rem": 12.3,
+     "rem": 12.27,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.3,
-     "live": 12.3,
+     "proj": 12.27,
+     "live": 12.27,
      "game": "Sun 8:20 pm @ NE"
     },
     {
@@ -447,9 +447,9 @@
    "right": "I think we have corum",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 111.67,
+   "leftProj": 111.64,
    "rightScore": 0.0,
-   "rightProj": 130.19,
+   "rightProj": 130.16,
    "bracket": "cons",
    "leftPct": 35,
    "leftRem": 9,
@@ -460,11 +460,11 @@
      "player": "T. Lawrence",
      "pos": "QB",
      "slot": "QB",
-     "rem": 20.76,
+     "rem": 20.68,
      "state": "pending",
      "pts": 0.0,
-     "proj": 20.76,
-     "live": 20.76,
+     "proj": 20.68,
+     "live": 20.68,
      "game": "Sat 4:30 pm vs Was"
     },
     {
@@ -482,11 +482,11 @@
      "player": "B. Tuten",
      "pos": "RB",
      "slot": "RB",
-     "rem": 13.45,
+     "rem": 13.48,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.45,
-     "live": 13.45,
+     "proj": 13.48,
+     "live": 13.48,
      "game": "Sat 4:30 pm vs Was"
     },
     {
@@ -548,11 +548,11 @@
      "player": "H. Henry",
      "pos": "TE",
      "slot": "TE",
-     "rem": 7.22,
+     "rem": 7.24,
      "state": "pending",
      "pts": 0.0,
-     "proj": 7.22,
-     "live": 7.22,
+     "proj": 7.24,
+     "live": 7.24,
      "game": "Sun 8:20 pm vs Den"
     }
    ],
@@ -594,11 +594,11 @@
      "player": "R. Stevenson",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 16.19,
+     "rem": 16.16,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.19,
-     "live": 16.19,
+     "proj": 16.16,
+     "live": 16.16,
      "game": "Sun 8:20 pm vs Den"
     },
     {
@@ -667,7 +667,7 @@
    "leftScore": 0.0,
    "leftProj": 111.36,
    "rightScore": 0.0,
-   "rightProj": 125.96,
+   "rightProj": 126.06,
    "bracket": "cons",
    "leftPct": 38,
    "leftRem": 9,
@@ -790,11 +790,11 @@
      "player": "C. McCaffrey",
      "pos": "RB",
      "slot": "RB",
-     "rem": 21.74,
+     "rem": 21.84,
      "state": "pending",
      "pts": 0.0,
-     "proj": 21.74,
-     "live": 21.74,
+     "proj": 21.84,
+     "live": 21.84,
      "game": "Sun 4:25 pm vs Phi"
     },
     {
@@ -973,7 +973,7 @@
      "kick": "2027-01-02T16:30:00-05:00",
      "h": "2976212",
      "pts": 0.0,
-     "proj": 10.89
+     "proj": 10.84
     },
     {
      "n": "T. McBride",
@@ -993,7 +993,7 @@
      "kick": "2027-01-03T20:20:00-05:00",
      "h": "4568490",
      "pts": 0.0,
-     "proj": 10.42
+     "proj": 10.41
     },
     {
      "n": "W. Reichard",
@@ -1075,7 +1075,7 @@
      "kick": "2027-01-03T16:25:00-05:00",
      "h": "3040151",
      "pts": 0.0,
-     "proj": 12.58
+     "proj": 12.43
     },
     {
      "n": "D. Smith",
@@ -1085,7 +1085,7 @@
      "kick": "2027-01-03T16:25:00-05:00",
      "h": "4241478",
      "pts": 0.0,
-     "proj": 12.89
+     "proj": 12.77
     },
     {
      "n": "T. Bass",
@@ -1159,7 +1159,7 @@
      "kick": "2027-01-03T16:25:00-05:00",
      "h": "15818",
      "pts": 0.0,
-     "proj": 8.57
+     "proj": 8.48
     },
     {
      "n": "I. Likely",
@@ -1221,7 +1221,7 @@
      "kick": "2027-01-03T20:20:00-05:00",
      "h": "4702555",
      "pts": 0.0,
-     "proj": 12.3
+     "proj": 12.27
     },
     {
      "n": "J. Jacobs",
@@ -1305,7 +1305,7 @@
      "kick": "2027-01-02T16:30:00-05:00",
      "h": "4360310",
      "pts": 0.0,
-     "proj": 20.76
+     "proj": 20.68
     },
     {
      "n": "J. Taylor",
@@ -1325,7 +1325,7 @@
      "kick": "2027-01-02T16:30:00-05:00",
      "h": "4882093",
      "pts": 0.0,
-     "proj": 13.45
+     "proj": 13.48
     },
     {
      "n": "L. Burden III",
@@ -1355,7 +1355,7 @@
      "kick": "2027-01-03T20:20:00-05:00",
      "h": "3046439",
      "pts": 0.0,
-     "proj": 7.22
+     "proj": 7.24
     },
     {
      "n": "J. Love",
@@ -1457,7 +1457,7 @@
      "kick": "2027-01-03T20:20:00-05:00",
      "h": "4569173",
      "pts": 0.0,
-     "proj": 16.19
+     "proj": 16.16
     },
     {
      "n": "E. McPherson",
@@ -1593,7 +1593,7 @@
      "kick": "2027-01-03T16:25:00-05:00",
      "h": "3117251",
      "pts": 0.0,
-     "proj": 21.74
+     "proj": 21.84
     },
     {
      "n": "A. Jones Sr.",
