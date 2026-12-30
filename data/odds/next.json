@@ -2,7 +2,7 @@
  "v": 5,
  "week": 17,
  "tz": "ET",
- "ts": "2026-12-30T00:49:01+00:00",
+ "ts": "2026-12-30T01:09:02+00:00",
  "matchups": [
   {
    "id": "3v6",
@@ -11,9 +11,9 @@
    "right": "The Ayatollah",
    "rightRec": "8-6",
    "leftScore": 0.0,
-   "leftProj": 131.25,
+   "leftProj": 131.31,
    "rightScore": 0.0,
-   "rightProj": 129.99,
+   "rightProj": 129.98,
    "bracket": "champ",
    "leftPct": 51,
    "leftRem": 9,
@@ -40,7 +40,7 @@
      "pts": 0.0,
      "proj": 22.34,
      "live": 22.34,
-     "game": "Sat 8:00 pm @ LAC"
+     "game": "Sat 8:00 pm @ LAC"
     },
     {
      "player": "D. Swift",
@@ -68,11 +68,11 @@
      "player": "T. McBride",
      "pos": "TE",
      "slot": "TE",
-     "rem": 13.68,
+     "rem": 13.74,
      "state": "pending",
      "pts": 0.0,
-     "proj": 13.68,
-     "live": 13.68,
+     "proj": 13.74,
+     "live": 13.74,
      "game": "Sun 4:05 pm vs LV"
     },
     {
@@ -84,7 +84,7 @@
      "pts": 0.0,
      "proj": 10.89,
      "live": 10.89,
-     "game": "Sat 4:30 pm @ Jax"
+     "game": "Sat 4:30 pm @ Jax"
     },
     {
      "player": "RJ Harvey",
@@ -125,11 +125,11 @@
      "player": "F. Mendoza",
      "pos": "QB",
      "slot": "QB",
-     "rem": 24.02,
+     "rem": 24.01,
      "state": "pending",
      "pts": 0.0,
-     "proj": 24.02,
-     "live": 24.02,
+     "proj": 24.01,
+     "live": 24.01,
      "game": "Sun 4:05 pm @ Ari"
     },
     {
@@ -185,7 +185,7 @@
      "pts": 0.0,
      "proj": 11.99,
      "live": 11.99,
-     "game": "Sun 1:00 pm @ Mia"
+     "game": "Sun 1:00 pm @ Mia"
     },
     {
      "player": "C. Skattebo",
@@ -207,7 +207,7 @@
      "pts": 0.0,
      "proj": 10.73,
      "live": 10.73,
-     "game": "Sun 1:00 pm @ Mia"
+     "game": "Sun 1:00 pm @ Mia"
     },
     {
      "player": "Bills",
@@ -218,7 +218,7 @@
      "pts": 0.0,
      "proj": 10.59,
      "live": 10.59,
-     "game": "Sun 1:00 pm @ Mia"
+     "game": "Sun 1:00 pm @ Mia"
     }
    ]
   },
@@ -447,7 +447,7 @@
    "right": "I think we have corum",
    "rightRec": "7-7",
    "leftScore": 0.0,
-   "leftProj": 111.58,
+   "leftProj": 111.64,
    "rightScore": 0.0,
    "rightProj": 125.03,
    "bracket": "cons",
@@ -465,7 +465,7 @@
      "pts": 0.0,
      "proj": 20.76,
      "live": 20.76,
-     "game": "Sat 4:30 pm vs Was"
+     "game": "Sat 4:30 pm vs Was"
     },
     {
      "player": "J. Taylor",
@@ -476,7 +476,7 @@
      "pts": 0.0,
      "proj": 13.62,
      "live": 13.62,
-     "game": "Sun 1:00 pm @ Cle"
+     "game": "Sun 1:00 pm @ Cle"
     },
     {
      "player": "B. Tuten",
@@ -487,7 +487,7 @@
      "pts": 0.0,
      "proj": 13.45,
      "live": 13.45,
-     "game": "Sat 4:30 pm vs Was"
+     "game": "Sat 4:30 pm vs Was"
     },
     {
      "player": "L. Burden III",
@@ -504,11 +504,11 @@
      "player": "J. Love",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 12.3,
+     "rem": 12.36,
      "state": "pending",
      "pts": 0.0,
-     "proj": 12.3,
-     "live": 12.3,
+     "proj": 12.36,
+     "live": 12.36,
      "game": "Sun 4:05 pm vs LV"
     },
     {
@@ -520,7 +520,7 @@
      "pts": 0.0,
      "proj": 11.4,
      "live": 11.4,
-     "game": "Sun 1:00 pm vs Buf"
+     "game": "Sun 1:00 pm vs Buf"
     },
     {
      "player": "M. Gay",
@@ -577,7 +577,7 @@
      "pts": 0.0,
      "proj": 18.27,
      "live": 18.27,
-     "game": "Sun 1:00 pm @ Mia"
+     "game": "Sun 1:00 pm @ Mia"
     },
     {
      "player": "B. Corum",
@@ -643,7 +643,7 @@
      "pts": 0.0,
      "proj": 8.71,
      "live": 8.71,
-     "game": "Sun 1:00 pm @ Mia"
+     "game": "Sun 1:00 pm @ Mia"
     },
     {
      "player": "Chargers",
@@ -654,7 +654,7 @@
      "pts": 0.0,
      "proj": 4.52,
      "live": 4.52,
-     "game": "Sat 8:00 pm vs KC"
+     "game": "Sat 8:00 pm vs KC"
     }
    ]
   },
@@ -667,7 +667,7 @@
    "leftScore": 0.0,
    "leftProj": 111.3,
    "rightScore": 0.0,
-   "rightProj": 125.63,
+   "rightProj": 125.59,
    "bracket": "cons",
    "leftPct": 38,
    "leftRem": 9,
@@ -727,7 +727,7 @@
      "pts": 0.0,
      "proj": 12.37,
      "live": 12.37,
-     "game": "Sat 8:00 pm @ LAC"
+     "game": "Sat 8:00 pm @ LAC"
     },
     {
      "player": "K. Fairbairn",
@@ -784,7 +784,7 @@
      "pts": 0.0,
      "proj": 27.35,
      "live": 27.35,
-     "game": "Sun 1:00 pm @ Mia"
+     "game": "Sun 1:00 pm @ Mia"
     },
     {
      "player": "C. McCaffrey",
@@ -801,11 +801,11 @@
      "player": "B. Bowers",
      "pos": "TE",
      "slot": "TE",
-     "rem": 18.22,
+     "rem": 18.19,
      "state": "pending",
      "pts": 0.0,
-     "proj": 18.22,
-     "live": 18.22,
+     "proj": 18.19,
+     "live": 18.19,
      "game": "Sun 4:05 pm @ Ari"
     },
     {
@@ -856,11 +856,11 @@
      "player": "T. Tucker",
      "pos": "WR",
      "slot": "WR",
-     "rem": 9.54,
+     "rem": 9.53,
      "state": "pending",
      "pts": 0.0,
-     "proj": 9.54,
-     "live": 9.54,
+     "proj": 9.53,
+     "live": 9.53,
      "game": "Sun 4:05 pm @ Ari"
     },
     {
@@ -983,7 +983,7 @@
      "kick": "2027-01-03T16:05:00-05:00",
      "h": "4361307",
      "pts": 0.0,
-     "proj": 13.68
+     "proj": 13.74
     },
     {
      "n": "RJ Harvey",
@@ -1025,7 +1025,7 @@
      "kick": "2027-01-03T16:05:00-05:00",
      "h": "4837248",
      "pts": 0.0,
-     "proj": 24.02
+     "proj": 24.01
     },
     {
      "n": "C. Skattebo",
@@ -1365,7 +1365,7 @@
      "kick": "2027-01-03T16:05:00-05:00",
      "h": "4870808",
      "pts": 0.0,
-     "proj": 12.3
+     "proj": 12.36
     },
     {
      "n": "M. Gay",
@@ -1623,7 +1623,7 @@
      "kick": "2027-01-03T16:05:00-05:00",
      "h": "4428718",
      "pts": 0.0,
-     "proj": 9.54
+     "proj": 9.53
     },
     {
      "n": "B. Bowers",
@@ -1633,7 +1633,7 @@
      "kick": "2027-01-03T16:05:00-05:00",
      "h": "4432665",
      "pts": 0.0,
-     "proj": 18.22
+     "proj": 18.19
     },
     {
      "n": "DK Metcalf",
