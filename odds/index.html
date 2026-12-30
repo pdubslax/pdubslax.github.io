@@ -681,7 +681,8 @@ function renderPlayoffs(po, hist, last, mode, cardHtml, esc){
       const link = r === D.rounds.length - 1 ? '' : per(r + 1) < per(r) ? ' join' : ' straight';
       return `<div class="rd${r === cr ? ' cur' : ''}${link}"><div class="rt">${t} <span>· Week ${PLAYOFF_START_WEEK + r}</span></div><div class="its" style="--n:${its.length}">${its.map(n => `<div class="slot">${item(n)}</div>`).join('')}</div></div>`; }).join('');
     const alive = po.seeds.slice(D.top, D.top + PLAYOFF_SPOTS).filter(id => cup && cup[id] > 0).sort((x, y) => cup[y] - cup[x]);
-    const cups = cup ? `<div class="cups"><span class="k">${D.odds}</span>${alive.map(id => `<span><b>${esc(nm(id))}</b> ${pc(cup[id])}%</span>`).join('')}</div>` : '';
+    // Once only the final's two teams can win, the final's card already gives those odds, so the header line goes.
+    const cups = cup && alive.length > 2 ? `<div class="cups"><span class="k">${D.odds}</span>${alive.map(id => `<span><b>${esc(nm(id))}</b> ${pc(cup[id])}%</span>`).join('')}</div>` : '';
     D.nodes.forEach(n => N[n.k].m && used.add(N[n.k].m.id));
     document.getElementById(D.el).innerHTML = `<div class="hd"><span class="lab">${D.title}</span>${cups}</div>${D.note ? `<div class="note">${D.note}</div>` : ''}<div class="rounds" style="--cols:${cols}">${rounds}</div>`;
   }
