@@ -255,6 +255,37 @@ a.mini{color:inherit;text-decoration:none;transition:border-color .15s ease} a.m
 }
 @media (max-width:680px){ .rd .its{grid-template-columns:1fr} }
 
+/* On the line (playoff weeks): the five finishes that pay out or get punished, side by side under the masthead. Each column is the
+   place in big type, then everyone who can still finish there with a bar scaled to the favorite; a settled place shows its team. */
+.stakes{display:grid;gap:10px;min-width:0}
+.stakes:empty{display:none}
+.stakes .hd{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.pzs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 28px}
+.pz{--c:var(--ink);display:grid;grid-template-rows:auto 1fr auto;gap:8px;min-width:0;align-content:start}
+.pz.gold{--c:var(--gold)} .pz.win{--c:var(--win)} .pz.lock{--c:var(--lock)}
+.pz .pt{display:flex;align-items:flex-end;gap:8px;border-bottom:1px solid var(--line);padding-bottom:6px;min-width:0}
+.pz .ord{font-weight:700;font-size:34px;line-height:1;letter-spacing:-.05em;color:var(--c)}
+.pz .rw{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--strong);min-width:0;line-height:1.3;padding-bottom:2px}
+.pz .rw b,.pz .rw em{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}  /* two lines in every column, so the rules under them line up */
+.pz .rw em{font-style:normal;color:var(--muted)}
+.pz ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;align-content:start}
+.pz li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:8px;font-size:13px;color:var(--muted)}
+.pz li .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pz li .pct{font-weight:600;color:var(--strong)} .pz li .pct small{font-size:10px;margin-left:1px}
+.pz li .bar{grid-column:1/-1;height:3px;background:var(--grid);margin-top:2px}
+.pz li .bar i{display:block;height:100%;background:var(--c);opacity:.35}
+.pz li.ld{font-size:15px;color:var(--ink)} .pz li.ld .who{font-weight:700}
+.pz li.ld .pct{font-size:24px;font-weight:700;letter-spacing:-.04em;color:var(--c);line-height:1}
+.pz li.ld .bar i{opacity:1}
+.pz .lock{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.pz .lock .big{font-weight:700;font-size:24px;letter-spacing:-.03em;line-height:1.1;color:var(--c)}
+.pz .lock .chip{background:var(--c)}
+.pz .none{font-size:12.5px;color:var(--muted)}
+.pz .ft{font-size:11px;color:var(--muted);line-height:1.35}
+@media (max-width:1000px){.pzs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:680px){.pzs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px} .pz:first-child{grid-column:1/-1}}
+@media (max-width:380px){.pzs{grid-template-columns:1fr}}
+
 /* First paint only: the rule draws, the masthead rises, the cards fade up and each chart line draws itself, then its latest point lands.
    Later refreshes swap the data in place with no motion. */
 body.intro header::after{animation:rule .6s cubic-bezier(.22,1,.36,1) both}
@@ -279,6 +310,7 @@ body.intro .plot .now{animation:fade .25s ease 1.25s both}
     <div class="top"><p class="eyebrow">Harry Koch Memorial Cup</p><div class="meta" id="meta"></div></div>
     <h1>Live Fantasy Odds</h1>
   </header>
+  <section class="stakes" id="stakes" aria-label="Final places at stake"></section>
   <div class="band" id="band">
     <section class="shot" id="shot" aria-label="Punishment watch"></section>
     <section class="stand" id="stand" aria-label="Projected standings"></section>
@@ -544,12 +576,18 @@ const BRACKETS = [
   {el: 'bracket', title: 'Koch Cup bracket', odds: 'Cup odds', tag: 'Cup', top: 0, rounds: ['Quarterfinals', 'Semifinals', 'Koch Cup final'],
    nodes: [{k: 'QA', r: 0, a: {s: 4}, b: {s: 5}}, {k: 'QB', r: 0, a: {s: 3}, b: {s: 6}},
            {k: 'SA', r: 1, a: {s: 1}, b: {from: 'QA'}}, {k: 'SB', r: 1, a: {s: 2}, b: {from: 'QB'}},
-           {k: 'F', r: 2, a: {from: 'SA'}, b: {from: 'SB'}}]},
+           {k: 'F', r: 2, a: {from: 'SA'}, b: {from: 'SB'}}],
+   extra: [{k: 'P3', r: 2, a: {lose: 'SA'}, b: {lose: 'SB'}}]},  // the semifinal losers play for 3rd
   {el: 'cbracket', title: 'Consolation bracket', odds: 'Buy-in back', tag: 'Buy-in', top: PLAYOFF_SPOTS,
    rounds: ['First round', 'Semifinals', 'Consolation final'],
    nodes: [{k: 'cQA', r: 0, a: {s: 10}, b: {s: 11}}, {k: 'cQB', r: 0, a: {s: 9}, b: {s: 12}},
            {k: 'cSA', r: 1, a: {s: 7}, b: {from: 'cQA'}}, {k: 'cSB', r: 1, a: {s: 8}, b: {from: 'cQB'}},
-           {k: 'cF', r: 2, a: {from: 'cSA'}, b: {from: 'cSB'}}]}];
+           {k: 'cF', r: 2, a: {from: 'cSA'}, b: {from: 'cSB'}}],
+   extra: [{k: 'LP', r: 1, a: {lose: 'cQA'}, b: {lose: 'cQB'}}]}];  // the first-round losers play for last place (the punishment)
+// Placement games ride along with the bracket they come out of: drawn nowhere in it (they show under Other games), but resolved and
+// simulated with it, so the stakes up top can count 3rd place and last place. A slot names its team by seed (s), by the winner of an
+// earlier game (from), or by its loser (lose).
+const allNodes = D => [...D.nodes, ...(D.extra || [])];
 const sameGame = (id, a, b) => { const [x, y] = String(id).split('v').map(Number); return (x === a && y === b) || (x === b && y === a); };
 const begunOf = m => !!(m.leftScore || m.rightScore || [...(m.leftActive||[]), ...(m.rightActive||[]), ...(m.shotgun||[])].some(p => p.state === 'live' || p.state === 'final'));
 // A bracket as it stands: each node's two teams (null while a feeder game is open), its matchup this week, scores from a's side,
@@ -559,7 +597,7 @@ function resolveBracket(po, week, matchups, nodes){
   const seedOf = {}; po.seeds.forEach((id, i) => seedOf[id] = i + 1);
   const N = {};
   for (const n of nodes) {
-    const wk = PLAYOFF_START_WEEK + n.r, team = sl => sl.s ? po.seeds[sl.s - 1] : N[sl.from].winner;
+    const wk = PLAYOFF_START_WEEK + n.r, team = sl => sl.s ? po.seeds[sl.s - 1] : sl.from ? N[sl.from].winner : N[sl.lose].loser;
     const a = team(n.a), b = team(n.b); let m = null, scores = null, state = 'future', winner = null;
     if (a != null && b != null) {
       if (wk < week) { const res = po.results[wk] || {}, id = Object.keys(res).find(id => sameGame(id, a, b));
@@ -568,7 +606,7 @@ function resolveBracket(po, week, matchups, nodes){
         if (m) { scores = sideIds(m)[0] === a ? [m.leftScore, m.rightScore] : [m.rightScore, m.leftScore]; state = decidedOf(m) ? 'final' : 'cur'; } }
       if (state === 'final') winner = scores[0] > scores[1] ? a : scores[1] > scores[0] ? b : (seedOf[a] < seedOf[b] ? a : b);
     }
-    N[n.k] = {...n, wk, a, b, m, scores, state, winner};
+    N[n.k] = {...n, wk, a, b, m, scores, state, winner, loser: winner == null ? null : winner === a ? b : a};
   }
   return {N, seedOf};
 }
@@ -585,19 +623,22 @@ function cupOdds(B, po, out, week, nodes, wkProj){
   let a32 = (week * 104729 + 7) >>> 0, spare = null;
   const rnd = () => { a32 = a32 + 0x6D2B79F5 | 0; let t = Math.imul(a32 ^ a32 >>> 15, 1 | a32); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const gauss = () => { if (spare != null) { const s = spare; spare = null; return s; } let u, v, s; do { u = rnd() * 2 - 1; v = rnd() * 2 - 1; s = u * u + v * v; } while (s >= 1 || s === 0); const f = Math.sqrt(-2 * Math.log(s) / s); spare = v * f; return u * f; };
-  const reach = {}; nodes.forEach(n => reach[n.k] = {});
+  const reach = {}, drop = {}; nodes.forEach(n => { reach[n.k] = {}; drop[n.k] = {}; });
   for (let s = 0; s < SIMS; s++) {
-    const sh = {}, W = {}, str = id => mu[id] + (sh[id] ?? (sh[id] = gauss() * shockSd));
+    const sh = {}, W = {}, L = {}, str = id => mu[id] + (sh[id] ?? (sh[id] = gauss() * shockSd));
+    const pick = sl => sl.s ? po.seeds[sl.s - 1] : sl.from ? W[sl.from] : L[sl.lose];
     for (const n of nodes) {
-      const x = B.N[n.k], a = n.a.s ? po.seeds[n.a.s - 1] : W[n.a.from], b = n.b.s ? po.seeds[n.b.s - 1] : W[n.b.from];
+      const x = B.N[n.k], a = pick(n.a), b = pick(n.b);
       let w;
       if (x.a === a && x.b === b && x.state === 'final') w = x.winner;
       else if (x.a === a && x.b === b && x.state === 'cur' && x.m.leftPct != null) { const pa = sideIds(x.m)[0] === a ? x.m.leftPct : 100 - x.m.leftPct; w = rnd() * 100 < pa ? a : b; }
       else w = str(a) + gauss() * sd > str(b) + gauss() * sd ? a : b;
-      W[n.k] = w; reach[n.k][w] = (reach[n.k][w] || 0) + 1;
+      const l = w === a ? b : a;
+      W[n.k] = w; L[n.k] = l; reach[n.k][w] = (reach[n.k][w] || 0) + 1; drop[n.k][l] = (drop[n.k][l] || 0) + 1;
     }
   }
-  for (const k in reach) for (const t in reach[k]) reach[k][t] = reach[k][t] / SIMS * 100;
+  for (const T of [reach, drop]) for (const k in T) for (const t in T[k]) T[k][t] = T[k][t] / SIMS * 100;
+  reach.lost = drop;  // reach.lost[k][id]: how often id loses game k
   return reach;
 }
 function renderPlayoffs(po, hist, last, mode, cardHtml, esc){
@@ -605,11 +646,13 @@ function renderPlayoffs(po, hist, last, mode, cardHtml, esc){
   const pc = v => v == null ? '' : v >= 99.5 && v < 100 ? '>99' : v > 0 && v < .5 ? '<1' : String(Math.round(v));
   const nm = id => MANAGERS[id] || 'Team ' + id;
   let seedOf = {};
+  const R = {};  // each bracket's resolved games and simulated odds, for the stakes section
   const wkProj = {}; for (const m of last.matchups) { const [a, b] = sideIds(m); wkProj[a] = m.leftProj; wkProj[b] = m.rightProj; }
   for (const y of hist.byes || []) if (po.seeds[y.rank - 1] != null) wkProj[po.seeds[y.rank - 1]] = y.proj;
   for (const D of BRACKETS) {
-    const B = resolveBracket(po, week, last.matchups, D.nodes), {N} = B; seedOf = B.seedOf;
-    const reach = cupOdds(B, po, outlook, week, D.nodes, wkProj), cup = reach && reach[D.nodes[D.nodes.length - 1].k];
+    const B = resolveBracket(po, week, last.matchups, allNodes(D)), {N} = B; seedOf = B.seedOf;
+    const reach = cupOdds(B, po, outlook, week, allNodes(D), wkProj), cup = reach && reach[D.nodes[D.nodes.length - 1].k];
+    R[D.el] = {N, reach};
     const tag = id => cup && cup[id] != null ? `${D.tag} <b>${pc(cup[id])}%</b>` : cup ? 'out' : '';
     const def = k => D.nodes.find(x => x.k === k);
     // The seeds that can still fill a slot: its seed, the team that won its feeder, or everyone still alive in the feeder.
@@ -644,7 +687,40 @@ function renderPlayoffs(po, hist, last, mode, cardHtml, esc){
   const label = m => { const [a, b] = sideIds(m); return seedOf[a] <= PLAYOFF_SPOTS && seedOf[b] <= PLAYOFF_SPOTS ? (cr === 1 ? '5th place game' : cr === 2 ? '3rd place game' : 'Placement') : cr === 1 ? 'Last-place game 🚽' : cr === 2 ? '9th place game' : 'Placement'; };
   const game = m => `<div class="og"><div class="lb">${label(m)}</div>${cardHtml(m, seedOf)}</div>`;
   const sorted = others.slice().sort((x, y) => Math.min(...sideIds(x).map(i => seedOf[i] || 99)) - Math.min(...sideIds(y).map(i => seedOf[i] || 99)));
+  renderStakes(R, pc, nm, esc, week);
   document.getElementById('cons').innerHTML = others.length ? `<div class="hd"><span class="lab">Other games</span></div><div class="games grid">${sorted.map(game).join('')}</div>` : '';
+}
+// The five finishes that carry a reward or a punishment, at the top of the page through the playoffs: who can still land each one and
+// how likely, from the same bracket runs as the odds beside the brackets. A finish whose deciding game is over shows its team as locked,
+// with the score that settled it.
+const STAKES = [
+  {ord: '1st', title: 'Champion', rw: 'Koch Cup', el: 'bracket', k: 'F', side: 'win', cls: 'gold', game: 'Koch Cup final'},
+  {ord: '2nd', title: 'Runner-up', rw: 'Cup final loser', el: 'bracket', k: 'F', side: 'lose', cls: '', game: 'Koch Cup final'},
+  {ord: '3rd', title: 'Third place', rw: 'Semifinal losers', el: 'bracket', k: 'P3', side: 'win', cls: '', game: '3rd place game'},
+  {ord: '7th', title: "Losers' bracket", rw: 'Winner · buy-in back', el: 'cbracket', k: 'cF', side: 'win', cls: 'win', game: 'Consolation final'},
+  {ord: '12th', title: 'Last place', rw: 'Punishment 🚽', el: 'cbracket', k: 'LP', side: 'lose', cls: 'lock', game: 'Last-place game'}];
+function renderStakes(R, pc, nm, esc, week){
+  const el = document.getElementById('stakes');
+  const cols = STAKES.map(z => {
+    const r = R[z.el]; if (!r) return '';
+    const n = r.N[z.k], done = n.state === 'final', who = done ? (z.side === 'win' ? n.winner : n.loser) : null;
+    const odds = done ? {[who]: 100} : r.reach ? (z.side === 'win' ? r.reach[z.k] : r.reach.lost[z.k]) || {} : {};
+    const list = Object.entries(odds).map(([id, v]) => ({id: +id, v})).filter(x => x.v > 0).sort((x, y) => y.v - x.v);
+    const vs = n.a != null && n.b != null ? `${esc(nm(n.a))} v ${esc(nm(n.b))}` : '';
+    let body, foot;
+    if (done) {
+      const [ws, ls] = n.winner === n.a ? n.scores : [n.scores[1], n.scores[0]];
+      body = `<div class="lock"><span class="big">${esc(nm(who))}</span><span class="chip">Locked</span></div>`;
+      foot = `${esc(nm(n.winner))} ${ws.toFixed(2)}, ${esc(nm(n.loser))} ${ls.toFixed(2)} · Week ${n.wk}`;
+    } else {
+      const top = list[0] ? list[0].v : 0;
+      body = list.length ? `<ul>${list.map((x, i) => `<li${i ? '' : ' class="ld"'}><span class="who">${esc(nm(x.id))}</span><span class="pct">${pc(x.v)}<small>%</small></span><span class="bar"><i style="width:${(x.v / Math.max(top, 1) * 100).toFixed(1)}%"></i></span></li>`).join('')}</ul>`
+        : `<div class="none">Odds load with the outlook file.</div>`;
+      foot = `${z.game}${vs ? ': ' + vs : ''} · Week ${n.wk}`;
+    }
+    return `<div class="pz ${z.cls}${done ? ' done' : ''}"><div class="pt"><span class="ord">${z.ord}</span><span class="rw"><b>${esc(z.title)}</b><em>${esc(z.rw)}</em></span></div>${body}<div class="ft">${foot}</div></div>`;
+  }).join('');
+  el.innerHTML = `<div class="hd"><span class="lab">On the line</span><span class="note">Finishes with a reward or a punishment, and who can still land them</span></div><div class="pzs">${cols}</div>`;
 }
 const DAYS = {Tue:0,Wed:1,Thu:2,Fri:3,Sat:4,Sun:5,Mon:6};  // a fantasy week runs Tuesday to Monday, so a Wednesday game (Thanksgiving Eve) comes before Thursday's
 const dayOf = a => ((a.game||'').match(/^(Thu|Fri|Sat|Sun|Mon|Tue|Wed)/)||[])[1];
@@ -832,7 +908,7 @@ function render(hist, mode, curWeek){
   const po = hist.week >= PLAYOFF_START_WEEK ? playoffsOf(hist) : null;
   if (po) { document.getElementById('grid').innerHTML = ''; renderPlayoffs(po, hist, last, mode, cardHtml, esc); }
   else {
-    ['bracket', 'cbracket', 'cons'].forEach(id => document.getElementById(id).innerHTML = '');
+    ['stakes', 'bracket', 'cbracket', 'cons'].forEach(id => document.getElementById(id).innerHTML = '');
     document.getElementById('grid').innerHTML = cards.map(({m}) => cardHtml(m)).join('');
   }
   // Projected standings: only for the latest week (not when looking back at an earlier one), and only when its file carries the
