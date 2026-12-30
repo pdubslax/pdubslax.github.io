@@ -2,7 +2,7 @@
  "v": 5,
  "week": 17,
  "tz": "ET",
- "ts": "2026-12-30T01:29:01+00:00",
+ "ts": "2026-12-30T01:49:00+00:00",
  "matchups": [
   {
    "id": "3v6",
@@ -95,7 +95,7 @@
      "pts": 0.0,
      "proj": 10.45,
      "live": 10.45,
-     "game": "Sun 8:20 pm @ NE"
+     "game": "Sun 8:20 pm @ NE"
     },
     {
      "player": "W. Reichard",
@@ -302,7 +302,7 @@
      "pts": 0.0,
      "proj": 8.66,
      "live": 8.66,
-     "game": "Sun 8:20 pm @ NE"
+     "game": "Sun 8:20 pm @ NE"
     },
     {
      "player": "K. Allen",
@@ -403,7 +403,7 @@
      "pts": 0.0,
      "proj": 12.29,
      "live": 12.29,
-     "game": "Sun 8:20 pm @ NE"
+     "game": "Sun 8:20 pm @ NE"
     },
     {
      "player": "J. Sanders",
@@ -449,7 +449,7 @@
    "leftScore": 0.0,
    "leftProj": 111.64,
    "rightScore": 0.0,
-   "rightProj": 125.03,
+   "rightProj": 125.04,
    "bracket": "cons",
    "leftPct": 39,
    "leftRem": 9,
@@ -553,7 +553,7 @@
      "pts": 0.0,
      "proj": 7.22,
      "live": 7.22,
-     "game": "Sun 8:20 pm vs Den"
+     "game": "Sun 8:20 pm vs Den"
     }
    ],
    "rightActive": [
@@ -594,12 +594,12 @@
      "player": "R. Stevenson",
      "pos": "RB",
      "slot": "W/R/T",
-     "rem": 16.17,
+     "rem": 16.18,
      "state": "pending",
      "pts": 0.0,
-     "proj": 16.17,
-     "live": 16.17,
-     "game": "Sun 8:20 pm vs Den"
+     "proj": 16.18,
+     "live": 16.18,
+     "game": "Sun 8:20 pm vs Den"
     },
     {
      "player": "J. Jefferson",
@@ -1457,7 +1457,7 @@
      "kick": "2027-01-03T20:20:00-05:00",
      "h": "4569173",
      "pts": 0.0,
-     "proj": 16.17
+     "proj": 16.18
     },
     {
      "n": "E. McPherson",
