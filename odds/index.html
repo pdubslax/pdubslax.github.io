@@ -260,7 +260,7 @@ a.mini{color:inherit;text-decoration:none;transition:border-color .15s ease} a.m
 .stakes{display:grid;gap:10px;min-width:0}
 .stakes:empty{display:none}
 .stakes .hd{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:6px}
-.pzs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 32px}
+.pzs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 32px}
 .pz::before{content:'';position:absolute;left:-16px;top:0;bottom:0;border-left:1px solid var(--line)}  /* hairline between cards, in the middle of the gap */
 .pz:first-child::before{display:none}
 .pz{--c:var(--ink);position:relative;display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:8px;min-width:0;align-content:start}
@@ -289,8 +289,9 @@ a.mini{color:inherit;text-decoration:none;transition:border-color .15s ease} a.m
 .pz .rw .pm strong{white-space:nowrap;font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--strong);margin-right:3px}
 .pz.lock .rw .pm strong{color:var(--c);letter-spacing:.08em}
 .pz .none{font-size:12.5px;color:var(--muted)}
-@media (max-width:1000px){.pzs{grid-template-columns:repeat(3,minmax(0,1fr))} .pz:nth-child(3n+1)::before{display:none}}  /* no rule at the start of a row */
-@media (max-width:680px){.pzs{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px} .pz:first-child{grid-column:1/-1} .pz::before{left:-12px} .pz:nth-child(2n)::before{display:none}}
+.pz .ru{margin-top:10px;font-size:14px;color:var(--muted)}
+@media (max-width:1000px){.pzs{grid-template-columns:repeat(2,minmax(0,1fr))} .pz:nth-child(2n+1)::before{display:none}}  /* no rule at the start of a row */
+@media (max-width:680px){.pzs{gap:18px 24px} .pz::before{left:-12px}}
 @media (max-width:380px){.pzs{grid-template-columns:1fr} .pz::before{display:none!important}}
 
 /* First paint only: the rule draws, the masthead rises, the cards fade up and each chart line draws itself, then its latest point lands.
@@ -702,8 +703,7 @@ function renderPlayoffs(po, hist, last, mode, cardHtml, esc){
 // how likely, from the same bracket runs as the odds beside the brackets. A finish whose deciding game is over shows its team as locked,
 // with the score that settled it.
 const STAKES = [
-  {ord: '1st', title: 'Champion', rw: '', prize: '$480', plus: '', el: 'bracket', k: 'F', side: 'win', cls: 'gold'},
-  {ord: '2nd', title: 'Runner-up', rw: '', prize: '$120', plus: '', el: 'bracket', k: 'F', side: 'lose', cls: ''},
+  {ord: '1st', title: 'Champion', rw: '', prize: '$480', plus: '(runner-up $120)', el: 'bracket', k: 'F', side: 'win', cls: 'gold', ru: true},  // the final's loser is 2nd, so one card covers both
   {ord: '3rd', title: 'Third place', rw: '', prize: '$60', plus: '', el: 'bracket', k: 'P3', side: 'win', cls: ''},
   {ord: '7th', title: 'Consolation winner', rw: '', prize: '$60', plus: '(less trophy shipping)', el: 'cbracket', k: 'cF', side: 'win', cls: 'win'},
   {ord: '12th', title: 'Last place', rw: '', prize: 'PUNISHED 🚽', plus: '', el: 'cbracket', k: 'LP', side: 'lose', cls: 'lock'}];
@@ -719,6 +719,7 @@ function renderStakes(R, pc, nm, esc, week){
     let body;
     if (done) {
       body = `<div class="lock">${face(who)}<span class="big">${esc(nm(who))}</span></div>`;
+      if (z.ru) body = `<div>${body}<div class="ru">Runner-up ${face(n.loser)}${esc(nm(n.loser))}</div></div>`;
     } else {
       body = list.length ? `<ul>${list.map((x, i) => `<li${i ? '' : ' class="ld"'}><span class="who">${face(x.id)}${esc(nm(x.id))}</span><span class="pct">${pc(x.v)}<small>%</small></span></li>`).join('')}</ul>`
         : `<div class="none">Odds load with the outlook file.</div>`;
