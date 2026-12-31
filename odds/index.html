@@ -304,14 +304,6 @@ body.intro .plot .now{animation:fade .25s ease 1.25s both}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes draw{to{stroke-dashoffset:0}}
-/* prize rain */
-.rain{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden;perspective:600px}
-.rain .drop{position:absolute;left:0;top:0;will-change:transform}
-.rain .bill{width:68px;height:30px;border-radius:3px;background:linear-gradient(135deg,#b7d3a0,#8fb878 55%,#a9c993);border:2px solid #5d8a48;box-shadow:0 2px 6px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
-.rain .bill span{font:800 13px/1 system-ui,sans-serif;color:#2f5022;letter-spacing:-.02em;border:1.5px solid #5d8a48;border-radius:50%;padding:3px 8px;background:rgba(255,255,255,.25)}
-.rain .bill.big{width:120px;height:54px;border-width:3px}
-.rain .bill.big span{font-size:22px;padding:5px 14px}
-.rain .emo{font-size:38px;line-height:1}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   body.intro .plot .ln{stroke-dasharray:none;stroke-dashoffset:0}
@@ -710,11 +702,11 @@ function renderPlayoffs(po, hist, last, mode, cardHtml, esc){
 // how likely, from the same bracket runs as the odds beside the brackets. A finish whose deciding game is over shows its team as locked,
 // with the score that settled it.
 const STAKES = [
-  {ord: '1st', title: 'Champion', rw: '', prize: '$480', plus: '', el: 'bracket', k: 'F', side: 'win', cls: 'gold', rain: {item: 'bill', label: '$100', burst: 45, every: 45}},
-  {ord: '2nd', title: 'Runner-up', rw: '', prize: '$120', plus: '', el: 'bracket', k: 'F', side: 'lose', cls: '', rain: {item: 'bill', label: '$20', burst: 6, every: 700}},
-  {ord: '3rd', title: 'Third place', rw: '', prize: '$60', plus: '', el: 'bracket', k: 'P3', side: 'win', cls: '', rain: {item: 'big', label: '$60', burst: 1, every: 2200}},
-  {ord: '7th', title: 'Consolation winner', rw: '', prize: '$60', plus: '(less trophy shipping)', el: 'cbracket', k: 'cF', side: 'win', cls: 'win', rain: {item: 'big', label: '$60', burst: 1, every: 2200}},
-  {ord: '12th', title: 'Last place', rw: '', prize: 'PUNISHED 🚽', plus: '', el: 'cbracket', k: 'LP', side: 'lose', cls: 'lock', rain: {item: 'emoji', label: '🚽', burst: 24, every: 90}}];
+  {ord: '1st', title: 'Champion', rw: '', prize: '$480', plus: '', el: 'bracket', k: 'F', side: 'win', cls: 'gold'},
+  {ord: '2nd', title: 'Runner-up', rw: '', prize: '$120', plus: '', el: 'bracket', k: 'F', side: 'lose', cls: ''},
+  {ord: '3rd', title: 'Third place', rw: '', prize: '$60', plus: '', el: 'bracket', k: 'P3', side: 'win', cls: ''},
+  {ord: '7th', title: 'Consolation winner', rw: '', prize: '$60', plus: '(less trophy shipping)', el: 'cbracket', k: 'cF', side: 'win', cls: 'win'},
+  {ord: '12th', title: 'Last place', rw: '', prize: 'PUNISHED 🚽', plus: '', el: 'cbracket', k: 'LP', side: 'lose', cls: 'lock'}];
 const FACES = new Set([3, 5, 6, 7, 9, 10, 12]);  // team ids with a photo at /odds/faces/<id>.jpg
 const face = id => FACES.has(+id) ? `<img class="fc" src="/odds/faces/${+id}.jpg" alt="" loading="lazy">` : '';
 function renderStakes(R, pc, nm, esc, week){
@@ -731,42 +723,9 @@ function renderStakes(R, pc, nm, esc, week){
       body = list.length ? `<ul>${list.map((x, i) => `<li${i ? '' : ' class="ld"'}><span class="who">${face(x.id)}${esc(nm(x.id))}</span><span class="pct">${pc(x.v)}<small>%</small></span></li>`).join('')}</ul>`
         : `<div class="none">Odds load with the outlook file.</div>`;
     }
-    return `<div class="pz ${z.cls}${done ? ' done' : ''}" data-i="${STAKES.indexOf(z)}"><div class="pt"><span class="ord">${z.ord}</span><span class="rw"><b>${esc(z.title)}</b>${z.rw ? `<em>${esc(z.rw)}</em>` : ''}<span class="pm" title="${esc(z.prize + (z.plus ? ' ' + z.plus : ''))}"><strong>${esc(z.prize)}</strong>${esc(z.plus)}</span></span></div>${body}</div>`;
+    return `<div class="pz ${z.cls}${done ? ' done' : ''}"><div class="pt"><span class="ord">${z.ord}</span><span class="rw"><b>${esc(z.title)}</b>${z.rw ? `<em>${esc(z.rw)}</em>` : ''}<span class="pm" title="${esc(z.prize + (z.plus ? ' ' + z.plus : ''))}"><strong>${esc(z.prize)}</strong>${esc(z.plus)}</span></span></div>${body}</div>`;
   }).join('');
   el.innerHTML = `<div class="hd"><span class="lab">On the line</span></div><div class="pzs">${cols}</div>`;
-  if (!el.dataset.rain) { el.dataset.rain = 1; rainOn(el); }
-}
-// Hovering a finish rains its prize: a storm of hundreds for the champion, a few twenties for second, one lonely $60 bill for 3rd
-// and 7th, toilets for last place. A touch runs a short burst. Skipped for anyone who asks for reduced motion.
-function rainOn(el){
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const sky = document.createElement('div'); sky.className = 'rain'; document.body.appendChild(sky);
-  let cur = null, timer = null, stopAt = 0;
-  const drop = r => {
-    if (sky.childElementCount > 260) return;
-    const d = document.createElement('div');
-    if (r.item === 'emoji') { d.className = 'drop emo'; d.textContent = r.label; }
-    else { d.className = 'drop bill' + (r.item === 'big' ? ' big' : ''); d.innerHTML = `<span>${r.label}</span>`; }
-    sky.appendChild(d);
-    const big = r.item === 'big', flip = r.item === 'bill' ? 360 : 0;  // small bills flutter end over end; the lone $60 floats down face up so it reads
-    const W = innerWidth, H = innerHeight, x = Math.random() * (W - (big ? 130 : 60)), sway = (Math.random() - .5) * 160, spin = (Math.random() - .5) * (big ? 50 : 720);
-    const t = (big ? 4200 : 2600) + Math.random() * 1800;
-    d.animate([
-      {transform: `translate(${x}px,-90px) rotate(0deg) rotateX(0deg)`},
-      {transform: `translate(${x + sway}px,${H * .5}px) rotate(${-spin / 2}deg) rotateX(${flip}deg)`},
-      {transform: `translate(${x - sway / 2}px,${H + 90}px) rotate(${spin}deg) rotateX(${flip * 2}deg)`}],
-      {duration: t, easing: 'linear'}).onfinish = () => d.remove();
-  };
-  const stop = () => { clearInterval(timer); timer = null; cur = null; };
-  const start = (i, touch) => {
-    if (cur === i) { if (touch) stopAt = Date.now() + 2500; return; }
-    stop(); const r = STAKES[i] && STAKES[i].rain; if (!r) return;
-    cur = i; stopAt = touch ? Date.now() + 2500 : Infinity;
-    for (let k = 0; k < r.burst; k++) setTimeout(() => drop(r), k * (r.burst > 10 ? 25 : 180));
-    timer = setInterval(() => { if (Date.now() > stopAt) return stop(); drop(r); }, r.every);
-  };
-  el.addEventListener('pointerover', e => { const c = e.target.closest('.pz'); if (c) start(+c.dataset.i, e.pointerType === 'touch'); });
-  el.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') stop(); });
 }
 const DAYS = {Tue:0,Wed:1,Thu:2,Fri:3,Sat:4,Sun:5,Mon:6};  // a fantasy week runs Tuesday to Monday, so a Wednesday game (Thanksgiving Eve) comes before Thursday's
 const dayOf = a => ((a.game||'').match(/^(Thu|Fri|Sat|Sun|Mon|Tue|Wed)/)||[])[1];
